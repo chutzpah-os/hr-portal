@@ -50,7 +50,7 @@ export function getLocalizedProduct(product: Product, locale: string): Product {
 export const PRODUCTS: Product[] = [
   {
     id: 'psf',
-    name: 'PSF',
+    name: 'Problem Solver Foundation',
     tagline: 'Solving real-world problems, at scale.',
     shortDescription: 'Nonprofit R&D in production, building the Data Aggregator — intelligence infrastructure that unifies multi-source data to detect patterns, predict risks, and accelerate humanitarian decision-making.',
     fullDescription: `The Problem Solver Foundation (PSF) is a nonprofit currently in production, building technologies that solve real-world problems at scale. Its admin panel already manages blog content, projects, users, applications, and community access — the operational backbone for problems solved in public.
