@@ -9,7 +9,7 @@
     "research": "Research",
     "about": "About",
     "contact": "Contact",
-    "bookCall": "Book a 1:1"
+    "bookCall": "Book a call"
   },
   "common": {
     "preview": "Preview →",
@@ -61,7 +61,7 @@
     "bio1": "I'm the founder of the <psf>Problem Solver Foundation</psf> — a community connecting people across borders to solve real-world problems with technology and science. Right now, I'm focused on taking it further: more countries, more collaborators, more problems worth solving.",
     "bio2": "My goal: <mission>impact one billion lives by 2035</mission>. Here, you'll be able to follow my personal progress toward it.",
     "bio3": "Want to be part of it? Let's talk.",
-    "bookCall": "Book a 1:1",
+    "bookCall": "Book a call",
     "aboutLink": "About me →",
     "featuredContent": "Featured Content",
     "videos": "Videos",

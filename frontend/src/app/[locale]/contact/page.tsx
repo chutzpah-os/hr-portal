@@ -8,15 +8,15 @@ const BASE_URL = 'https://hanielrolemberg.com'
 const METADATA_BY_LOCALE: Record<string, { title: string; description: string }> = {
   en: {
     title: 'Contact — Haniel Rolemberg',
-    description: "Get in touch with Haniel Rolemberg — share a bit about yourself and set up a 1:1.",
+    description: "Get in touch with Haniel Rolemberg — share a bit about yourself and set up a call.",
   },
   pt: {
     title: 'Contato — Haniel Rolemberg',
-    description: 'Fale com Haniel Rolemberg — conte um pouco sobre você e agende uma reunião 1:1.',
+    description: 'Fale com Haniel Rolemberg — conte um pouco sobre você e agende uma conversa.',
   },
   es: {
     title: 'Contacto — Haniel Rolemberg',
-    description: 'Ponte en contacto con Haniel Rolemberg — cuéntame un poco sobre ti y agenda una reunión 1:1.',
+    description: 'Ponte en contacto con Haniel Rolemberg — cuéntame un poco sobre ti y agenda una llamada.',
   },
   fr: {
     title: 'Contact — Haniel Rolemberg',
@@ -24,7 +24,7 @@ const METADATA_BY_LOCALE: Record<string, { title: string; description: string }>
   },
   ca: {
     title: 'Contacte — Haniel Rolemberg',
-    description: 'Contacta amb Haniel Rolemberg — explica una mica sobre tu i concerta una reunió 1:1.',
+    description: 'Contacta amb Haniel Rolemberg — explica una mica sobre tu i concerta una trucada.',
   },
 }
 

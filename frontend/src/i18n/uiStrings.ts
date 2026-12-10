@@ -172,7 +172,7 @@ const UI: Record<LocaleKey, UiStrings> = {
     nextRecommendation: 'Recomanació següent',
     goToRecommendation: (n) => `Anar a la recomanació ${n}`,
     downloadCv: 'Descarregar CV',
-    bookCall: 'Reservar un 1:1',
+    bookCall: 'Reservar una trucada',
     heroDescription: 'Programari. IA. Dades. Seguretat. R+D. Problemes difícils en múltiples disciplines — construeixo i mantinc solucions robustes.',
     heroHeadline: ['Investigar.', 'Construir.', 'Protegir.'],
     marqueeItems: [
@@ -191,7 +191,7 @@ const UI: Record<LocaleKey, UiStrings> = {
     cvGenerating: 'Generant...',
     lp: {
       introTitle: (name) => name ? `Gràcies, ${name} — ja tenim les teves dades.` : 'Gràcies — ja tenim les teves dades.',
-      introBody: 'Abans de la nostra trucada 1:1, unes preguntes ràpides perquè hi entrem ja sabent de què vols parlar.',
+      introBody: 'Abans de la nostra trucada, unes preguntes ràpides perquè hi entrem ja sabent de què vols parlar.',
       introCta: 'Anem-hi',
       back: 'Enrere',
       next: 'Següent',
@@ -270,7 +270,7 @@ const UI: Record<LocaleKey, UiStrings> = {
     nextRecommendation: 'Recommandation suivante',
     goToRecommendation: (n) => `Aller à la recommandation ${n}`,
     downloadCv: 'Télécharger le CV',
-    bookCall: 'Réserver un 1:1',
+    bookCall: 'Réserver un appel',
     heroDescription: 'Logiciel. IA. Données. Sécurité. R&D. Des problèmes difficiles à travers les disciplines — je construis et maintiens des solutions robustes.',
     heroHeadline: ['Rechercher.', 'Construire.', 'Sécuriser.'],
     marqueeItems: [
@@ -369,7 +369,7 @@ const UI: Record<LocaleKey, UiStrings> = {
     nextRecommendation: 'Next recommendation',
     goToRecommendation: (n) => `Go to recommendation ${n}`,
     downloadCv: 'Download CV',
-    bookCall: 'Book a 1:1',
+    bookCall: 'Book a call',
     heroDescription: 'Software. AI. Data. Security. R&D. Hard problems across disciplines — I build and maintain robust solutions.',
     heroHeadline: ['Research.', 'Build.', 'Secure.'],
     marqueeItems: [
@@ -388,7 +388,7 @@ const UI: Record<LocaleKey, UiStrings> = {
     cvGenerating: 'Generating...',
     lp: {
       introTitle: (name) => name ? `Thanks, ${name} — your info already came through.` : 'Thanks — your info already came through.',
-      introBody: "Before our 1:1, a few quick questions so we go in already knowing what you want to talk about.",
+      introBody: "Before our call, a few quick questions so we go in already knowing what you want to talk about.",
       introCta: "Let's go",
       back: 'Back',
       next: 'Next',
@@ -468,7 +468,7 @@ const UI: Record<LocaleKey, UiStrings> = {
     nextRecommendation: 'Próxima recomendação',
     goToRecommendation: (n) => `Ir para recomendação ${n}`,
     downloadCv: 'Baixar CV',
-    bookCall: 'Agendar 1:1',
+    bookCall: 'Agendar uma conversa',
     heroDescription: 'Software. IA. Dados. Segurança. P&D. Problemas difíceis em várias disciplinas — construo e mantenho soluções robustas.',
     heroHeadline: ['Pesquisar.', 'Construir.', 'Proteger.'],
     marqueeItems: [
@@ -487,7 +487,7 @@ const UI: Record<LocaleKey, UiStrings> = {
     cvGenerating: 'Gerando...',
     lp: {
       introTitle: (name) => name ? `Obrigado, ${name} — seus dados já chegaram.` : 'Obrigado — seus dados já chegaram.',
-      introBody: 'Antes da nossa reunião 1:1, algumas perguntas rápidas pra já entrarmos sabendo sobre o que você quer falar.',
+      introBody: 'Antes da nossa conversa, algumas perguntas rápidas pra já entrarmos sabendo sobre o que você quer falar.',
       introCta: 'Vamos lá',
       back: 'Voltar',
       next: 'Próxima',
@@ -567,7 +567,7 @@ const UI: Record<LocaleKey, UiStrings> = {
     nextRecommendation: 'Siguiente recomendación',
     goToRecommendation: (n) => `Ir a la recomendación ${n}`,
     downloadCv: 'Descargar CV',
-    bookCall: 'Agendar 1:1',
+    bookCall: 'Agendar una llamada',
     heroDescription: 'Software. IA. Datos. Seguridad. I+D. Problemas difíciles en múltiples disciplinas — construyo y mantengo soluciones robustas.',
     heroHeadline: ['Investigar.', 'Construir.', 'Proteger.'],
     marqueeItems: [
@@ -586,7 +586,7 @@ const UI: Record<LocaleKey, UiStrings> = {
     cvGenerating: 'Generando...',
     lp: {
       introTitle: (name) => name ? `Gracias, ${name} — tus datos ya llegaron.` : 'Gracias — tus datos ya llegaron.',
-      introBody: 'Antes de nuestra reunión 1:1, unas preguntas rápidas para llegar ya sabiendo de qué quieres hablar.',
+      introBody: 'Antes de nuestra llamada, unas preguntas rápidas para llegar ya sabiendo de qué quieres hablar.',
       introCta: 'Vamos',
       back: 'Atrás',
       next: 'Siguiente',

@@ -15,7 +15,7 @@ const SOCIAL_LINKS = [
     ),
   },
   {
-    label: 'Book a 1:1',
+    label: 'Book a call',
     href: '/contact',
     external: false,
     icon: (
