@@ -95,10 +95,19 @@ export default function Footer() {
           )}
         </div>
 
-        {/* Copyright */}
-        <p className="text-xs uppercase tracking-widest" style={{ color: 'var(--white-35)' }}>
-          © 2026 Haniel Rolemberg. All rights reserved.
-        </p>
+        {/* Copyright + legal */}
+        <div className="flex items-center gap-4">
+          <p className="text-xs uppercase tracking-widest" style={{ color: 'var(--white-35)' }}>
+            © 2026 Haniel Rolemberg. All rights reserved.
+          </p>
+          <LocaleLink
+            href="/privacy"
+            className="text-xs uppercase tracking-widest underline transition-colors duration-200"
+            style={{ color: 'var(--white-35)' }}
+          >
+            Privacy
+          </LocaleLink>
+        </div>
       </div>
     </footer>
   )

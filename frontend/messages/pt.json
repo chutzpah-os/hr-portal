@@ -187,14 +187,15 @@
     "lastName": "Sobrenome",
     "country": "País",
     "email": "E-mail",
-    "consentLabel": "Concordo em ser contatado(a) no futuro sobre esse e outros conteúdos relacionados, e autorizo o armazenamento do meu nome, país e e-mail para essa finalidade, de acordo com a LGPD/GDPR. Você pode pedir a exclusão desses dados a qualquer momento.",
+    "consentLabel": "Concordo em ser contatado(a) no futuro sobre esse e outros conteúdos relacionados, e autorizo o armazenamento do meu nome, país e e-mail para essa finalidade, de acordo com a LGPD/GDPR. Você pode pedir a exclusão desses dados a qualquer momento — veja a <privacy>política de privacidade</privacy> pra mais detalhes.",
     "submit": "Baixar a amostra gratuita",
     "submitting": "Enviando...",
-    "downloadsLabel": "pessoas já baixaram",
     "successTitle": "Pronto — confira seu download",
-    "successBody": "Seu download deve começar automaticamente. Se não começar,",
-    "successLink": "clique aqui",
-    "errorGeneric": "Deu algo errado. Tenta de novo em instantes."
+    "successBody": "Seu livreto está pronto.",
+    "successLink": "Abrir o livreto",
+    "errorGeneric": "Deu algo errado. Tenta de novo em instantes.",
+    "counterUnit": "downloads rumo a um milhão de pessoas aprendendo idiomas no mundo todo",
+    "counterRemaining": "faltam {remaining}"
   },
   "hofshilabLaf": {
     "eyebrow": "Programa em destaque",

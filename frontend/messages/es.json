@@ -187,14 +187,15 @@
     "lastName": "Apellido",
     "country": "País",
     "email": "Correo electrónico",
-    "consentLabel": "Acepto ser contactado en el futuro sobre esto y contenido relacionado, y autorizo que se guarden mi nombre, país y correo con ese fin, conforme al RGPD/LGPD. Puedes pedir que se eliminen estos datos en cualquier momento.",
+    "consentLabel": "Acepto ser contactado en el futuro sobre esto y contenido relacionado, y autorizo que se guarden mi nombre, país y correo con ese fin, conforme al RGPD/LGPD. Puedes pedir que se eliminen estos datos en cualquier momento — consulta la <privacy>política de privacidad</privacy> para más detalles.",
     "submit": "Descargar la muestra gratuita",
     "submitting": "Enviando...",
-    "downloadsLabel": "personas ya lo descargaron",
     "successTitle": "Listo — revisa tu descarga",
-    "successBody": "Tu descarga debería empezar sola. Si no empieza,",
-    "successLink": "haz clic aquí",
-    "errorGeneric": "Algo salió mal. Prueba de nuevo en un momento."
+    "successBody": "Tu folleto está listo.",
+    "successLink": "Abrir el folleto",
+    "errorGeneric": "Algo salió mal. Prueba de nuevo en un momento.",
+    "counterUnit": "descargas camino a un millón de personas aprendiendo idiomas en el mundo",
+    "counterRemaining": "faltan {remaining}"
   },
   "hofshilabLaf": {
     "eyebrow": "Programa destacado",

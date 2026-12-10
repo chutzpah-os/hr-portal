@@ -187,14 +187,15 @@
     "lastName": "Nom",
     "country": "Pays",
     "email": "E-mail",
-    "consentLabel": "J'accepte d'être recontacté(e) à l'avenir à ce sujet et sur du contenu similaire, et j'autorise la conservation de mon prénom, pays et e-mail à cette fin, conformément au RGPD/LGPD. Vous pouvez demander la suppression de ces données à tout moment.",
+    "consentLabel": "J'accepte d'être recontacté(e) à l'avenir à ce sujet et sur du contenu similaire, et j'autorise la conservation de mon prénom, pays et e-mail à cette fin, conformément au RGPD/LGPD. Vous pouvez demander la suppression de ces données à tout moment — voir la <privacy>politique de confidentialité</privacy> pour plus de détails.",
     "submit": "Télécharger l'extrait gratuit",
     "submitting": "Envoi en cours...",
-    "downloadsLabel": "personnes l'ont déjà téléchargé",
     "successTitle": "C'est fait — vérifiez votre téléchargement",
-    "successBody": "Le téléchargement devrait démarrer automatiquement. Sinon,",
-    "successLink": "cliquez ici",
-    "errorGeneric": "Un problème est survenu. Réessayez dans un instant."
+    "successBody": "Votre livret est prêt.",
+    "successLink": "Ouvrir le livret",
+    "errorGeneric": "Un problème est survenu. Réessayez dans un instant.",
+    "counterUnit": "téléchargements vers un million de personnes apprenant une langue dans le monde",
+    "counterRemaining": "encore {remaining}"
   },
   "hofshilabLaf": {
     "eyebrow": "Programme phare",

@@ -20,6 +20,7 @@ const TOP_LEVEL_ROUTES = new Set([
   'solutions',
   'challenges',
   'contact',
+  'privacy',
 ])
 
 const LP_SUBDOMAIN = 'lp.hanielrolemberg.com'

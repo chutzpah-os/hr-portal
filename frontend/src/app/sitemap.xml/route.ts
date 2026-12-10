@@ -97,6 +97,7 @@ export async function GET() {
     ...localeEntries('/researches', '2026-05-01', 'monthly', 0.7),
     ...localeEntries('/writing', '2026-05-01', 'monthly', 0.7),
     ...localeEntries('/contact', '2026-08-11', 'monthly', 0.6),
+    ...localeEntries('/privacy', '2026-12-10', 'yearly', 0.3),
     // Translated dynamic pages
     ...localeEntries('/blog', latestPostDate, 'weekly', 0.8),
     ...PRODUCTS.filter((p) => p.active !== false).flatMap((p) =>

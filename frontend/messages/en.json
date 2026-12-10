@@ -187,14 +187,15 @@
     "lastName": "Last name",
     "country": "Country",
     "email": "Email",
-    "consentLabel": "I agree to be contacted in the future about this and related content, and I consent to Haniel Rolemberg storing my name, country, and email for that purpose, in line with GDPR/LGPD. You can ask for this data to be deleted at any time.",
+    "consentLabel": "I agree to be contacted in the future about this and related content, and I consent to Haniel Rolemberg storing my name, country, and email for that purpose, in line with GDPR/LGPD. You can ask for this data to be deleted at any time — see the <privacy>privacy policy</privacy> for details.",
     "submit": "Download the free sample",
     "submitting": "Sending...",
-    "downloadsLabel": "people have downloaded this already",
     "successTitle": "You're in — check your download",
-    "successBody": "Your download should start automatically. If it doesn't,",
-    "successLink": "click here",
-    "errorGeneric": "Something went wrong. Please try again in a moment."
+    "successBody": "Your booklet is ready.",
+    "successLink": "Open the booklet",
+    "errorGeneric": "Something went wrong. Please try again in a moment.",
+    "counterUnit": "downloads toward a million language learners worldwide",
+    "counterRemaining": "{remaining} to go"
   },
   "hofshilabLaf": {
     "eyebrow": "Featured program",

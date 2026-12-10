@@ -2,9 +2,11 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { useTranslations, useLocale } from 'next-intl'
+import { Link } from '@/navigation'
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const POLL_INTERVAL_MS = 5000
+const GOAL = 1_000_000
 
 const inputStyle: React.CSSProperties = {
   border: '1px solid rgba(10,10,15,0.12)',
@@ -138,10 +140,25 @@ export default function LafDownloadForm() {
         {t('subtitle')}
       </p>
       {count !== null && (
-        <p className="text-xs mb-6" style={{ color: 'var(--white-35)' }}>
-          <span style={{ color: 'var(--accent)', fontWeight: 600 }}>{count.toLocaleString(locale)}</span>{' '}
-          {t('downloadsLabel')}
-        </p>
+        <div className="mb-6">
+          <p className="text-xs" style={{ color: 'var(--white-40)' }}>
+            <span style={{ color: 'var(--accent)', fontWeight: 700 }}>{count.toLocaleString(locale)}</span>
+            {' / '}
+            {GOAL.toLocaleString(locale)} {t('counterUnit')}
+          </p>
+          <p className="text-[0.68rem] mt-1" style={{ color: 'var(--white-30)' }}>
+            {t('counterRemaining', { remaining: Math.max(GOAL - count, 0).toLocaleString(locale) })}
+          </p>
+          <div
+            className="h-1 rounded-full overflow-hidden mt-2"
+            style={{ backgroundColor: 'rgba(10,10,15,0.08)', maxWidth: '220px' }}
+          >
+            <div
+              className="h-full rounded-full"
+              style={{ width: `${Math.min(Math.max((count / GOAL) * 100, 0.6), 100)}%`, backgroundColor: 'var(--accent)' }}
+            />
+          </div>
+        </div>
       )}
 
       {status === 'success' ? (
@@ -149,14 +166,22 @@ export default function LafDownloadForm() {
           <p className="text-sm font-medium mb-1" style={{ color: 'var(--accent)' }}>
             {t('successTitle')}
           </p>
-          <p className="text-sm" style={{ color: 'var(--white-55)' }}>
-            {t('successBody')}{' '}
-            {downloadUrl && (
-              <a href={downloadUrl} target="_blank" rel="noopener noreferrer" className="underline" style={{ color: 'var(--accent)' }}>
-                {t('successLink')}
-              </a>
-            )}
+          <p className="text-sm mb-4" style={{ color: 'var(--white-55)' }}>
+            {t('successBody')}
           </p>
+          {downloadUrl && (
+            <a
+              href={downloadUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block text-xs uppercase tracking-widest px-5 py-3 rounded-xl transition-all duration-200"
+              style={{ backgroundColor: 'var(--accent)', color: '#fff' }}
+              onMouseEnter={(e) => (e.currentTarget.style.opacity = '0.85')}
+              onMouseLeave={(e) => (e.currentTarget.style.opacity = '1')}
+            >
+              {t('successLink')}
+            </a>
+          )}
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="flex flex-col gap-3 mt-5">
@@ -178,7 +203,13 @@ export default function LafDownloadForm() {
               style={{ accentColor: 'var(--accent)' }}
             />
             <span className="text-xs leading-relaxed" style={{ color: 'var(--white-45)' }}>
-              {t('consentLabel')}
+              {t.rich('consentLabel', {
+                privacy: (chunks) => (
+                  <Link href="/privacy" target="_blank" className="underline" style={{ color: 'var(--white-55)' }}>
+                    {chunks}
+                  </Link>
+                ),
+              })}
             </span>
           </label>
 

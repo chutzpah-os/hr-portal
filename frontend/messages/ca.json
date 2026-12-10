@@ -187,14 +187,15 @@
     "lastName": "Cognom",
     "country": "País",
     "email": "Correu electrònic",
-    "consentLabel": "Accepto ser contactat en el futur sobre això i continguts relacionats, i autoritzo que es guardin el meu nom, país i correu amb aquesta finalitat, d'acord amb el RGPD/LGPD. Pots demanar l'eliminació d'aquestes dades en qualsevol moment.",
+    "consentLabel": "Accepto ser contactat en el futur sobre això i continguts relacionats, i autoritzo que es guardin el meu nom, país i correu amb aquesta finalitat, d'acord amb el RGPD/LGPD. Pots demanar l'eliminació d'aquestes dades en qualsevol moment — consulta la <privacy>política de privacitat</privacy> per a més detalls.",
     "submit": "Descarregar la mostra gratuïta",
     "submitting": "Enviant...",
-    "downloadsLabel": "persones ja ho han descarregat",
     "successTitle": "Fet — revisa la teva descàrrega",
-    "successBody": "La descàrrega hauria de començar automàticament. Si no comença,",
-    "successLink": "fes clic aquí",
-    "errorGeneric": "Alguna cosa ha fallat. Torna-ho a provar d'aquí un moment."
+    "successBody": "El teu llibret està llest.",
+    "successLink": "Obrir el llibret",
+    "errorGeneric": "Alguna cosa ha fallat. Torna-ho a provar d'aquí un moment.",
+    "counterUnit": "descàrregues cap a un milió de persones aprenent idiomes arreu del món",
+    "counterRemaining": "en falten {remaining}"
   },
   "hofshilabLaf": {
     "eyebrow": "Programa destacat",
