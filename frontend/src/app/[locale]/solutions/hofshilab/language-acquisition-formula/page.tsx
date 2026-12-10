@@ -134,7 +134,7 @@ export default async function LafDownloadPage(
           </div>
 
           <div className="mt-14 max-w-2xl">
-            {product.fullDescription.split('\n\n').map((para, i) => (
+            {(product.lafDescription ?? product.fullDescription).split('\n\n').map((para, i) => (
               <p key={i} className="text-base leading-relaxed mb-5" style={{ color: 'var(--white-70)' }}>
                 {para}
               </p>

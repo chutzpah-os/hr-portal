@@ -14,6 +14,8 @@ interface ProductTranslation {
   tagline: string
   shortDescription: string
   fullDescription: string
+  /** Optional dedicated body copy for a product's own sub-page (e.g. hofshilab's LAF download page), distinct from the product-listing fullDescription. */
+  lafDescription?: string
   tags: string[]
   metrics?: { label: string; value: string }[]
 }
@@ -25,6 +27,8 @@ export interface Product {
   tagline: string
   shortDescription: string
   fullDescription: string
+  /** Optional dedicated body copy for a product's own sub-page (e.g. hofshilab's LAF download page), distinct from the product-listing fullDescription. */
+  lafDescription?: string
   metrics?: { label: string; value: string }[]
   tags: string[]
   status: StartupStage
@@ -201,7 +205,10 @@ Construït per a persones ambicioses que volen moure\'s més ràpid sense perdre
     shortDescription: 'Language learning built on the Language Acquisition Formula (LAF) — a science-grounded methodology for acquiring any language naturally, not studying it.',
     fullDescription: `HofShiLab is the Laboratory of Freedom — "hofshi" means "free" in Hebrew. The lab brings together a handful of products, all built around one goal: your freedom to live, work, and connect can't depend on a single passport. It's flag theory in practice: spread citizenship, residency, bank accounts, and communication across more than one country, so no single government can control the direction of your life on its own.
 
-One of my products is the Language Acquisition Formula (LAF), the method behind my book and the free booklet of the same name. I created LAF because, when I was younger, I couldn't afford the most expensive language schools. Over time, I found out they probably weren't worth paying for anyway. They all followed the same model: the longer a student stayed enrolled, the more the school profited. The student's actual result came second.
+One of my products is the Language Acquisition Formula (LAF), the method behind my book and the free booklet of the same name — built on the idea that language is one of the most literal borders there is. It has its own page below, with the full method and a free download.
+
+Why does a language method live inside a freedom lab? Because connecting people across borders is the whole point. That's also why I created the Problem Solver Foundation: I partner with community and youth-focused programs to connect people across borders and solve problems neither side could solve alone. Teaching a million people to actually speak a new language, for free, is step one.`,
+    lafDescription: `I created LAF because, when I was younger, I couldn't afford the most expensive language schools. Over time, I found out they probably weren't worth paying for anyway. They all followed the same model: the longer a student stayed enrolled, the more the school profited. The student's actual result came second.
 
 LAF works differently. The method combines four elements — Memorization, Spaced Repetition, Comprehensible Input, and Active Output — summed up in the acronym M-SR-CI-AO. It also lays out a 12-week roadmap, organized into checkpoints you need to reach to move forward. Progress depends on what you can actually do in the language, not hours studied or a date on a calendar.
 
@@ -209,9 +216,7 @@ By week 4, your own day becomes study material. Every sentence you needed to say
 
 The booklet states its goal right on the first page: get a million people speaking a new language for free. The content is enough for you to acquire the language on your own. The free version already delivers the complete method. I like money, like everyone else, and if LAF proves its worth, some people will look for individual follow-up later. That's great. The decision, though, is theirs.
 
-Why does a language method live inside a freedom lab? The booklet itself explains it: languages connect people, and connected people find opportunities — in conversations, friendships, jobs, and paths that didn't exist before.
-
-That's the same reason I created the Problem Solver Foundation. I partner with community and youth-focused programs to connect people across borders and solve problems neither side could solve alone. Teaching a million people to actually speak a new language, for free, is step one.`,
+Why give it away to a million people? Because, like the booklet says, languages connect people, and connected people find opportunities — in conversations, friendships, jobs, and paths that didn't exist before. That's step one toward the same goal behind the Problem Solver Foundation: connecting people across borders to solve problems neither side could solve alone.`,
     tags: ['R&D', 'Software', 'Languages'],
     status: 'Ideation',
     image: '/images/hofshilang.png',
@@ -221,17 +226,18 @@ That's the same reason I created the Problem Solver Foundation. I partner with c
       shortDescription: 'Aprendizado de idiomas construído sobre a Language Acquisition Formula (LAF) — uma metodologia embasada em ciência para adquirir qualquer idioma de forma natural, em vez de estudá-lo.',
       fullDescription: `HofShiLab é o Laboratório da Liberdade — "hofshi" significa "livre" em hebraico. O laboratório reúne poucos produtos, todos construídos em torno de um objetivo: sua liberdade de viver, trabalhar e se conectar não pode depender de um único passaporte. É a teoria das bandeiras na prática: distribuir cidadania, residência, contas bancárias e comunicação por mais de um país, para que nenhum governo consiga, sozinho, controlar os rumos da sua vida.
 
-Um dos meus produtos é a Language Acquisition Formula (LAF), o método que está por trás do meu livro e do livreto gratuito de mesmo nome. Criei a LAF porque, quando era mais novo, não tinha dinheiro para pagar as escolas de idiomas mais caras. Com o tempo, descobri que talvez nem valesse a pena pagar por elas. Todas seguiam o mesmo modelo: quanto mais tempo o aluno permanecesse matriculado, mais a escola lucrava. O resultado do aluno ficava em segundo plano.
+Um dos meus produtos é a Language Acquisition Formula (LAF), o método que está por trás do meu livro e do livreto gratuito de mesmo nome — construído a partir da ideia de que o idioma é uma das fronteiras mais literais que existem. Ele tem sua própria página logo abaixo, com o método completo e um download gratuito.
 
-A LAF funciona de outra maneira. O método combina quatro elementos — Memorização, Repetição Espaçada, Insumo Compreensível e Produção Ativa — resumidos na sigla M-SR-CI-AO. Ele também oferece um roteiro de 12 semanas, organizado por checkpoints que você precisa alcançar para avançar. O progresso depende do que você consegue fazer no idioma, e não das horas estudadas ou da data no calendário.
+Por que um método de idiomas vive dentro de um laboratório de liberdade? Porque conectar pessoas através de fronteiras é o objetivo de tudo isso. Foi também por essa razão que criei a Problem Solver Foundation: faço parcerias com programas comunitários e voltados para jovens para conectar pessoas através das fronteiras e resolver problemas que nenhum dos dois lados conseguiria resolver sozinho. Ensinar um milhão de pessoas a falar de verdade um novo idioma, de graça, é o primeiro passo.`,
+      lafDescription: `Criei a LAF porque, quando era mais novo, não tinha dinheiro para pagar as escolas de idiomas mais caras. Com o tempo, descobri que talvez nem valesse a pena pagar por elas. Todas seguiam o mesmo modelo: quanto mais tempo o aluno permanecesse matriculado, mais a escola lucrava. O resultado do aluno ficava em segundo plano.
+
+A LAF funciona de outra maneira. O método combina quatro elementos — Memorização, Repetição Espaçada, Entrada Compreensível e Produção Ativa — resumidos na sigla M-SR-CI-AO. Ele também oferece um roteiro de 12 semanas, organizado por checkpoints que você precisa alcançar para avançar. O progresso depende do que você consegue fazer no idioma, e não das horas estudadas ou da data no calendário.
 
 Na semana 4, o seu próprio dia se transforma em material de estudo. Cada frase que você precisou dizer vai para um caderninho de bolso: seu idioma de um lado, o novo idioma do outro. Esse é o Mirror Method. Você repete o processo até conseguir se comunicar sem o caderno. Na semana 12, já terá tido uma conversa real de pelo menos dez minutos com alguém que não é professor.
 
 O livreto apresenta seu objetivo logo na primeira página: fazer um milhão de pessoas falar um novo idioma de graça. O conteúdo é suficiente para você adquirir o idioma por conta própria. A versão gratuita já entrega o método completo. Eu gosto de dinheiro, como todo mundo, e, se a LAF provar seu valor, algumas pessoas vão procurar acompanhamento individual depois. Isso é ótimo. A decisão, porém, fica com elas.
 
-Por que um método de idiomas vive dentro de um laboratório de liberdade? O próprio livreto explica: idiomas conectam pessoas, e pessoas conectadas encontram oportunidades — em conversas, amizades, empregos e caminhos que antes não existiam.
-
-Foi pela mesma razão que criei a Problem Solver Foundation. Faço parcerias com programas comunitários e voltados para jovens para conectar pessoas através das fronteiras e resolver problemas que nenhum dos dois lados conseguiria resolver sozinho. Ensinar um milhão de pessoas a falar de verdade um novo idioma, de graça, é o primeiro passo.`,
+Por que dar de graça para um milhão de pessoas? Porque, como o próprio livreto diz, idiomas conectam pessoas, e pessoas conectadas encontram oportunidades — em conversas, amizades, empregos e caminhos que antes não existiam. Esse é o primeiro passo rumo ao mesmo objetivo por trás da Problem Solver Foundation: conectar pessoas através de fronteiras para resolver problemas que nenhum dos dois lados resolveria sozinho.`,
       tags: ['P&D', 'Software', 'Idiomas'],
     },
     es: {
@@ -239,7 +245,10 @@ Foi pela mesma razão que criei a Problem Solver Foundation. Faço parcerias com
       shortDescription: 'Aprendizaje de idiomas construido sobre la Language Acquisition Formula (LAF) — una metodología basada en la ciencia para adquirir cualquier idioma de forma natural, en lugar de estudiarlo.',
       fullDescription: `HofShiLab es el Laboratorio de la Libertad — "hofshi" significa "libre" en hebreo. El laboratorio reúne pocos productos, todos construidos alrededor de un objetivo: tu libertad de vivir, trabajar y conectar no puede depender de un solo pasaporte. Es la teoría de las banderas en la práctica: repartir ciudadanía, residencia, cuentas bancarias y comunicación entre más de un país, para que ningún gobierno pueda, por sí solo, controlar el rumbo de tu vida.
 
-Uno de mis productos es la Language Acquisition Formula (LAF), el método detrás de mi libro y del folleto gratuito del mismo nombre. Creé la LAF porque, de joven, no tenía dinero para pagar las escuelas de idiomas más caras. Con el tiempo, descubrí que tal vez ni valía la pena pagarlas. Todas seguían el mismo modelo: cuanto más tiempo permanecía matriculado el alumno, más ganaba la escuela. El resultado del alumno quedaba en segundo plano.
+Uno de mis productos es la Language Acquisition Formula (LAF), el método detrás de mi libro y del folleto gratuito del mismo nombre — construido a partir de la idea de que el idioma es una de las fronteras más literales que existen. Tiene su propia página aquí abajo, con el método completo y una descarga gratuita.
+
+¿Por qué un método de idiomas vive dentro de un laboratorio de libertad? Porque conectar personas a través de fronteras es el objetivo de todo esto. Por esa misma razón creé el Problem Solver Foundation: me asocio con programas comunitarios y juveniles para conectar personas a través de fronteras y resolver problemas que ninguno de los dos lados podría resolver solo. Enseñar a un millón de personas a hablar de verdad un nuevo idioma, gratis, es el primer paso.`,
+      lafDescription: `Creé la LAF porque, de joven, no tenía dinero para pagar las escuelas de idiomas más caras. Con el tiempo, descubrí que tal vez ni valía la pena pagarlas. Todas seguían el mismo modelo: cuanto más tiempo permanecía matriculado el alumno, más ganaba la escuela. El resultado del alumno quedaba en segundo plano.
 
 La LAF funciona de otra manera. El método combina cuatro elementos — Memorización, Repetición Espaciada, Input Comprensible y Producción Activa — resumidos en la sigla M-SR-CI-AO. También ofrece una hoja de ruta de 12 semanas, organizada en checkpoints que tienes que alcanzar para avanzar. El progreso depende de lo que realmente puedes hacer en el idioma, no de las horas estudiadas ni de la fecha en el calendario.
 
@@ -247,9 +256,7 @@ En la semana 4, tu propio día se convierte en material de estudio. Cada frase q
 
 El folleto presenta su objetivo ya en la primera página: lograr que un millón de personas hablen un nuevo idioma gratis. El contenido es suficiente para que adquieras el idioma por tu cuenta. La versión gratuita ya entrega el método completo. Me gusta el dinero, como a todo el mundo, y, si la LAF demuestra su valor, algunas personas buscarán acompañamiento individual después. Eso está genial. La decisión, sin embargo, es de ellas.
 
-¿Por qué un método de idiomas vive dentro de un laboratorio de libertad? El propio folleto lo explica: los idiomas conectan a las personas, y las personas conectadas encuentran oportunidades — en conversaciones, amistades, trabajos y caminos que antes no existían.
-
-Por esa misma razón creé el Problem Solver Foundation. Me asocio con programas comunitarios y juveniles para conectar personas a través de fronteras y resolver problemas que ninguno de los dos lados podría resolver solo. Enseñar a un millón de personas a hablar de verdad un nuevo idioma, gratis, es el primer paso.`,
+¿Por qué regalarlo a un millón de personas? Porque, como dice el propio folleto, los idiomas conectan a las personas, y las personas conectadas encuentran oportunidades — en conversaciones, amistades, trabajos y caminos que antes no existían. Ese es el primer paso hacia el mismo objetivo detrás del Problem Solver Foundation: conectar personas a través de fronteras para resolver problemas que ninguno de los dos lados resolvería solo.`,
       tags: ['I+D', 'Software', 'Idiomas'],
     },
     fr: {
@@ -257,7 +264,10 @@ Por esa misma razón creé el Problem Solver Foundation. Me asocio con programas
       shortDescription: 'Apprentissage des langues construit sur la Language Acquisition Formula (LAF) — une méthodologie fondée sur la science pour acquérir n\'importe quelle langue naturellement, plutôt que de l\'étudier.',
       fullDescription: `HofShiLab est le Laboratoire de la Liberté — « hofshi » signifie « libre » en hébreu. Le laboratoire réunit quelques produits, tous construits autour d\'un seul objectif : votre liberté de vivre, travailler et vous connecter ne peut pas dépendre d\'un seul passeport. C\'est la théorie des drapeaux en pratique : répartir citoyenneté, résidence, comptes bancaires et communication entre plusieurs pays, pour qu\'aucun gouvernement ne puisse, à lui seul, contrôler le cours de votre vie.
 
-L\'un de mes produits est la Language Acquisition Formula (LAF), la méthode derrière mon livre et le livret gratuit du même nom. J\'ai créé LAF parce que, plus jeune, je n\'avais pas les moyens de payer les écoles de langues les plus chères. Avec le temps, j\'ai découvert qu\'elles ne valaient peut-être même pas la peine d\'être payées. Elles suivaient toutes le même modèle : plus l\'élève restait inscrit longtemps, plus l\'école en profitait. Le résultat de l\'élève passait au second plan.
+L\'un de mes produits est la Language Acquisition Formula (LAF), la méthode derrière mon livre et le livret gratuit du même nom — construite à partir de l\'idée que la langue est l\'une des frontières les plus littérales qui soient. Elle a sa propre page juste en dessous, avec la méthode complète et un téléchargement gratuit.
+
+Pourquoi une méthode de langue vit-elle dans un laboratoire de liberté ? Parce que connecter des gens par-delà les frontières, c\'est tout l\'objectif. C\'est aussi pour ça que j\'ai créé la Problem Solver Foundation : je m\'associe à des programmes communautaires et destinés aux jeunes pour connecter des gens par-delà les frontières et résoudre des problèmes qu\'aucun des deux côtés ne pourrait résoudre seul. Apprendre à un million de personnes à vraiment parler une nouvelle langue, gratuitement, c\'est la première étape.`,
+      lafDescription: `J\'ai créé LAF parce que, plus jeune, je n\'avais pas les moyens de payer les écoles de langues les plus chères. Avec le temps, j\'ai découvert qu\'elles ne valaient peut-être même pas la peine d\'être payées. Elles suivaient toutes le même modèle : plus l\'élève restait inscrit longtemps, plus l\'école en profitait. Le résultat de l\'élève passait au second plan.
 
 LAF fonctionne autrement. La méthode combine quatre éléments — Mémorisation, Répétition espacée, Input compréhensible et Production active — résumés dans le sigle M-SR-CI-AO. Elle propose aussi une feuille de route de 12 semaines, organisée en paliers que vous devez atteindre pour avancer. Le progrès dépend de ce que vous êtes réellement capable de faire dans la langue, pas des heures étudiées ni d\'une date sur le calendrier.
 
@@ -265,9 +275,7 @@ En semaine 4, votre propre journée devient matière d\'étude. Chaque phrase do
 
 Le livret présente son objectif dès la première page : faire parler un million de personnes dans une nouvelle langue, gratuitement. Le contenu suffit pour acquérir la langue par vous-même. La version gratuite livre déjà la méthode complète. J\'aime l\'argent, comme tout le monde, et si LAF prouve sa valeur, certaines personnes chercheront un accompagnement individuel plus tard. C\'est très bien. La décision, cependant, leur appartient.
 
-Pourquoi une méthode de langue vit-elle dans un laboratoire de liberté ? Le livret lui-même l\'explique : les langues connectent les gens, et des gens connectés trouvent des opportunités — dans des conversations, des amitiés, des emplois et des chemins qui n\'existaient pas avant.
-
-C\'est pour cette même raison que j\'ai créé la Problem Solver Foundation. Je m\'associe à des programmes communautaires et destinés aux jeunes pour connecter des gens par-delà les frontières et résoudre des problèmes qu\'aucun des deux côtés ne pourrait résoudre seul. Apprendre à un million de personnes à vraiment parler une nouvelle langue, gratuitement, c\'est la première étape.`,
+Pourquoi l\'offrir à un million de personnes ? Parce que, comme le dit le livret lui-même, les langues connectent les gens, et des gens connectés trouvent des opportunités — dans des conversations, des amitiés, des emplois et des chemins qui n\'existaient pas avant. C\'est la première étape vers le même objectif que la Problem Solver Foundation : connecter des gens par-delà les frontières pour résoudre des problèmes qu\'aucun des deux côtés ne résoudrait seul.`,
       tags: ['R&D', 'Logiciel', 'Langues'],
     },
     ca: {
@@ -275,7 +283,10 @@ C\'est pour cette même raison que j\'ai créé la Problem Solver Foundation. Je
       shortDescription: 'Aprenentatge d\'idiomes construït sobre la Language Acquisition Formula (LAF) — una metodologia basada en la ciència per adquirir qualsevol idioma de forma natural, en lloc d\'estudiar-lo.',
       fullDescription: `HofShiLab és el Laboratori de la Llibertat — "hofshi" vol dir "lliure" en hebreu. El laboratori reuneix pocs productes, tots construïts al voltant d\'un objectiu: la teva llibertat de viure, treballar i connectar no pot dependre d\'un sol passaport. És la teoria de les banderes a la pràctica: repartir ciutadania, residència, comptes bancaris i comunicació entre més d\'un país, perquè cap govern pugui, tot sol, controlar el rumb de la teva vida.
 
-Un dels meus productes és la Language Acquisition Formula (LAF), el mètode que hi ha darrere el meu llibre i el llibret gratuït del mateix nom. Vaig crear la LAF perquè, quan era més jove, no tenia diners per pagar les escoles d\'idiomes més cares. Amb el temps, vaig descobrir que potser ni valia la pena pagar-les. Totes seguien el mateix model: com més temps es quedava matriculat l\'alumne, més guanyava l\'escola. El resultat de l\'alumne quedava en segon pla.
+Un dels meus productes és la Language Acquisition Formula (LAF), el mètode que hi ha darrere el meu llibre i el llibret gratuït del mateix nom — construït a partir de la idea que l\'idioma és una de les fronteres més literals que existeixen. Té la seva pròpia pàgina just a sota, amb el mètode complet i una descàrrega gratuïta.
+
+Per què un mètode d\'idiomes viu dins d\'un laboratori de llibertat? Perquè connectar persones a través de fronteres és l\'objectiu de tot plegat. Va ser també per aquesta raó que vaig crear el Problem Solver Foundation: m\'associo amb programes comunitaris i per a joves per connectar persones a través de fronteres i resoldre problemes que cap dels dos costats podria resoldre sol. Ensenyar a un milió de persones a parlar de debò un nou idioma, gratis, és el primer pas.`,
+      lafDescription: `Vaig crear la LAF perquè, quan era més jove, no tenia diners per pagar les escoles d\'idiomes més cares. Amb el temps, vaig descobrir que potser ni valia la pena pagar-les. Totes seguien el mateix model: com més temps es quedava matriculat l\'alumne, més guanyava l\'escola. El resultat de l\'alumne quedava en segon pla.
 
 La LAF funciona d\'una altra manera. El mètode combina quatre elements — Memorització, Repetició Espaiada, Input Comprensible i Producció Activa — resumits en la sigla M-SR-CI-AO. També ofereix un full de ruta de 12 setmanes, organitzat en checkpoints que has d\'assolir per avançar. El progrés depèn del que realment pots fer en l\'idioma, no de les hores estudiades ni de la data al calendari.
 
@@ -283,9 +294,7 @@ A la setmana 4, el teu propi dia es converteix en material d\'estudi. Cada frase
 
 El llibret presenta el seu objectiu ja a la primera pàgina: fer que un milió de persones parlin un nou idioma gratis. El contingut és suficient perquè adquireixis l\'idioma pel teu compte. La versió gratuïta ja entrega el mètode complet. M\'agraden els diners, com a tothom, i, si la LAF demostra el seu valor, algunes persones buscaran acompanyament individual més endavant. Això és genial. La decisió, però, és seva.
 
-Per què un mètode d\'idiomes viu dins d\'un laboratori de llibertat? El mateix llibret ho explica: els idiomes connecten persones, i les persones connectades troben oportunitats — en converses, amistats, feines i camins que abans no existien.
-
-Va ser per aquesta mateixa raó que vaig crear el Problem Solver Foundation. M\'associo amb programes comunitaris i per a joves per connectar persones a través de fronteres i resoldre problemes que cap dels dos costats podria resoldre sol. Ensenyar a un milió de persones a parlar de debò un nou idioma, gratis, és el primer pas.`,
+Per què regalar-ho a un milió de persones? Perquè, tal com diu el mateix llibret, els idiomes connecten persones, i les persones connectades troben oportunitats — en converses, amistats, feines i camins que abans no existien. Aquest és el primer pas cap al mateix objectiu que hi ha darrere la Problem Solver Foundation: connectar persones a través de fronteres per resoldre problemes que cap dels dos costats resoldria sol.`,
       tags: ['R+D', 'Programari', 'Idiomes'],
     },
   },
