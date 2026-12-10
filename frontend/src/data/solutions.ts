@@ -227,7 +227,7 @@ If it works for you, I'll ask for one thing: share it with three more people. Th
     status: 'Ideation',
     image: '/images/hofshilab-laf-logo.png',
     imageFit: 'cover',
-    modalImage: '/images/hofshilab-learning-mobile.png',
+    modalImage: '/images/hofshilab-laf-acquisition-mobile.png',
     modalImageVariant: 'phone',
     pt: {
       tagline: 'Liberdade, espalhada por fronteiras.',
