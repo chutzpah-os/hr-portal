@@ -31,14 +31,25 @@ export default function middleware(request: NextRequest) {
 
   // lp.hanielrolemberg.com/* -> /lp (internal path), any subpath collapses to /lp.
   // Same Vercel project/deployment as the main domain — see plan doc for the
-  // Vercel/DNS setup this depends on.
+  // Vercel/DNS setup this depends on. A leading locale segment (e.g. /en,
+  // /pt) is preserved as ?locale= so the flow still picks it up — it would
+  // otherwise be silently dropped by the pathname rewrite below.
   if (hostname === LP_SUBDOMAIN || hostname.startsWith(`${LP_SUBDOMAIN}:`)) {
     if (pathname.startsWith('/_next') || pathname.includes('.')) {
       return NextResponse.next()
     }
     const url = request.nextUrl.clone()
+    const firstSegment = pathname.split('/').filter(Boolean)[0]?.toLowerCase()
+    const params = new URLSearchParams(search)
+    if (
+      firstSegment &&
+      !params.has('locale') &&
+      routing.locales.includes(firstSegment as (typeof routing.locales)[number])
+    ) {
+      params.set('locale', firstSegment)
+    }
     url.pathname = '/lp'
-    url.search = search
+    url.search = params.toString() ? `?${params.toString()}` : ''
     return NextResponse.rewrite(url)
   }
 
