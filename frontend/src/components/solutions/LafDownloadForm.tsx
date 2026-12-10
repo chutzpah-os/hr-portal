@@ -54,6 +54,7 @@ export default function LafDownloadForm() {
   const [lastName, setLastName] = useState('')
   const [country, setCountry] = useState('')
   const [email, setEmail] = useState('')
+  const [website, setWebsite] = useState('') // honeypot — real visitors never fill this
   const [consent, setConsent] = useState(false)
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
   const [count, setCount] = useState<number | null>(null)
@@ -102,6 +103,7 @@ export default function LafDownloadForm() {
           email: email.trim(),
           consent,
           locale,
+          website,
         }),
       })
       if (!res.ok) {
@@ -185,6 +187,15 @@ export default function LafDownloadForm() {
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="flex flex-col gap-3 mt-5">
+          <input
+            type="text"
+            value={website}
+            onChange={(e) => setWebsite(e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', opacity: 0 }}
+          />
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <Field value={firstName} onChange={setFirstName} placeholder={t('firstName')} autoComplete="given-name" disabled={status === 'loading'} />
             <Field value={lastName} onChange={setLastName} placeholder={t('lastName')} autoComplete="family-name" disabled={status === 'loading'} />

@@ -25,7 +25,13 @@ export async function POST(request: Request) {
     return NextResponse.json({ message: 'Invalid request body' }, { status: 400 })
   }
 
-  const { firstName, lastName, country, email, consent, locale } = body as Record<string, unknown>
+  const { firstName, lastName, country, email, consent, locale, website } = body as Record<string, unknown>
+
+  // Honeypot: a hidden field real visitors never see or fill. Bots that
+  // blindly fill every input on the page trip this instantly.
+  if (typeof website === 'string' && website.trim().length > 0) {
+    return NextResponse.json({ message: 'Verification failed' }, { status: 400 })
+  }
 
   if (typeof firstName !== 'string' || firstName.trim().length < 1 || firstName.trim().length > 80) {
     return NextResponse.json({ message: 'firstName is required' }, { status: 400 })
@@ -45,6 +51,17 @@ export async function POST(request: Request) {
 
   const normalizedEmail = email.trim().toLowerCase()
   const collection = firestoreCollection(COLLECTION)
+  const downloadUrl =
+    typeof locale === 'string' && locale in LAF_DOWNLOAD_PATHS ? LAF_DOWNLOAD_PATHS[locale] : DEFAULT_LAF_DOWNLOAD_PATH
+
+  // Idempotent on email: a genuine visitor re-downloading (new tab, lost
+  // the file) just gets the link again instead of an error or a duplicate
+  // row — this also keeps the counter from being inflated by resubmits.
+  const existing = await collection.where('email', '==', normalizedEmail).limit(1).get()
+  if (!existing.empty) {
+    const snapshot = await collection.count().get()
+    return NextResponse.json({ message: 'ok', downloadUrl, count: snapshot.data().count }, { status: 200 })
+  }
 
   await collection.add({
     firstName: firstName.trim(),
@@ -57,8 +74,6 @@ export async function POST(request: Request) {
   })
 
   const snapshot = await collection.count().get()
-  const downloadUrl =
-    typeof locale === 'string' && locale in LAF_DOWNLOAD_PATHS ? LAF_DOWNLOAD_PATHS[locale] : DEFAULT_LAF_DOWNLOAD_PATH
 
   return NextResponse.json({ message: 'ok', downloadUrl, count: snapshot.data().count }, { status: 201 })
 }
