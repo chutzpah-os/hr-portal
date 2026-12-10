@@ -216,7 +216,9 @@ By week 4, your own day becomes study material. Every sentence you needed to say
 
 The booklet states its goal right on the first page: get a million people speaking a new language for free. The content is enough for you to acquire the language on your own. The free version already delivers the complete method. I like money, like everyone else, and if LAF proves its worth, some people will look for individual follow-up later. That's great. The decision, though, is theirs.
 
-Why give it away to a million people? Because, like the booklet says, languages connect people, and connected people find opportunities — in conversations, friendships, jobs, and paths that didn't exist before. That's step one toward the same goal behind the Problem Solver Foundation: connecting people across borders to solve problems neither side could solve alone.`,
+Why give it away to a million people? Because I don't have the marketing budget of the big language schools — I work alone. The more people find out the method works and talk about it, the more people get access to something that actually works, and that builds recognition for my work. That recognition is what, later on, brings some people to my training and one-on-one coaching. Everyone wins in that equation — but you don't need to buy anything from me to acquire a language, because the complete method is already in this booklet.
+
+If it works for you, I'll ask for one thing: share it with three more people. That's how we go further, reach more people, connect more people, and open up more opportunities — the same logic behind the Problem Solver Foundation: connecting people across borders to solve problems neither side could solve alone.`,
     tags: ['R&D', 'Software', 'Languages'],
     status: 'Ideation',
     image: '/images/hofshilang.png',
@@ -237,7 +239,9 @@ Na semana 4, o seu próprio dia se transforma em material de estudo. Cada frase 
 
 O livreto apresenta seu objetivo logo na primeira página: fazer um milhão de pessoas falar um novo idioma de graça. O conteúdo é suficiente para você adquirir o idioma por conta própria. A versão gratuita já entrega o método completo. Eu gosto de dinheiro, como todo mundo, e, se a LAF provar seu valor, algumas pessoas vão procurar acompanhamento individual depois. Isso é ótimo. A decisão, porém, fica com elas.
 
-Por que dar de graça para um milhão de pessoas? Porque, como o próprio livreto diz, idiomas conectam pessoas, e pessoas conectadas encontram oportunidades — em conversas, amizades, empregos e caminhos que antes não existiam. Esse é o primeiro passo rumo ao mesmo objetivo por trás da Problem Solver Foundation: conectar pessoas através de fronteiras para resolver problemas que nenhum dos dois lados resolveria sozinho.`,
+Por que dar de graça para um milhão de pessoas? Porque eu não tenho o orçamento de marketing das grandes escolas de idiomas — trabalho sozinho. Quanto mais gente conhecer o método e falar dele, mais pessoas têm acesso a algo que realmente funciona, e isso gera reconhecimento para o meu trabalho. Esse reconhecimento é o que, mais tarde, traz interesse de algumas pessoas pelos meus treinamentos e acompanhamentos individuais. Todo mundo ganha nessa equação — mas você não precisa comprar nada meu voltado a idiomas, porque o método completo já está neste livreto.
+
+Se ele funcionar para você, peço uma única coisa: compartilhe com mais três pessoas. É assim que vamos mais longe, impactamos mais gente, conectamos mais gente e abrimos mais oportunidades — a mesma lógica por trás da Problem Solver Foundation: conectar pessoas através de fronteiras para resolver problemas que nenhum dos dois lados resolveria sozinho.`,
       tags: ['P&D', 'Software', 'Idiomas'],
     },
     es: {
@@ -256,7 +260,9 @@ En la semana 4, tu propio día se convierte en material de estudio. Cada frase q
 
 El folleto presenta su objetivo ya en la primera página: lograr que un millón de personas hablen un nuevo idioma gratis. El contenido es suficiente para que adquieras el idioma por tu cuenta. La versión gratuita ya entrega el método completo. Me gusta el dinero, como a todo el mundo, y, si la LAF demuestra su valor, algunas personas buscarán acompañamiento individual después. Eso está genial. La decisión, sin embargo, es de ellas.
 
-¿Por qué regalarlo a un millón de personas? Porque, como dice el propio folleto, los idiomas conectan a las personas, y las personas conectadas encuentran oportunidades — en conversaciones, amistades, trabajos y caminos que antes no existían. Ese es el primer paso hacia el mismo objetivo detrás del Problem Solver Foundation: conectar personas a través de fronteras para resolver problemas que ninguno de los dos lados resolvería solo.`,
+¿Por qué regalarlo a un millón de personas? Porque no tengo el presupuesto de marketing de las grandes escuelas de idiomas — trabajo solo. Cuanta más gente descubra que el método funciona y hable de él, más personas tienen acceso a algo que realmente funciona, y eso genera reconocimiento para mi trabajo. Ese reconocimiento es lo que, más adelante, atrae a algunas personas hacia mis formaciones y acompañamientos individuales. Todos ganan en esa ecuación — pero no necesitas comprarme nada relacionado con idiomas, porque el método completo ya está en este folleto.
+
+Si te funciona, te pido una sola cosa: compártelo con tres personas más. Así llegamos más lejos, impactamos a más gente, conectamos a más gente y abrimos más oportunidades — la misma lógica detrás del Problem Solver Foundation: conectar personas a través de fronteras para resolver problemas que ninguno de los dos lados resolvería solo.`,
       tags: ['I+D', 'Software', 'Idiomas'],
     },
     fr: {
@@ -275,7 +281,9 @@ En semaine 4, votre propre journée devient matière d\'étude. Chaque phrase do
 
 Le livret présente son objectif dès la première page : faire parler un million de personnes dans une nouvelle langue, gratuitement. Le contenu suffit pour acquérir la langue par vous-même. La version gratuite livre déjà la méthode complète. J\'aime l\'argent, comme tout le monde, et si LAF prouve sa valeur, certaines personnes chercheront un accompagnement individuel plus tard. C\'est très bien. La décision, cependant, leur appartient.
 
-Pourquoi l\'offrir à un million de personnes ? Parce que, comme le dit le livret lui-même, les langues connectent les gens, et des gens connectés trouvent des opportunités — dans des conversations, des amitiés, des emplois et des chemins qui n\'existaient pas avant. C\'est la première étape vers le même objectif que la Problem Solver Foundation : connecter des gens par-delà les frontières pour résoudre des problèmes qu\'aucun des deux côtés ne résoudrait seul.`,
+Pourquoi l\'offrir à un million de personnes ? Parce que je n\'ai pas le budget marketing des grandes écoles de langues — je travaille seul. Plus les gens découvrent que la méthode fonctionne et en parlent, plus de personnes ont accès à quelque chose qui fonctionne vraiment, et ça crée de la reconnaissance pour mon travail. Cette reconnaissance, c\'est ce qui, plus tard, amène certaines personnes vers mes formations et mon accompagnement individuel. Tout le monde y gagne dans cette équation — mais vous n\'avez rien à m\'acheter pour acquérir une langue, parce que la méthode complète est déjà dans ce livret.
+
+Si elle fonctionne pour vous, je vous demande une seule chose : partagez-la avec trois personnes de plus. C\'est comme ça qu\'on va plus loin, qu\'on touche plus de gens, qu\'on connecte plus de gens et qu\'on ouvre plus d\'opportunités — la même logique derrière la Problem Solver Foundation : connecter des gens par-delà les frontières pour résoudre des problèmes qu\'aucun des deux côtés ne résoudrait seul.`,
       tags: ['R&D', 'Logiciel', 'Langues'],
     },
     ca: {
@@ -294,7 +302,9 @@ A la setmana 4, el teu propi dia es converteix en material d\'estudi. Cada frase
 
 El llibret presenta el seu objectiu ja a la primera pàgina: fer que un milió de persones parlin un nou idioma gratis. El contingut és suficient perquè adquireixis l\'idioma pel teu compte. La versió gratuïta ja entrega el mètode complet. M\'agraden els diners, com a tothom, i, si la LAF demostra el seu valor, algunes persones buscaran acompanyament individual més endavant. Això és genial. La decisió, però, és seva.
 
-Per què regalar-ho a un milió de persones? Perquè, tal com diu el mateix llibret, els idiomes connecten persones, i les persones connectades troben oportunitats — en converses, amistats, feines i camins que abans no existien. Aquest és el primer pas cap al mateix objectiu que hi ha darrere la Problem Solver Foundation: connectar persones a través de fronteres per resoldre problemes que cap dels dos costats resoldria sol.`,
+Per què regalar-ho a un milió de persones? Perquè no tinc el pressupost de màrqueting de les grans escoles d\'idiomes — treballo tot sol. Com més gent descobreixi que el mètode funciona i en parli, més persones tenen accés a una cosa que de debò funciona, i això genera reconeixement per a la meva feina. Aquest reconeixement és el que, més endavant, porta algunes persones cap als meus cursos i acompanyaments individuals. Tothom hi guanya en aquesta equació — però no cal que em compris res relacionat amb idiomes, perquè el mètode complet ja és en aquest llibret.
+
+Si et funciona, et demano només una cosa: comparteix-lo amb tres persones més. Així anem més lluny, arribem a més gent, connectem més gent i obrim més oportunitats — la mateixa lògica que hi ha darrere la Problem Solver Foundation: connectar persones a través de fronteres per resoldre problemes que cap dels dos costats resoldria sol.`,
       tags: ['R+D', 'Programari', 'Idiomes'],
     },
   },
