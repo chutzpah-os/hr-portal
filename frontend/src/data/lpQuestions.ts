@@ -108,9 +108,11 @@ export const LP_QUESTIONS: LpQuestion[] = [
     },
   },
   {
+    // Disabled until a real video replaces the placeholder — re-enable
+    // (active: true or remove this flag) once videoUrl points to it.
     id: 'intro_video',
+    active: false,
     type: 'video',
-    // Placeholder video — swap for the real VSL later.
     videoUrl: 'https://www.youtube.com/embed/jNQXAC9IVRw',
     prompt: 'Before we go on, take a minute to watch this',
     pt: { prompt: 'Antes de continuar, assista a isso por um minuto' },
