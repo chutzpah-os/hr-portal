@@ -232,9 +232,9 @@ export default async function ProductPage(
           {/* Modal photo */}
           {product.modalImage && (
             <div
-              className="rounded-2xl overflow-hidden mb-10"
+              className={`rounded-2xl overflow-hidden mb-10 ${product.modalImageVariant === 'phone' ? 'max-w-[280px] mx-auto' : ''}`}
               style={{
-                aspectRatio: '16/9',
+                aspectRatio: product.modalImageVariant === 'phone' ? '9/16' : '16/9',
                 position: 'relative',
                 border: '1px solid rgba(10,10,15,0.07)',
               }}
@@ -243,7 +243,7 @@ export default async function ProductPage(
                 src={product.modalImage}
                 alt={`${product.name} — photo`}
                 fill
-                sizes="(max-width: 768px) 100vw, 768px"
+                sizes={product.modalImageVariant === 'phone' ? '280px' : '(max-width: 768px) 100vw, 768px'}
                 className="object-cover object-top"
               />
             </div>

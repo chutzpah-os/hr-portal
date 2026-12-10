@@ -35,6 +35,8 @@ export interface Product {
   image?: string
   imageFit?: 'contain' | 'cover'
   modalImage?: string
+  /** 'phone' renders modalImage as a narrow 9:16 portrait block instead of the default full-width 16:9 photo. */
+  modalImageVariant?: 'full' | 'phone'
   cta?: { label: string; href: string; external?: boolean }
   pt?: ProductTranslation
   es?: ProductTranslation
@@ -205,7 +207,9 @@ Construït per a persones ambicioses que volen moure\'s més ràpid sense perdre
     shortDescription: 'Language learning built on the Language Acquisition Formula (LAF) — a science-grounded methodology for acquiring any language naturally, not studying it.',
     fullDescription: `HofShiLab is the Laboratory of Freedom — "hofshi" means "free" in Hebrew. The lab brings together a handful of products, all built around one goal: your freedom to live, work, and connect can't depend on a single passport. It's flag theory in practice: spread citizenship, residency, bank accounts, and communication across more than one country, so no single government can control the direction of your life on its own.
 
-One of my products is the Language Acquisition Formula (LAF), the method behind my book and the free booklet of the same name — built on the idea that language is one of the most literal borders there is. It has its own page below, with the full method and a free download.
+Right now I'm building two things at once: HofShiLab OS, the dashboard pictured above, and the Languages app pictured further down — both still in progress, both growing piece by piece. Language is one of the most literal borders there is, which is part of why it's one of the first pieces in motion.
+
+One of the products behind that Languages app is the Language Acquisition Formula (LAF), the method behind my book and the free booklet of the same name. It has its own page below, with the full method and a free download.
 
 Why does a language method live inside a freedom lab? Because connecting people across borders is the whole point. That's also why I created the Problem Solver Foundation: I partner with community and youth-focused programs to connect people across borders and solve problems neither side could solve alone. Teaching a million people to actually speak a new language, for free, is step one.`,
     lafDescription: `I created LAF because, when I was younger, I couldn't afford the most expensive language schools. Over time, I found out they probably weren't worth paying for anyway. They all followed the same model: the longer a student stayed enrolled, the more the school profited. The student's actual result came second.
@@ -223,12 +227,16 @@ If it works for you, I'll ask for one thing: share it with three more people. Th
     status: 'Ideation',
     image: '/images/hofshilab-laf-logo.png',
     imageFit: 'cover',
+    modalImage: '/images/hofshilab-learning-mobile.png',
+    modalImageVariant: 'phone',
     pt: {
       tagline: 'Liberdade, espalhada por fronteiras.',
       shortDescription: 'Aprendizado de idiomas construído sobre a Language Acquisition Formula (LAF) — uma metodologia embasada em ciência para adquirir qualquer idioma de forma natural, em vez de estudá-lo.',
       fullDescription: `HofShiLab é o Laboratório da Liberdade — "hofshi" significa "livre" em hebraico. O laboratório reúne poucos produtos, todos construídos em torno de um objetivo: sua liberdade de viver, trabalhar e se conectar não pode depender de um único passaporte. É a teoria das bandeiras na prática: distribuir cidadania, residência, contas bancárias e comunicação por mais de um país, para que nenhum governo consiga, sozinho, controlar os rumos da sua vida.
 
-Um dos meus produtos é a Language Acquisition Formula (LAF), o método que está por trás do meu livro e do livreto gratuito de mesmo nome — construído a partir da ideia de que o idioma é uma das fronteiras mais literais que existem. Ele tem sua própria página logo abaixo, com o método completo e um download gratuito.
+No momento estou construindo duas coisas ao mesmo tempo: o HofShiLab OS, o painel na imagem acima, e o app de Idiomas, na imagem logo mais abaixo — os dois ainda em andamento, crescendo pedaço por pedaço. O idioma é uma das fronteiras mais literais que existem, e é parte do motivo pelo qual ele é uma das primeiras peças em movimento.
+
+Um dos produtos por trás desse app de Idiomas é a Language Acquisition Formula (LAF), o método que está por trás do meu livro e do livreto gratuito de mesmo nome. Ele tem sua própria página logo abaixo, com o método completo e um download gratuito.
 
 Por que um método de idiomas vive dentro de um laboratório de liberdade? Porque conectar pessoas através de fronteiras é o objetivo de tudo isso. Foi também por essa razão que criei a Problem Solver Foundation: faço parcerias com programas comunitários e voltados para jovens para conectar pessoas através das fronteiras e resolver problemas que nenhum dos dois lados conseguiria resolver sozinho. Ensinar um milhão de pessoas a falar de verdade um novo idioma, de graça, é o primeiro passo.`,
       lafDescription: `Criei a LAF porque, quando era mais novo, não tinha dinheiro para pagar as escolas de idiomas mais caras. Com o tempo, descobri que talvez nem valesse a pena pagar por elas. Todas seguiam o mesmo modelo: quanto mais tempo o aluno permanecesse matriculado, mais a escola lucrava. O resultado do aluno ficava em segundo plano.
@@ -249,7 +257,9 @@ Se ele funcionar para você, peço uma única coisa: compartilhe com mais três 
       shortDescription: 'Aprendizaje de idiomas construido sobre la Language Acquisition Formula (LAF) — una metodología basada en la ciencia para adquirir cualquier idioma de forma natural, en lugar de estudiarlo.',
       fullDescription: `HofShiLab es el Laboratorio de la Libertad — "hofshi" significa "libre" en hebreo. El laboratorio reúne pocos productos, todos construidos alrededor de un objetivo: tu libertad de vivir, trabajar y conectar no puede depender de un solo pasaporte. Es la teoría de las banderas en la práctica: repartir ciudadanía, residencia, cuentas bancarias y comunicación entre más de un país, para que ningún gobierno pueda, por sí solo, controlar el rumbo de tu vida.
 
-Uno de mis productos es la Language Acquisition Formula (LAF), el método detrás de mi libro y del folleto gratuito del mismo nombre — construido a partir de la idea de que el idioma es una de las fronteras más literales que existen. Tiene su propia página aquí abajo, con el método completo y una descarga gratuita.
+Ahora mismo estoy construyendo dos cosas a la vez: HofShiLab OS, el panel de la imagen de arriba, y la app de Idiomas, en la imagen más abajo — las dos todavía en marcha, creciendo pieza por pieza. El idioma es una de las fronteras más literales que existen, y por eso es una de las primeras piezas en movimiento.
+
+Uno de los productos detrás de esa app de Idiomas es la Language Acquisition Formula (LAF), el método detrás de mi libro y del folleto gratuito del mismo nombre. Tiene su propia página aquí abajo, con el método completo y una descarga gratuita.
 
 ¿Por qué un método de idiomas vive dentro de un laboratorio de libertad? Porque conectar personas a través de fronteras es el objetivo de todo esto. Por esa misma razón creé el Problem Solver Foundation: me asocio con programas comunitarios y juveniles para conectar personas a través de fronteras y resolver problemas que ninguno de los dos lados podría resolver solo. Enseñar a un millón de personas a hablar de verdad un nuevo idioma, gratis, es el primer paso.`,
       lafDescription: `Creé la LAF porque, de joven, no tenía dinero para pagar las escuelas de idiomas más caras. Con el tiempo, descubrí que tal vez ni valía la pena pagarlas. Todas seguían el mismo modelo: cuanto más tiempo permanecía matriculado el alumno, más ganaba la escuela. El resultado del alumno quedaba en segundo plano.
@@ -270,7 +280,9 @@ Si te funciona, te pido una sola cosa: compártelo con tres personas más. Así 
       shortDescription: 'Apprentissage des langues construit sur la Language Acquisition Formula (LAF) — une méthodologie fondée sur la science pour acquérir n\'importe quelle langue naturellement, plutôt que de l\'étudier.',
       fullDescription: `HofShiLab est le Laboratoire de la Liberté — « hofshi » signifie « libre » en hébreu. Le laboratoire réunit quelques produits, tous construits autour d\'un seul objectif : votre liberté de vivre, travailler et vous connecter ne peut pas dépendre d\'un seul passeport. C\'est la théorie des drapeaux en pratique : répartir citoyenneté, résidence, comptes bancaires et communication entre plusieurs pays, pour qu\'aucun gouvernement ne puisse, à lui seul, contrôler le cours de votre vie.
 
-L\'un de mes produits est la Language Acquisition Formula (LAF), la méthode derrière mon livre et le livret gratuit du même nom — construite à partir de l\'idée que la langue est l\'une des frontières les plus littérales qui soient. Elle a sa propre page juste en dessous, avec la méthode complète et un téléchargement gratuit.
+En ce moment, je construis deux choses à la fois : HofShiLab OS, le tableau de bord sur l\'image ci-dessus, et l\'application Langues, sur l\'image plus bas — toutes les deux encore en chantier, qui avancent morceau par morceau. La langue est l\'une des frontières les plus littérales qui soient, et c\'est en partie pour ça qu\'elle fait partie des premières pièces en mouvement.
+
+L\'un des produits derrière cette application Langues est la Language Acquisition Formula (LAF), la méthode derrière mon livre et le livret gratuit du même nom. Elle a sa propre page juste en dessous, avec la méthode complète et un téléchargement gratuit.
 
 Pourquoi une méthode de langue vit-elle dans un laboratoire de liberté ? Parce que connecter des gens par-delà les frontières, c\'est tout l\'objectif. C\'est aussi pour ça que j\'ai créé la Problem Solver Foundation : je m\'associe à des programmes communautaires et destinés aux jeunes pour connecter des gens par-delà les frontières et résoudre des problèmes qu\'aucun des deux côtés ne pourrait résoudre seul. Apprendre à un million de personnes à vraiment parler une nouvelle langue, gratuitement, c\'est la première étape.`,
       lafDescription: `J\'ai créé LAF parce que, plus jeune, je n\'avais pas les moyens de payer les écoles de langues les plus chères. Avec le temps, j\'ai découvert qu\'elles ne valaient peut-être même pas la peine d\'être payées. Elles suivaient toutes le même modèle : plus l\'élève restait inscrit longtemps, plus l\'école en profitait. Le résultat de l\'élève passait au second plan.
@@ -291,7 +303,9 @@ Si elle fonctionne pour vous, je vous demande une seule chose : partagez-la avec
       shortDescription: 'Aprenentatge d\'idiomes construït sobre la Language Acquisition Formula (LAF) — una metodologia basada en la ciència per adquirir qualsevol idioma de forma natural, en lloc d\'estudiar-lo.',
       fullDescription: `HofShiLab és el Laboratori de la Llibertat — "hofshi" vol dir "lliure" en hebreu. El laboratori reuneix pocs productes, tots construïts al voltant d\'un objectiu: la teva llibertat de viure, treballar i connectar no pot dependre d\'un sol passaport. És la teoria de les banderes a la pràctica: repartir ciutadania, residència, comptes bancaris i comunicació entre més d\'un país, perquè cap govern pugui, tot sol, controlar el rumb de la teva vida.
 
-Un dels meus productes és la Language Acquisition Formula (LAF), el mètode que hi ha darrere el meu llibre i el llibret gratuït del mateix nom — construït a partir de la idea que l\'idioma és una de les fronteres més literals que existeixen. Té la seva pròpia pàgina just a sota, amb el mètode complet i una descàrrega gratuïta.
+Ara mateix estic construint dues coses alhora: el HofShiLab OS, el tauler de la imatge de dalt, i l\'app d\'Idiomes, a la imatge una mica més avall — totes dues encara en marxa, creixent peça a peça. L\'idioma és una de les fronteres més literals que existeixen, i és part del motiu pel qual és una de les primeres peces en moviment.
+
+Un dels productes darrere d\'aquesta app d\'Idiomes és la Language Acquisition Formula (LAF), el mètode que hi ha darrere el meu llibre i el llibret gratuït del mateix nom. Té la seva pròpia pàgina just a sota, amb el mètode complet i una descàrrega gratuïta.
 
 Per què un mètode d\'idiomes viu dins d\'un laboratori de llibertat? Perquè connectar persones a través de fronteres és l\'objectiu de tot plegat. Va ser també per aquesta raó que vaig crear el Problem Solver Foundation: m\'associo amb programes comunitaris i per a joves per connectar persones a través de fronteres i resoldre problemes que cap dels dos costats podria resoldre sol. Ensenyar a un milió de persones a parlar de debò un nou idioma, gratis, és el primer pas.`,
       lafDescription: `Vaig crear la LAF perquè, quan era més jove, no tenia diners per pagar les escoles d\'idiomes més cares. Amb el temps, vaig descobrir que potser ni valia la pena pagar-les. Totes seguien el mateix model: com més temps es quedava matriculat l\'alumne, més guanyava l\'escola. El resultat de l\'alumne quedava en segon pla.
