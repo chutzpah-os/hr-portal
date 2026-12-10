@@ -99,18 +99,6 @@ export default async function LafDownloadPage(
           </nav>
 
           <div className="mb-10 max-w-2xl">
-            <div className="flex flex-wrap gap-2 mb-5">
-              {product.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="text-[0.55rem] uppercase tracking-widest px-2.5 py-0.5 rounded-full"
-                  style={{ backgroundColor: 'rgba(212,119,90,0.08)', color: 'var(--accent)', border: '1px solid rgba(212,119,90,0.18)' }}
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-
             <h1
               className="mb-3"
               style={{

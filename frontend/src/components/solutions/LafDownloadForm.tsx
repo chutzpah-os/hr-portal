@@ -111,12 +111,9 @@ export default function LafDownloadForm() {
       setDownloadUrl(data.downloadUrl ?? null)
       setStatus('success')
       if (data.downloadUrl) {
-        const a = document.createElement('a')
-        a.href = data.downloadUrl
-        a.download = ''
-        document.body.appendChild(a)
-        a.click()
-        a.remove()
+        // Opens in a visible tab (not a silent background download) so it's
+        // harder to miss if the person is about to close the original tab.
+        window.open(data.downloadUrl, '_blank', 'noopener,noreferrer')
       }
     } catch {
       setStatus('error')
@@ -155,7 +152,7 @@ export default function LafDownloadForm() {
           <p className="text-sm" style={{ color: 'var(--white-55)' }}>
             {t('successBody')}{' '}
             {downloadUrl && (
-              <a href={downloadUrl} download className="underline" style={{ color: 'var(--accent)' }}>
+              <a href={downloadUrl} target="_blank" rel="noopener noreferrer" className="underline" style={{ color: 'var(--accent)' }}>
                 {t('successLink')}
               </a>
             )}
