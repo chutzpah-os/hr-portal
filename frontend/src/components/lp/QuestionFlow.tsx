@@ -204,7 +204,7 @@ function FlowInner() {
               className="mb-5 rounded-full overflow-hidden"
               style={{ width: '48px', height: '48px', border: '1px solid rgba(10,10,15,0.1)' }}
             >
-              <Image src="/images/profile.jpg" alt="" width={48} height={48} className="object-cover w-full h-full" />
+              <Image src="/images/portfolio-profile.jpg" alt="" width={48} height={48} className="object-cover w-full h-full" />
             </motion.div>
             <h1
               className="mb-4 font-bold leading-tight"
