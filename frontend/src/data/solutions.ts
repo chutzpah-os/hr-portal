@@ -221,7 +221,7 @@ Why give it away to a million people? Because I don't have the marketing budget 
 If it works for you, I'll ask for one thing: share it with three more people. That's how we go further, reach more people, connect more people, and open up more opportunities — the same logic behind the Problem Solver Foundation: connecting people across borders to solve problems neither side could solve alone.`,
     tags: ['R&D', 'Software', 'Languages'],
     status: 'Ideation',
-    image: '/images/hofshilang.png',
+    image: '/images/hofshilab-laf-logo.png',
     imageFit: 'cover',
     pt: {
       tagline: 'Liberdade, espalhada por fronteiras.',
