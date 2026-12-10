@@ -201,7 +201,10 @@
     "inProgressEyebrow": "En développement",
     "inProgressTitle": "Plus que le livret",
     "inProgressBody": "Le livret que vous téléchargez contient déjà la méthode complète — vous n'avez besoin de rien d'autre pour acquérir une langue avec lui. En parallèle, je construis aussi HofShiLab OS et, à l'intérieur, une application dédiée à la LAF : une version SaaS de cette même feuille de route, avec vos paliers, les révisions de répétition espacée et la Mirror Method directement à l'écran, au lieu du carnet. C'est encore en chantier, et le livret continue de fonctionner avec ou sans elle.",
-    "inProgressCaption": "Un premier écran de l'application LAF — la même feuille de route de 12 semaines, en mouvement."
+    "inProgressCaption": "Un premier écran de l'application LAF — la même feuille de route de 12 semaines, en mouvement.",
+    "moreTitle": "Envie d'aller plus loin ?",
+    "booksLink": "Mes livres sur les langues",
+    "mentorshipLink": "Cours et mentorat"
   },
   "hofshilabLaf": {
     "eyebrow": "Programme phare",

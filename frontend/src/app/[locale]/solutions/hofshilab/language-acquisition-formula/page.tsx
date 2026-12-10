@@ -194,6 +194,28 @@ export default async function LafDownloadPage(
             </div>
           </div>
 
+          <div className="mb-10">
+            <p className="text-[0.55rem] uppercase tracking-widest mb-3" style={{ color: 'var(--white-35)' }}>
+              {tDownload('moreTitle')}
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/writing"
+                className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest px-4 py-2 rounded-full transition-all duration-200"
+                style={{ border: '1px solid var(--accent)', color: 'var(--accent)' }}
+              >
+                {tDownload('booksLink')} →
+              </Link>
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest px-4 py-2 rounded-full transition-all duration-200"
+                style={{ border: '1px solid var(--accent)', color: 'var(--accent)' }}
+              >
+                {tDownload('mentorshipLink')} →
+              </Link>
+            </div>
+          </div>
+
           <div className="pt-8 mt-4" style={{ borderTop: '1px solid rgba(10,10,15,0.07)' }}>
             <Link
               href={`/solutions/${PRODUCT_SLUG}`}

@@ -201,7 +201,10 @@
     "inProgressEyebrow": "In development",
     "inProgressTitle": "More than the booklet",
     "inProgressBody": "The booklet you're downloading already has the complete method — you don't need anything else to acquire a language with it. Alongside it, I'm also building HofShiLab OS and, inside it, a dedicated LAF app: a SaaS version of this same roadmap, with your checkpoints, spaced-repetition reviews, and the Mirror Method built into the screen instead of a notebook. It's still in progress, and the booklet keeps working with or without it.",
-    "inProgressCaption": "An early screen from the LAF app — the same 12-week roadmap, in motion."
+    "inProgressCaption": "An early screen from the LAF app — the same 12-week roadmap, in motion.",
+    "moreTitle": "Want to go further?",
+    "booksLink": "My language books",
+    "mentorshipLink": "Courses & mentorship"
   },
   "hofshilabLaf": {
     "eyebrow": "Featured program",

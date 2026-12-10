@@ -201,7 +201,10 @@
     "inProgressEyebrow": "Em desenvolvimento",
     "inProgressTitle": "Mais do que o livreto",
     "inProgressBody": "O livreto que você está baixando já tem o método completo — você não precisa de mais nada para adquirir um idioma com ele. Além dele, também estou construindo o HofShiLab OS e, dentro dele, um app dedicado à LAF: uma versão em SaaS desse mesmo roteiro, com seus checkpoints, as revisões de repetição espaçada e o Mirror Method direto na tela, em vez do caderninho. Ainda está em construção, e o livreto continua funcionando com ou sem ele.",
-    "inProgressCaption": "Uma tela inicial do app da LAF — o mesmo roteiro de 12 semanas, em movimento."
+    "inProgressCaption": "Uma tela inicial do app da LAF — o mesmo roteiro de 12 semanas, em movimento.",
+    "moreTitle": "Quer ir além?",
+    "booksLink": "Meus livros sobre idiomas",
+    "mentorshipLink": "Cursos e mentorias"
   },
   "hofshilabLaf": {
     "eyebrow": "Programa em destaque",
