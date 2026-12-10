@@ -205,7 +205,7 @@ Construït per a persones ambicioses que volen moure\'s més ràpid sense perdre
     shortDescription: 'Language learning built on the Language Acquisition Formula (LAF) — a science-grounded methodology for acquiring any language naturally, not studying it.',
     fullDescription: `HofShiLab is the Laboratory of Freedom — "hofshi" means "free" in Hebrew. The lab brings together a handful of products, all built around one goal: your freedom to live, work, and connect can't depend on a single passport. It's flag theory in practice: spread citizenship, residency, bank accounts, and communication across more than one country, so no single government can control the direction of your life on its own.
 
-Right now I'm building two things at once: HofShiLab OS, the dashboard pictured above, and the Languages app pictured further down — both still in progress, both growing piece by piece. Language is one of the most literal borders there is, which is part of why it's one of the first pieces in motion.
+Right now I'm building two things at once: HofShiLab OS, the dashboard pictured above, and its Languages app — both still in progress, both growing piece by piece. Language is one of the most literal borders there is, which is part of why it's one of the first pieces in motion.
 
 One of the products behind that Languages app is the Language Acquisition Formula (LAF), the method behind my book and the free booklet of the same name. It has its own page below, with the full method and a free download.
 
@@ -230,7 +230,7 @@ If it works for you, I'll ask for one thing: share it with three more people. Th
       shortDescription: 'Aprendizado de idiomas construído sobre a Language Acquisition Formula (LAF) — uma metodologia embasada em ciência para adquirir qualquer idioma de forma natural, em vez de estudá-lo.',
       fullDescription: `HofShiLab é o Laboratório da Liberdade — "hofshi" significa "livre" em hebraico. O laboratório reúne poucos produtos, todos construídos em torno de um objetivo: sua liberdade de viver, trabalhar e se conectar não pode depender de um único passaporte. É a teoria das bandeiras na prática: distribuir cidadania, residência, contas bancárias e comunicação por mais de um país, para que nenhum governo consiga, sozinho, controlar os rumos da sua vida.
 
-No momento estou construindo duas coisas ao mesmo tempo: o HofShiLab OS, o painel na imagem acima, e o app de Idiomas, na imagem logo mais abaixo — os dois ainda em andamento, crescendo pedaço por pedaço. O idioma é uma das fronteiras mais literais que existem, e é parte do motivo pelo qual ele é uma das primeiras peças em movimento.
+No momento estou construindo duas coisas ao mesmo tempo: o HofShiLab OS, o painel na imagem acima, e o app de Idiomas — os dois ainda em andamento, crescendo pedaço por pedaço. O idioma é uma das fronteiras mais literais que existem, e é parte do motivo pelo qual ele é uma das primeiras peças em movimento.
 
 Um dos produtos por trás desse app de Idiomas é a Language Acquisition Formula (LAF), o método que está por trás do meu livro e do livreto gratuito de mesmo nome. Ele tem sua própria página logo abaixo, com o método completo e um download gratuito.
 
@@ -253,7 +253,7 @@ Se ele funcionar para você, peço uma única coisa: compartilhe com mais três 
       shortDescription: 'Aprendizaje de idiomas construido sobre la Language Acquisition Formula (LAF) — una metodología basada en la ciencia para adquirir cualquier idioma de forma natural, en lugar de estudiarlo.',
       fullDescription: `HofShiLab es el Laboratorio de la Libertad — "hofshi" significa "libre" en hebreo. El laboratorio reúne pocos productos, todos construidos alrededor de un objetivo: tu libertad de vivir, trabajar y conectar no puede depender de un solo pasaporte. Es la teoría de las banderas en la práctica: repartir ciudadanía, residencia, cuentas bancarias y comunicación entre más de un país, para que ningún gobierno pueda, por sí solo, controlar el rumbo de tu vida.
 
-Ahora mismo estoy construyendo dos cosas a la vez: HofShiLab OS, el panel de la imagen de arriba, y la app de Idiomas, en la imagen más abajo — las dos todavía en marcha, creciendo pieza por pieza. El idioma es una de las fronteras más literales que existen, y por eso es una de las primeras piezas en movimiento.
+Ahora mismo estoy construyendo dos cosas a la vez: HofShiLab OS, el panel de la imagen de arriba, y la app de Idiomas — las dos todavía en marcha, creciendo pieza por pieza. El idioma es una de las fronteras más literales que existen, y por eso es una de las primeras piezas en movimiento.
 
 Uno de los productos detrás de esa app de Idiomas es la Language Acquisition Formula (LAF), el método detrás de mi libro y del folleto gratuito del mismo nombre. Tiene su propia página aquí abajo, con el método completo y una descarga gratuita.
 
@@ -276,7 +276,7 @@ Si te funciona, te pido una sola cosa: compártelo con tres personas más. Así 
       shortDescription: 'Apprentissage des langues construit sur la Language Acquisition Formula (LAF) — une méthodologie fondée sur la science pour acquérir n\'importe quelle langue naturellement, plutôt que de l\'étudier.',
       fullDescription: `HofShiLab est le Laboratoire de la Liberté — « hofshi » signifie « libre » en hébreu. Le laboratoire réunit quelques produits, tous construits autour d\'un seul objectif : votre liberté de vivre, travailler et vous connecter ne peut pas dépendre d\'un seul passeport. C\'est la théorie des drapeaux en pratique : répartir citoyenneté, résidence, comptes bancaires et communication entre plusieurs pays, pour qu\'aucun gouvernement ne puisse, à lui seul, contrôler le cours de votre vie.
 
-En ce moment, je construis deux choses à la fois : HofShiLab OS, le tableau de bord sur l\'image ci-dessus, et l\'application Langues, sur l\'image plus bas — toutes les deux encore en chantier, qui avancent morceau par morceau. La langue est l\'une des frontières les plus littérales qui soient, et c\'est en partie pour ça qu\'elle fait partie des premières pièces en mouvement.
+En ce moment, je construis deux choses à la fois : HofShiLab OS, le tableau de bord sur l\'image ci-dessus, et son application Langues — toutes les deux encore en chantier, qui avancent morceau par morceau. La langue est l\'une des frontières les plus littérales qui soient, et c\'est en partie pour ça qu\'elle fait partie des premières pièces en mouvement.
 
 L\'un des produits derrière cette application Langues est la Language Acquisition Formula (LAF), la méthode derrière mon livre et le livret gratuit du même nom. Elle a sa propre page juste en dessous, avec la méthode complète et un téléchargement gratuit.
 
@@ -299,7 +299,7 @@ Si elle fonctionne pour vous, je vous demande une seule chose : partagez-la avec
       shortDescription: 'Aprenentatge d\'idiomes construït sobre la Language Acquisition Formula (LAF) — una metodologia basada en la ciència per adquirir qualsevol idioma de forma natural, en lloc d\'estudiar-lo.',
       fullDescription: `HofShiLab és el Laboratori de la Llibertat — "hofshi" vol dir "lliure" en hebreu. El laboratori reuneix pocs productes, tots construïts al voltant d\'un objectiu: la teva llibertat de viure, treballar i connectar no pot dependre d\'un sol passaport. És la teoria de les banderes a la pràctica: repartir ciutadania, residència, comptes bancaris i comunicació entre més d\'un país, perquè cap govern pugui, tot sol, controlar el rumb de la teva vida.
 
-Ara mateix estic construint dues coses alhora: el HofShiLab OS, el tauler de la imatge de dalt, i l\'app d\'Idiomes, a la imatge una mica més avall — totes dues encara en marxa, creixent peça a peça. L\'idioma és una de les fronteres més literals que existeixen, i és part del motiu pel qual és una de les primeres peces en moviment.
+Ara mateix estic construint dues coses alhora: el HofShiLab OS, el tauler de la imatge de dalt, i la seva app d\'Idiomes — totes dues encara en marxa, creixent peça a peça. L\'idioma és una de les fronteres més literals que existeixen, i és part del motiu pel qual és una de les primeres peces en moviment.
 
 Un dels productes darrere d\'aquesta app d\'Idiomes és la Language Acquisition Formula (LAF), el mètode que hi ha darrere el meu llibre i el llibret gratuït del mateix nom. Té la seva pròpia pàgina just a sota, amb el mètode complet i una descàrrega gratuïta.
 
