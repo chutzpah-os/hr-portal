@@ -180,6 +180,8 @@
     "noResults": "Ningún libro coincide con estos filtros."
   },
   "lafDownload": {
+    "pageTitle": "Fórmula de Adquisición de Idiomas",
+    "pageSubtitle": "Language Acquisition Formula (LAF) — el método en sí, en varios formatos: libros, cursos, sistema y, de forma gratuita, este folleto.",
     "eyebrow": "Folleto gratuito",
     "title": "Habla cualquier idioma en 12 semanas",
     "subtitle": "Descarga el folleto gratuito del Método LAF — la secuencia M-SR-CI-AO, los checkpoints de cada etapa y la hoja de ruta completa de 12 semanas.",
@@ -195,7 +197,11 @@
     "successLink": "Abrir el folleto",
     "errorGeneric": "Algo salió mal. Prueba de nuevo en un momento.",
     "counterUnit": "descargas camino a un millón de personas aprendiendo idiomas en el mundo",
-    "counterRemaining": "faltan {remaining}"
+    "counterRemaining": "faltan {remaining}",
+    "inProgressEyebrow": "En desarrollo",
+    "inProgressTitle": "Más que el folleto",
+    "inProgressBody": "El folleto que estás descargando ya tiene el método completo — no necesitas nada más para adquirir un idioma con él. Además, también estoy construyendo HofShiLab OS y, dentro de él, una app dedicada a la LAF: una versión en SaaS de esta misma hoja de ruta, con tus checkpoints, los repasos de repetición espaciada y el Mirror Method directo en la pantalla, en lugar de la libreta. Todavía está en construcción, y el folleto sigue funcionando con o sin ella.",
+    "inProgressCaption": "Una pantalla inicial de la app de la LAF — la misma hoja de ruta de 12 semanas, en movimiento."
   },
   "hofshilabLaf": {
     "eyebrow": "Programa destacado",

@@ -35,8 +35,6 @@ export interface Product {
   image?: string
   imageFit?: 'contain' | 'cover'
   modalImage?: string
-  /** 'phone' renders modalImage as a narrow 9:16 portrait block instead of the default full-width 16:9 photo. */
-  modalImageVariant?: 'full' | 'phone'
   cta?: { label: string; href: string; external?: boolean }
   pt?: ProductTranslation
   es?: ProductTranslation
@@ -203,7 +201,7 @@ Construït per a persones ambicioses que volen moure\'s més ràpid sense perdre
   {
     id: 'hofshilab',
     name: 'HofShiLab',
-    tagline: 'Freedom, spread across borders.',
+    tagline: 'Live Above Frontiers.',
     shortDescription: 'Language learning built on the Language Acquisition Formula (LAF) — a science-grounded methodology for acquiring any language naturally, not studying it.',
     fullDescription: `HofShiLab is the Laboratory of Freedom — "hofshi" means "free" in Hebrew. The lab brings together a handful of products, all built around one goal: your freedom to live, work, and connect can't depend on a single passport. It's flag theory in practice: spread citizenship, residency, bank accounts, and communication across more than one country, so no single government can control the direction of your life on its own.
 
@@ -227,10 +225,8 @@ If it works for you, I'll ask for one thing: share it with three more people. Th
     status: 'Ideation',
     image: '/images/hofshilab-laf-logo.png',
     imageFit: 'cover',
-    modalImage: '/images/hofshilab-laf-acquisition-mobile.png',
-    modalImageVariant: 'phone',
     pt: {
-      tagline: 'Liberdade, espalhada por fronteiras.',
+      tagline: 'Live Above Frontiers.',
       shortDescription: 'Aprendizado de idiomas construído sobre a Language Acquisition Formula (LAF) — uma metodologia embasada em ciência para adquirir qualquer idioma de forma natural, em vez de estudá-lo.',
       fullDescription: `HofShiLab é o Laboratório da Liberdade — "hofshi" significa "livre" em hebraico. O laboratório reúne poucos produtos, todos construídos em torno de um objetivo: sua liberdade de viver, trabalhar e se conectar não pode depender de um único passaporte. É a teoria das bandeiras na prática: distribuir cidadania, residência, contas bancárias e comunicação por mais de um país, para que nenhum governo consiga, sozinho, controlar os rumos da sua vida.
 
@@ -253,7 +249,7 @@ Se ele funcionar para você, peço uma única coisa: compartilhe com mais três 
       tags: ['P&D', 'Software', 'Idiomas'],
     },
     es: {
-      tagline: 'Libertad, repartida entre fronteras.',
+      tagline: 'Live Above Frontiers.',
       shortDescription: 'Aprendizaje de idiomas construido sobre la Language Acquisition Formula (LAF) — una metodología basada en la ciencia para adquirir cualquier idioma de forma natural, en lugar de estudiarlo.',
       fullDescription: `HofShiLab es el Laboratorio de la Libertad — "hofshi" significa "libre" en hebreo. El laboratorio reúne pocos productos, todos construidos alrededor de un objetivo: tu libertad de vivir, trabajar y conectar no puede depender de un solo pasaporte. Es la teoría de las banderas en la práctica: repartir ciudadanía, residencia, cuentas bancarias y comunicación entre más de un país, para que ningún gobierno pueda, por sí solo, controlar el rumbo de tu vida.
 
@@ -276,7 +272,7 @@ Si te funciona, te pido una sola cosa: compártelo con tres personas más. Así 
       tags: ['I+D', 'Software', 'Idiomas'],
     },
     fr: {
-      tagline: 'La liberté, répartie par-delà les frontières.',
+      tagline: 'Live Above Frontiers.',
       shortDescription: 'Apprentissage des langues construit sur la Language Acquisition Formula (LAF) — une méthodologie fondée sur la science pour acquérir n\'importe quelle langue naturellement, plutôt que de l\'étudier.',
       fullDescription: `HofShiLab est le Laboratoire de la Liberté — « hofshi » signifie « libre » en hébreu. Le laboratoire réunit quelques produits, tous construits autour d\'un seul objectif : votre liberté de vivre, travailler et vous connecter ne peut pas dépendre d\'un seul passeport. C\'est la théorie des drapeaux en pratique : répartir citoyenneté, résidence, comptes bancaires et communication entre plusieurs pays, pour qu\'aucun gouvernement ne puisse, à lui seul, contrôler le cours de votre vie.
 
@@ -299,7 +295,7 @@ Si elle fonctionne pour vous, je vous demande une seule chose : partagez-la avec
       tags: ['R&D', 'Logiciel', 'Langues'],
     },
     ca: {
-      tagline: 'La llibertat, repartida a través de fronteres.',
+      tagline: 'Live Above Frontiers.',
       shortDescription: 'Aprenentatge d\'idiomes construït sobre la Language Acquisition Formula (LAF) — una metodologia basada en la ciència per adquirir qualsevol idioma de forma natural, en lloc d\'estudiar-lo.',
       fullDescription: `HofShiLab és el Laboratori de la Llibertat — "hofshi" vol dir "lliure" en hebreu. El laboratori reuneix pocs productes, tots construïts al voltant d\'un objectiu: la teva llibertat de viure, treballar i connectar no pot dependre d\'un sol passaport. És la teoria de les banderes a la pràctica: repartir ciutadania, residència, comptes bancaris i comunicació entre més d\'un país, perquè cap govern pugui, tot sol, controlar el rumb de la teva vida.
 

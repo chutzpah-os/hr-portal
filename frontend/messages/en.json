@@ -180,6 +180,8 @@
     "noResults": "No books match these filters."
   },
   "lafDownload": {
+    "pageTitle": "Language Acquisition Formula",
+    "pageSubtitle": "Language Acquisition Formula (LAF) — the method itself, in several formats: books, courses, a system, and, for free, this booklet.",
     "eyebrow": "Free booklet",
     "title": "Speak any language in 12 weeks",
     "subtitle": "Download the free LAF Method booklet — the M-SR-CI-AO sequence, stage-by-stage checkpoints, and the full 12-week roadmap.",
@@ -195,7 +197,11 @@
     "successLink": "Open the booklet",
     "errorGeneric": "Something went wrong. Please try again in a moment.",
     "counterUnit": "downloads toward a million language learners worldwide",
-    "counterRemaining": "{remaining} to go"
+    "counterRemaining": "{remaining} to go",
+    "inProgressEyebrow": "In development",
+    "inProgressTitle": "More than the booklet",
+    "inProgressBody": "The booklet you're downloading already has the complete method — you don't need anything else to acquire a language with it. Alongside it, I'm also building HofShiLab OS and, inside it, a dedicated LAF app: a SaaS version of this same roadmap, with your checkpoints, spaced-repetition reviews, and the Mirror Method built into the screen instead of a notebook. It's still in progress, and the booklet keeps working with or without it.",
+    "inProgressCaption": "An early screen from the LAF app — the same 12-week roadmap, in motion."
   },
   "hofshilabLaf": {
     "eyebrow": "Featured program",
