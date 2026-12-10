@@ -44,6 +44,8 @@ export function getLocalizedQuestion(question: LpQuestion, locale: string): LpQu
 }
 
 const isReason = (value: string) => (answers: Record<string, string>) => answers.reason === value
+const isReasonAnd = (key: string, value: string) =>
+  (answers: Record<string, string>) => answers.reason === 'projects' && answers[key] === value
 
 export const LP_QUESTIONS: LpQuestion[] = [
   {
@@ -53,7 +55,8 @@ export const LP_QUESTIONS: LpQuestion[] = [
     choices: [
       { value: 'hiring', label: "I'm exploring hiring you or working together" },
       { value: 'learning', label: 'I want help learning a language' },
-      { value: 'collab', label: 'I have a partnership idea for the Problem Solver Foundation' },
+      { value: 'collab', label: "I'm interested in the Problem Solver Foundation — learning more, getting involved, etc." },
+      { value: 'projects', label: "I'm curious about one of your other projects (Cherut, HofShiLab…)" },
       { value: 'other', label: 'Something else' },
     ],
     pt: {
@@ -61,7 +64,8 @@ export const LP_QUESTIONS: LpQuestion[] = [
       choices: [
         { value: 'hiring', label: 'Estou avaliando contratar ou trabalhar com você' },
         { value: 'learning', label: 'Quero ajuda para aprender um idioma' },
-        { value: 'collab', label: 'Tenho uma ideia de parceria para a Problem Solver Foundation' },
+        { value: 'collab', label: 'Tenho interesse na Problem Solver Foundation — seja para conhecer, participar, etc.' },
+        { value: 'projects', label: 'Estou curioso(a) sobre algum dos seus outros projetos (Cherut, HofShiLab…)' },
         { value: 'other', label: 'Outro motivo' },
       ],
     },
@@ -70,7 +74,8 @@ export const LP_QUESTIONS: LpQuestion[] = [
       choices: [
         { value: 'hiring', label: 'Estoy evaluando contratarte o trabajar contigo' },
         { value: 'learning', label: 'Quiero ayuda para aprender un idioma' },
-        { value: 'collab', label: 'Tengo una idea de alianza para la Problem Solver Foundation' },
+        { value: 'collab', label: 'Tengo interés en la Problem Solver Foundation — ya sea para conocerla, participar, etc.' },
+        { value: 'projects', label: 'Tengo curiosidad por alguno de tus otros proyectos (Cherut, HofShiLab…)' },
         { value: 'other', label: 'Otro motivo' },
       ],
     },
@@ -79,7 +84,8 @@ export const LP_QUESTIONS: LpQuestion[] = [
       choices: [
         { value: 'hiring', label: "J'envisage de vous embaucher ou de travailler avec vous" },
         { value: 'learning', label: 'Je veux de l\'aide pour apprendre une langue' },
-        { value: 'collab', label: "J'ai une idée de partenariat pour la Problem Solver Foundation" },
+        { value: 'collab', label: "Je m'intéresse à la Problem Solver Foundation — en savoir plus, m'impliquer, etc." },
+        { value: 'projects', label: "Je suis curieux/curieuse à propos d'un de vos autres projets (Cherut, HofShiLab…)" },
         { value: 'other', label: 'Autre chose' },
       ],
     },
@@ -88,7 +94,8 @@ export const LP_QUESTIONS: LpQuestion[] = [
       choices: [
         { value: 'hiring', label: 'Estic valorant contractar-te o treballar amb tu' },
         { value: 'learning', label: 'Vull ajuda per aprendre un idioma' },
-        { value: 'collab', label: 'Tinc una idea d\'aliança per a la Problem Solver Foundation' },
+        { value: 'collab', label: 'Tinc interès en la Problem Solver Foundation — ja sigui per conèixer-la, participar-hi, etc.' },
+        { value: 'projects', label: 'Tinc curiositat per algun dels teus altres projectes (Cherut, HofShiLab…)' },
         { value: 'other', label: 'Un altre motiu' },
       ],
     },
@@ -314,16 +321,18 @@ export const LP_QUESTIONS: LpQuestion[] = [
     id: 'collab_type',
     type: 'choice',
     showIf: isReason('collab'),
-    prompt: 'What kind of collaboration did you have in mind?',
+    prompt: 'What are you most interested in?',
     choices: [
+      { value: 'learn', label: 'Learning more about the PSF' },
       { value: 'volunteer', label: 'Volunteer or contribute skills' },
       { value: 'partnership', label: 'Partnership for my organization' },
       { value: 'funding', label: 'Funding or sponsorship' },
       { value: 'other', label: 'Something else' },
     ],
     pt: {
-      prompt: 'Que tipo de colaboração você tem em mente?',
+      prompt: 'O que mais te interessa?',
       choices: [
+        { value: 'learn', label: 'Conhecer mais sobre a PSF' },
         { value: 'volunteer', label: 'Ser voluntário(a) ou contribuir com habilidades' },
         { value: 'partnership', label: 'Parceria para a minha organização' },
         { value: 'funding', label: 'Financiamento ou patrocínio' },
@@ -331,8 +340,9 @@ export const LP_QUESTIONS: LpQuestion[] = [
       ],
     },
     es: {
-      prompt: '¿Qué tipo de colaboración tienes en mente?',
+      prompt: '¿Qué es lo que más te interesa?',
       choices: [
+        { value: 'learn', label: 'Conocer más sobre la PSF' },
         { value: 'volunteer', label: 'Ser voluntario/a o aportar habilidades' },
         { value: 'partnership', label: 'Alianza para mi organización' },
         { value: 'funding', label: 'Financiamiento o patrocinio' },
@@ -340,8 +350,9 @@ export const LP_QUESTIONS: LpQuestion[] = [
       ],
     },
     fr: {
-      prompt: 'Quel type de collaboration avez-vous en tête ?',
+      prompt: "Qu'est-ce qui vous intéresse le plus ?",
       choices: [
+        { value: 'learn', label: 'En savoir plus sur la PSF' },
         { value: 'volunteer', label: 'Être bénévole ou apporter des compétences' },
         { value: 'partnership', label: 'Partenariat pour mon organisation' },
         { value: 'funding', label: 'Financement ou parrainage' },
@@ -349,8 +360,9 @@ export const LP_QUESTIONS: LpQuestion[] = [
       ],
     },
     ca: {
-      prompt: 'Quin tipus de col·laboració tens en ment?',
+      prompt: "Què és el que més t'interessa?",
       choices: [
+        { value: 'learn', label: 'Conèixer més sobre la PSF' },
         { value: 'volunteer', label: "Ser voluntari/ària o aportar habilitats" },
         { value: 'partnership', label: 'Aliança per a la meva organització' },
         { value: 'funding', label: 'Finançament o patrocini' },
@@ -362,22 +374,158 @@ export const LP_QUESTIONS: LpQuestion[] = [
     id: 'collab_details',
     type: 'text',
     showIf: isReason('collab'),
-    prompt: 'Tell me a bit about what you have in mind.',
+    prompt: 'Anything specific you\'d like to share or ask?',
+    placeholder: "Totally fine to leave this blank if you're just curious…",
+    pt: {
+      prompt: 'Tem algo específico que você gostaria de compartilhar ou perguntar?',
+      placeholder: 'Pode deixar em branco se você só está curioso(a)…',
+    },
+    es: {
+      prompt: '¿Hay algo específico que te gustaría compartir o preguntar?',
+      placeholder: 'Está bien dejarlo en blanco si solo tienes curiosidad…',
+    },
+    fr: {
+      prompt: 'Y a-t-il quelque chose de précis que vous aimeriez partager ou demander ?',
+      placeholder: 'Pas de souci si vous laissez ceci vide, simple curiosité…',
+    },
+    ca: {
+      prompt: "Hi ha alguna cosa específica que t'agradaria compartir o preguntar?",
+      placeholder: 'Pots deixar-ho en blanc si només tens curiositat…',
+    },
+  },
+
+  // ── other projects branch ──────────────────────────────────────────────
+  {
+    id: 'projects_which',
+    type: 'choice',
+    showIf: isReason('projects'),
+    prompt: 'Which one caught your eye?',
+    choices: [
+      { value: 'cherut', label: 'Cherut — the life OS' },
+      { value: 'hofshilab', label: 'HofShiLab — the OS in the works' },
+      { value: 'other', label: 'Something else on the site' },
+    ],
+    pt: {
+      prompt: 'Qual chamou sua atenção?',
+      choices: [
+        { value: 'cherut', label: 'Cherut — o sistema operacional de vida' },
+        { value: 'hofshilab', label: 'HofShiLab — o sistema que está sendo construído' },
+        { value: 'other', label: 'Outra coisa do site' },
+      ],
+    },
+    es: {
+      prompt: '¿Cuál te llamó la atención?',
+      choices: [
+        { value: 'cherut', label: 'Cherut — el sistema operativo de vida' },
+        { value: 'hofshilab', label: 'HofShiLab — el sistema en construcción' },
+        { value: 'other', label: 'Otra cosa del sitio' },
+      ],
+    },
+    fr: {
+      prompt: 'Lequel a attiré votre attention ?',
+      choices: [
+        { value: 'cherut', label: "Cherut — le système d'exploitation de vie" },
+        { value: 'hofshilab', label: 'HofShiLab — le système en construction' },
+        { value: 'other', label: 'Autre chose sur le site' },
+      ],
+    },
+    ca: {
+      prompt: "Quin et va cridar l'atenció?",
+      choices: [
+        { value: 'cherut', label: 'Cherut — el sistema operatiu de vida' },
+        { value: 'hofshilab', label: "HofShiLab — el sistema que s'està construint" },
+        { value: 'other', label: 'Una altra cosa del lloc' },
+      ],
+    },
+  },
+  {
+    id: 'projects_details_cherut',
+    type: 'text',
+    showIf: isReasonAnd('projects_which', 'cherut'),
+    prompt: "Anything specific you'd like to know or do with it?",
+    placeholder: 'Curious to try it, want early access, something else…',
+    note: 'Cherut is being built as an app, paired with courses and mentorship on the system itself — the full picture is on its page.',
+    noteLinkLabel: 'See Cherut →',
+    noteLinkHref: '/solutions/cherut',
+    pt: {
+      prompt: 'Tem algo específico que você gostaria de saber ou fazer com ele?',
+      placeholder: 'Curiosidade para testar, acesso antecipado, outra coisa…',
+      note: 'O Cherut está sendo construído como um app, junto com cursos e mentoria sobre o próprio sistema — o panorama completo está na página dele.',
+      noteLinkLabel: 'Ver o Cherut →',
+    },
+    es: {
+      prompt: '¿Hay algo específico que te gustaría saber o hacer con él?',
+      placeholder: 'Curiosidad por probarlo, acceso anticipado, otra cosa…',
+      note: 'Cherut se está construyendo como una app, junto con cursos y mentoría sobre el propio sistema — el panorama completo está en su página.',
+      noteLinkLabel: 'Ver Cherut →',
+    },
+    fr: {
+      prompt: 'Y a-t-il quelque chose de précis que vous aimeriez savoir ou faire avec ?',
+      placeholder: "Envie de l'essayer, accès anticipé, autre chose…",
+      note: "Cherut est en cours de construction sous forme d'application, accompagnée de cours et d'un accompagnement sur le système lui-même — l'ensemble est sur sa page.",
+      noteLinkLabel: 'Voir Cherut →',
+    },
+    ca: {
+      prompt: "Hi ha alguna cosa específica que t'agradaria saber o fer-hi?",
+      placeholder: 'Curiositat per provar-lo, accés anticipat, una altra cosa…',
+      note: "El Cherut s'està construint com una app, junt amb cursos i mentoria sobre el propi sistema — el panorama complet és a la seva pàgina.",
+      noteLinkLabel: 'Veure Cherut →',
+    },
+  },
+  {
+    id: 'projects_details_hofshilab',
+    type: 'text',
+    showIf: isReasonAnd('projects_which', 'hofshilab'),
+    prompt: "Anything specific you'd like to know or do with it?",
+    placeholder: 'Curious to try it, want early access, something else…',
+    note: 'HofShiLab is being built as two systems at once — the OS and its Languages app — with more on both on its page.',
+    noteLinkLabel: 'See HofShiLab →',
+    noteLinkHref: '/solutions/hofshilab',
+    pt: {
+      prompt: 'Tem algo específico que você gostaria de saber ou fazer com ele?',
+      placeholder: 'Curiosidade para testar, acesso antecipado, outra coisa…',
+      note: 'O HofShiLab está sendo construído como dois sistemas ao mesmo tempo — o OS e o app de Idiomas — com mais detalhes na página dele.',
+      noteLinkLabel: 'Ver o HofShiLab →',
+    },
+    es: {
+      prompt: '¿Hay algo específico que te gustaría saber o hacer con él?',
+      placeholder: 'Curiosidad por probarlo, acceso anticipado, otra cosa…',
+      note: 'HofShiLab se está construyendo como dos sistemas a la vez — el OS y su app de Idiomas — con más detalles en su página.',
+      noteLinkLabel: 'Ver HofShiLab →',
+    },
+    fr: {
+      prompt: 'Y a-t-il quelque chose de précis que vous aimeriez savoir ou faire avec ?',
+      placeholder: "Envie de l'essayer, accès anticipé, autre chose…",
+      note: "HofShiLab est construit comme deux systèmes à la fois — l'OS et son application Langues — avec plus de détails sur sa page.",
+      noteLinkLabel: 'Voir HofShiLab →',
+    },
+    ca: {
+      prompt: "Hi ha alguna cosa específica que t'agradaria saber o fer-hi?",
+      placeholder: 'Curiositat per provar-lo, accés anticipat, una altra cosa…',
+      note: "El HofShiLab s'està construint com dos sistemes alhora — el OS i la seva app d'Idiomes — amb més detalls a la seva pàgina.",
+      noteLinkLabel: 'Veure HofShiLab →',
+    },
+  },
+  {
+    id: 'projects_details_other',
+    type: 'text',
+    showIf: isReasonAnd('projects_which', 'other'),
+    prompt: 'Tell me a bit about what caught your interest.',
     placeholder: 'The more context, the better…',
     pt: {
-      prompt: 'Me conta um pouco mais sobre o que você tem em mente.',
+      prompt: 'Me conta um pouco o que chamou sua atenção.',
       placeholder: 'Quanto mais contexto, melhor…',
     },
     es: {
-      prompt: 'Cuéntame un poco más sobre lo que tienes en mente.',
+      prompt: 'Cuéntame un poco qué te llamó la atención.',
       placeholder: 'Cuanto más contexto, mejor…',
     },
     fr: {
-      prompt: 'Parlez-moi un peu de ce que vous avez en tête.',
-      placeholder: 'Plus il y a de contexte, mieux c\'est…',
+      prompt: "Dites-m'en un peu plus sur ce qui a retenu votre attention.",
+      placeholder: "Plus il y a de contexte, mieux c'est…",
     },
     ca: {
-      prompt: 'Explica\'m una mica més què tens en ment.',
+      prompt: "Explica'm una mica què et va cridar l'atenció.",
       placeholder: 'Com més context, millor…',
     },
   },

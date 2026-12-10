@@ -54,22 +54,25 @@ function loadYouTubeApi(): Promise<void> {
 interface GatedYouTubePlayerProps {
   videoUrl: string
   onEnded?: () => void
-  onTick?: (secondsLeft: number) => void
+  onTick?: (secondsLeftToUnlock: number) => void
+  onMinimumReached?: () => void
+  minWatchSeconds?: number
 }
 
 // Fully chrome-less YouTube embed: no progress bar, no native buttons, no
 // branding, no seeking, no right-click menu, no keyboard shortcuts. The only
 // way to interact with it is a single click to play/pause, handled by our
-// own overlay — nothing from the real player is ever clickable. The "gate"
-// (reporting onEnded/onTick) is driven by this specific video's own real
-// duration via the IFrame API, not a fixed timer — it adapts to whatever
-// video is loaded.
-export default function GatedYouTubePlayer({ videoUrl, onEnded, onTick }: GatedYouTubePlayerProps) {
+// own overlay — nothing from the real player is ever clickable. The gate
+// (onTick/onMinimumReached) unlocks once `minWatchSeconds` of real playback
+// have elapsed — not the full video, which can run several minutes — or
+// immediately via onEnded if the video itself is shorter than that.
+export default function GatedYouTubePlayer({ videoUrl, onEnded, onTick, onMinimumReached, minWatchSeconds = 10 }: GatedYouTubePlayerProps) {
   const containerId = `yt-player-${useId().replace(/[^a-zA-Z0-9]/g, '')}`
   const playerRef = useRef<YTPlayer | null>(null)
   const [isPlaying, setIsPlaying] = useState(false)
   const [ready, setReady] = useState(false)
   const [progress, setProgress] = useState(0)
+  const unlockedRef = useRef(false)
 
   useEffect(() => {
     let cancelled = false
@@ -102,8 +105,12 @@ export default function GatedYouTubePlayer({ videoUrl, onEnded, onTick }: GatedY
               const duration = player.getDuration()
               if (!duration) return
               const current = player.getCurrentTime()
-              const remaining = Math.max(0, Math.ceil(duration - current))
-              onTick?.(remaining)
+              const secondsLeftToUnlock = Math.max(0, Math.ceil(minWatchSeconds - current))
+              onTick?.(secondsLeftToUnlock)
+              if (!unlockedRef.current && current >= minWatchSeconds) {
+                unlockedRef.current = true
+                onMinimumReached?.()
+              }
               setProgress(Math.min(100, (current / duration) * 100))
             }, 500)
           },
@@ -112,6 +119,10 @@ export default function GatedYouTubePlayer({ videoUrl, onEnded, onTick }: GatedY
             if (e.data === YT_ENDED_STATE) {
               onTick?.(0)
               setProgress(100)
+              if (!unlockedRef.current) {
+                unlockedRef.current = true
+                onMinimumReached?.()
+              }
               onEnded?.()
             }
           },

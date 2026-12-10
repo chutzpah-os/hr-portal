@@ -35,14 +35,16 @@ export default function QuestionCard({
   const isVideo = question.type === 'video'
   const [secondsLeft, setSecondsLeft] = useState<number | null>(null)
   const [videoEnded, setVideoEnded] = useState(false)
+  const [minWatched, setMinWatched] = useState(false)
 
   useEffect(() => {
     if (!isVideo) return
     setSecondsLeft(null)
     setVideoEnded(false)
+    setMinWatched(false)
   }, [isVideo, question.id])
 
-  const canAdvance = isVideo ? videoEnded : question.type === 'choice' ? !!value : true
+  const canAdvance = isVideo ? (videoEnded || minWatched) : question.type === 'choice' ? !!value : true
 
   return (
     <div>
@@ -171,8 +173,9 @@ export default function QuestionCard({
             videoUrl={question.videoUrl ?? ''}
             onTick={setSecondsLeft}
             onEnded={() => setVideoEnded(true)}
+            onMinimumReached={() => setMinWatched(true)}
           />
-          {!videoEnded && secondsLeft !== null && secondsLeft > 0 && (
+          {!minWatched && secondsLeft !== null && secondsLeft > 0 && (
             <p className="text-xs uppercase tracking-widest mt-3" style={{ color: 'var(--white-35)' }}>
               {videoWaitingLabel(secondsLeft)}
             </p>
