@@ -180,15 +180,15 @@
     "noResults": "Nenhum livro corresponde a esses filtros."
   },
   "lafDownload": {
-    "eyebrow": "Amostra gratuita",
-    "title": "Baixe uma amostra gratuita da Language Acquisition Formula",
-    "subtitle": "Deixe seus dados e a gente te manda um trecho gratuito pra você testar o método.",
+    "eyebrow": "Livreto gratuito",
+    "title": "Fale qualquer idioma em 12 semanas",
+    "subtitle": "Baixe o livreto gratuito do Método LAF — as metas de CEFR, a sequência M-SR-CI-AO e o roteiro completo de 12 semanas.",
     "firstName": "Nome",
     "lastName": "Sobrenome",
     "country": "País",
     "email": "E-mail",
     "consentLabel": "Concordo em ser contatado(a) no futuro sobre esse e outros conteúdos relacionados, e autorizo o armazenamento do meu nome, país e e-mail para essa finalidade, de acordo com a LGPD/GDPR. Você pode pedir a exclusão desses dados a qualquer momento — veja a <privacy>política de privacidade</privacy> pra mais detalhes.",
-    "submit": "Baixar a amostra gratuita",
+    "submit": "Baixar o livreto gratuito",
     "submitting": "Enviando...",
     "successTitle": "Pronto — confira seu download",
     "successBody": "Seu livreto está pronto.",
@@ -200,7 +200,7 @@
   "hofshilabLaf": {
     "eyebrow": "Programa em destaque",
     "title": "Language Acquisition Formula",
-    "description": "Um dos programas centrais do HofShiLab é construído sobre a Language Acquisition Formula (LAF) — o método por trás do livro de mesmo nome de Haniel Rolemberg. Em vez de um currículo genérico, é um caminho estruturado por memorização, repetição espaçada, insumo compreensível e produção ativa, pensado para te colocar falando um novo idioma em 12 semanas.",
-    "cta": "Baixar uma amostra gratuita"
+    "description": "Um dos programas centrais do HofShiLab é construído sobre a Language Acquisition Formula (LAF) — o método por trás do meu livro, agora também disponível como um livreto gratuito com a metodologia completa. Em vez de um currículo genérico, é um caminho estruturado por memorização, repetição espaçada, insumo compreensível e produção ativa, pensado para te colocar falando um novo idioma em 12 semanas.",
+    "cta": "Baixar o livreto gratuito"
   }
 }

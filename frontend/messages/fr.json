@@ -180,15 +180,15 @@
     "noResults": "Aucun livre ne correspond à ces filtres."
   },
   "lafDownload": {
-    "eyebrow": "Extrait gratuit",
-    "title": "Téléchargez un extrait gratuit de la Language Acquisition Formula",
-    "subtitle": "Laissez vos coordonnées et on vous envoie un extrait gratuit pour essayer la méthode.",
+    "eyebrow": "Livret gratuit",
+    "title": "Parlez n’importe quelle langue en 12 semaines",
+    "subtitle": "Téléchargez le livret gratuit de la Méthode LAF — les objectifs CECRL, la séquence M-SR-CI-AO et la feuille de route complète sur 12 semaines.",
     "firstName": "Prénom",
     "lastName": "Nom",
     "country": "Pays",
     "email": "E-mail",
     "consentLabel": "J'accepte d'être recontacté(e) à l'avenir à ce sujet et sur du contenu similaire, et j'autorise la conservation de mon prénom, pays et e-mail à cette fin, conformément au RGPD/LGPD. Vous pouvez demander la suppression de ces données à tout moment — voir la <privacy>politique de confidentialité</privacy> pour plus de détails.",
-    "submit": "Télécharger l'extrait gratuit",
+    "submit": "Télécharger le livret gratuit",
     "submitting": "Envoi en cours...",
     "successTitle": "C'est fait — vérifiez votre téléchargement",
     "successBody": "Votre livret est prêt.",
@@ -200,7 +200,7 @@
   "hofshilabLaf": {
     "eyebrow": "Programme phare",
     "title": "Language Acquisition Formula",
-    "description": "L'un des programmes centraux de HofShiLab est construit sur la Language Acquisition Formula (LAF) — la méthode derrière le livre du même nom de Haniel Rolemberg. Plutôt qu'un curriculum générique, c'est un parcours structuré autour de la mémorisation, la répétition espacée, l'input compréhensible et la production active, conçu pour vous faire parler une nouvelle langue en 12 semaines.",
-    "cta": "Télécharger un extrait gratuit"
+    "description": "L'un des programmes centraux de HofShiLab est construit sur la Language Acquisition Formula (LAF) — la méthode derrière mon livre, désormais aussi disponible sous forme de livret gratuit avec la méthodologie complète. Plutôt qu'un curriculum générique, c'est un parcours structuré autour de la mémorisation, la répétition espacée, l'input compréhensible et la production active, conçu pour vous faire parler une nouvelle langue en 12 semaines.",
+    "cta": "Télécharger le livret gratuit"
   }
 }

@@ -180,15 +180,15 @@
     "noResults": "Cap llibre coincideix amb aquests filtres."
   },
   "lafDownload": {
-    "eyebrow": "Mostra gratuïta",
-    "title": "Descarrega una mostra gratuïta de la Language Acquisition Formula",
-    "subtitle": "Deixa'ns les teves dades i t'enviem un fragment gratuït perquè provis el mètode.",
+    "eyebrow": "Llibret gratuït",
+    "title": "Parla qualsevol idioma en 12 setmanes",
+    "subtitle": "Descarrega el llibret gratuït del Mètode LAF — els objectius del CEFR, la seqüència M-SR-CI-AO i el full de ruta complet de 12 setmanes.",
     "firstName": "Nom",
     "lastName": "Cognom",
     "country": "País",
     "email": "Correu electrònic",
     "consentLabel": "Accepto ser contactat en el futur sobre això i continguts relacionats, i autoritzo que es guardin el meu nom, país i correu amb aquesta finalitat, d'acord amb el RGPD/LGPD. Pots demanar l'eliminació d'aquestes dades en qualsevol moment — consulta la <privacy>política de privacitat</privacy> per a més detalls.",
-    "submit": "Descarregar la mostra gratuïta",
+    "submit": "Descarregar el llibret gratuït",
     "submitting": "Enviant...",
     "successTitle": "Fet — revisa la teva descàrrega",
     "successBody": "El teu llibret està llest.",
@@ -200,7 +200,7 @@
   "hofshilabLaf": {
     "eyebrow": "Programa destacat",
     "title": "Language Acquisition Formula",
-    "description": "Un dels programes centrals de HofShiLab està construït sobre la Language Acquisition Formula (LAF) — el mètode darrere el llibre homònim de Haniel Rolemberg. En lloc d'un currículum genèric, és un camí estructurat per memorització, repetició espaiada, input comprensible i producció activa, pensat perquè parlis un idioma nou en 12 setmanes.",
-    "cta": "Descarregar una mostra gratuïta"
+    "description": "Un dels programes centrals de HofShiLab està construït sobre la Language Acquisition Formula (LAF) — el mètode darrere el meu llibre, ara també disponible com un llibret gratuït amb la metodologia completa. En lloc d'un currículum genèric, és un camí estructurat per memorització, repetició espaiada, input comprensible i producció activa, pensat perquè parlis un idioma nou en 12 setmanes.",
+    "cta": "Descarregar el llibret gratuït"
   }
 }

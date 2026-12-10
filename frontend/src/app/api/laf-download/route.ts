@@ -5,7 +5,22 @@ import { DEFAULT_LAF_DOWNLOAD_PATH, LAF_DOWNLOAD_PATHS } from './constants'
 export const runtime = 'nodejs'
 
 const COLLECTION = 'laf-lead-downloads'
+const NEWSLETTER_COLLECTION = 'newsletter-hr-psf'
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+// Best-effort: a LAF signup also consented to future contact, so it folds
+// into the same list the standalone newsletter form feeds. Never blocks
+// the download response if it fails.
+async function addToNewsletter(name: string, email: string) {
+  try {
+    const newsletter = firestoreCollection(NEWSLETTER_COLLECTION)
+    const existing = await newsletter.where('email', '==', email).limit(1).get()
+    if (!existing.empty) return
+    await newsletter.add({ name, email, subscribedAt: new Date().toISOString(), source: 'laf-download' })
+  } catch {
+    // non-critical — the lead is already saved in COLLECTION regardless
+  }
+}
 
 export async function GET() {
   const collection = firestoreCollection(COLLECTION)
@@ -57,8 +72,11 @@ export async function POST(request: Request) {
   // Idempotent on email: a genuine visitor re-downloading (new tab, lost
   // the file) just gets the link again instead of an error or a duplicate
   // row — this also keeps the counter from being inflated by resubmits.
+  const fullName = `${firstName.trim()} ${lastName.trim()}`
+
   const existing = await collection.where('email', '==', normalizedEmail).limit(1).get()
   if (!existing.empty) {
+    await addToNewsletter(fullName, normalizedEmail)
     const snapshot = await collection.count().get()
     return NextResponse.json({ message: 'ok', downloadUrl, count: snapshot.data().count }, { status: 200 })
   }
@@ -72,6 +90,7 @@ export async function POST(request: Request) {
     locale: typeof locale === 'string' ? locale : null,
     submittedAt: new Date().toISOString(),
   })
+  await addToNewsletter(fullName, normalizedEmail)
 
   const snapshot = await collection.count().get()
 
