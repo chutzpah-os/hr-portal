@@ -178,5 +178,28 @@
     "topicCommunication": "Oratória",
     "topicLanguages": "Aprendizado de Idiomas",
     "noResults": "Nenhum livro corresponde a esses filtros."
+  },
+  "lafDownload": {
+    "eyebrow": "Amostra gratuita",
+    "title": "Baixe uma amostra gratuita da Language Acquisition Formula",
+    "subtitle": "Deixe seus dados e a gente te manda um trecho gratuito pra você testar o método.",
+    "firstName": "Nome",
+    "lastName": "Sobrenome",
+    "country": "País",
+    "email": "E-mail",
+    "consentLabel": "Concordo em ser contatado(a) no futuro sobre esse e outros conteúdos relacionados, e autorizo o armazenamento do meu nome, país e e-mail para essa finalidade, de acordo com a LGPD/GDPR. Você pode pedir a exclusão desses dados a qualquer momento.",
+    "submit": "Baixar a amostra gratuita",
+    "submitting": "Enviando...",
+    "downloadsLabel": "pessoas já baixaram",
+    "successTitle": "Pronto — confira seu download",
+    "successBody": "Seu download deve começar automaticamente. Se não começar,",
+    "successLink": "clique aqui",
+    "errorGeneric": "Deu algo errado. Tenta de novo em instantes."
+  },
+  "hofshilabLaf": {
+    "eyebrow": "Programa em destaque",
+    "title": "Language Acquisition Formula",
+    "description": "Um dos programas centrais do HofShiLab é construído sobre a Language Acquisition Formula (LAF) — o método por trás do livro de mesmo nome de Haniel Rolemberg. Em vez de um currículo genérico, é um caminho estruturado por memorização, repetição espaçada, insumo compreensível e produção ativa, pensado para te colocar falando um novo idioma em 12 semanas.",
+    "cta": "Baixar uma amostra gratuita"
   }
 }

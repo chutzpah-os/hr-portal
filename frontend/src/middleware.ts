@@ -85,8 +85,12 @@ export default function middleware(request: NextRequest) {
       return NextResponse.redirect(new URL(`${localePrefix}/`, request.url), { status: 302 })
     }
 
-    // No route goes deeper than 2 levels
-    if (routeSegments.length > 2) {
+    // One specific route is allowed a 3rd level: the HofShiLab LAF lead-capture page.
+    const isLafDownloadPage =
+      first === 'solutions' && routeSegments[1] === 'hofshilab' && routeSegments[2] === 'language-acquisition-formula'
+
+    // No route goes deeper than 2 levels (except the exception above)
+    if (routeSegments.length > 2 && !isLafDownloadPage) {
       return NextResponse.redirect(new URL(`${localePrefix}/${first}`, request.url), { status: 302 })
     }
 

@@ -199,18 +199,11 @@ Construït per a persones ambicioses que volen moure\'s més ràpid sense perdre
     name: 'HofShiLab',
     tagline: 'Freedom, measured in fluency.',
     shortDescription: 'Language learning built on the Language Acquisition Formula (LAF) — a science-grounded methodology for acquiring any language naturally, not studying it.',
-    fullDescription: `HofShiLab — "hofshi" is Hebrew for free — is a language learning product built on the Language Acquisition Formula (LAF), the method behind Haniel Rolemberg's book of the same name. Not a generic curriculum or a rigid structured method: a methodology grounded in second-language-acquisition science, built to help you acquire a language naturally instead of studying it.
+    fullDescription: `HofShiLab is the Laboratory of Freedom — "hofshi" is Hebrew for free — home to a handful of products built around one idea: removing the barriers that keep people from living, working, and connecting freely across borders. It's flag theory, basically — don't keep your citizenship, residency, bank account, and communication tied to just one country. Spread them out, so your freedom never depends on a single government. One of its core programs, the Language Acquisition Formula (LAF), is built on the method behind Haniel Rolemberg's book of the same name — not a generic curriculum, but a methodology grounded in second-language-acquisition science, built to help you acquire a language naturally instead of studying it.
 
-The core insight: most learners plateau because they track effort (hours studied, lessons completed) instead of progress (what they can actually do). HofShiLab shifts the frame. Every learner has a clear CEFR target, a weekly engagement contract, and real-world interaction goals that build toward fluency.
+The core insight behind LAF: most learners plateau because they track effort (hours studied, lessons completed) instead of progress (what they can actually do). It shifts the frame — every learner gets a clear CEFR target, a weekly engagement contract, and real-world interaction goals that build toward fluency.
 
-Beyond the product, HofShiLab operates as an educational initiative. Through partnerships with youth programs, it brings language access to communities where multilingualism is a direct path to economic opportunity.
-
-The formula: memorization + spaced repetition + comprehensible input + active output. The result: learners who don't just study a language — they start using it.`,
-    metrics: [
-      { label: 'Method', value: 'LAF' },
-      { label: 'Framework', value: 'CEFR-aligned' },
-      { label: 'Model', value: 'Product + Initiative' },
-    ],
+Beyond any single product, HofShiLab operates as a broader initiative. Through partnerships with youth and community programs, it works on making geographic and economic freedom depend less on where someone happened to be born — starting with language, since it's one of the most literal barriers between people who could otherwise work and live together.`,
     tags: ['R&D', 'Software', 'Languages'],
     status: 'Ideation',
     image: '/images/hofshilang.png',
@@ -218,69 +211,41 @@ The formula: memorization + spaced repetition + comprehensible input + active ou
     pt: {
       tagline: 'Liberdade, medida em fluência.',
       shortDescription: 'Aprendizado de idiomas construído sobre a Language Acquisition Formula (LAF) — uma metodologia embasada em ciência para adquirir qualquer idioma de forma natural, em vez de estudá-lo.',
-      fullDescription: `HofShiLab — "hofshi" significa livre em hebraico — é um produto de aprendizado de idiomas construído sobre a Language Acquisition Formula (LAF), o método por trás do livro de mesmo nome de Haniel Rolemberg. Não é um currículo genérico nem um método estruturado rígido: é uma metodologia embasada na ciência da aquisição de segunda língua, construída para que você adquira um idioma de forma natural, em vez de estudá-lo.
+      fullDescription: `HofShiLab é o Laboratório da Liberdade — "hofshi" significa livre em hebraico — onde vivem vários produtos construídos em torno de uma ideia: remover as barreiras que impedem as pessoas de viver, trabalhar e se conectar livremente através de fronteiras. É teoria das bandeiras, basicamente — não deixa sua cidadania, residência, conta bancária e comunicação dependendo de um país só. Espalha isso, pra sua liberdade nunca ficar na mão de um governo só. Um dos programas centrais, a Language Acquisition Formula (LAF), é construído sobre o método por trás do livro de mesmo nome de Haniel Rolemberg: não um currículo genérico, mas uma metodologia embasada na ciência da aquisição de segunda língua, construída para que você adquira um idioma de forma natural, em vez de estudá-lo.
 
-O insight central: a maioria dos aprendizes estaciona porque rastreia esforço (horas estudadas, lições concluídas) em vez de progresso (o que realmente conseguem fazer). HofShiLab muda esse enquadramento. Cada aprendiz tem uma meta clara no CEFR, um contrato semanal de engajamento e metas de interação no mundo real que constroem fluência.
+O insight central por trás da LAF: a maioria dos aprendizes estaciona porque rastreia esforço (horas estudadas, lições concluídas) em vez de progresso (o que realmente conseguem fazer). Ela muda esse enquadramento — cada aprendiz tem uma meta clara no CEFR, um contrato semanal de engajamento e metas de interação no mundo real que constroem fluência.
 
-Além do produto, HofShiLab opera como uma iniciativa educacional. Por meio de parcerias com programas voltados a jovens, leva acesso a idiomas para comunidades onde o multilinguismo é um caminho direto para oportunidade econômica.
-
-A fórmula: memorização + repetição espaçada + insumo compreensível + produção ativa. O resultado: aprendizes que não apenas estudam um idioma — eles começam a usá-lo.`,
-      metrics: [
-        { label: 'Método', value: 'LAF' },
-        { label: 'Framework', value: 'Alinhado ao CEFR' },
-        { label: 'Modelo', value: 'Produto + Iniciativa' },
-      ],
+Além de qualquer produto específico, o HofShiLab opera como uma iniciativa mais ampla. Por meio de parcerias com programas comunitários e voltados a jovens, trabalha para que a liberdade geográfica e econômica dependa cada vez menos de onde alguém nasceu — começando pelo idioma, já que é uma das barreiras mais literais entre pessoas que, de outra forma, poderiam trabalhar e viver juntas.`,
       tags: ['P&D', 'Software', 'Idiomas'],
     },
     es: {
       tagline: 'Libertad, medida en fluidez.',
       shortDescription: 'Aprendizaje de idiomas construido sobre la Language Acquisition Formula (LAF) — una metodología basada en la ciencia para adquirir cualquier idioma de forma natural, en lugar de estudiarlo.',
-      fullDescription: `HofShiLab — "hofshi" significa libre en hebreo — es un producto de aprendizaje de idiomas construido sobre la Language Acquisition Formula (LAF), el método detrás del libro homónimo de Haniel Rolemberg. No es un currículo genérico ni un método estructurado rígido: es una metodología basada en la ciencia de la adquisición de segundas lenguas, construida para que adquieras un idioma de forma natural, en lugar de estudiarlo.
+      fullDescription: `HofShiLab es el Laboratorio de la Libertad — "hofshi" significa libre en hebreo — hogar de varios productos construidos alrededor de una idea: eliminar las barreras que impiden que las personas vivan, trabajen y se conecten libremente a través de fronteras. Es teoría de las banderas, básicamente — no dejes tu ciudadanía, residencia, cuenta bancaria y comunicación dependiendo de un solo país. Repártelo, para que tu libertad nunca quede en manos de un solo gobierno. Uno de sus programas centrales, la Language Acquisition Formula (LAF), está construido sobre el método detrás del libro homónimo de Haniel Rolemberg: no un currículo genérico, sino una metodología basada en la ciencia de la adquisición de segundas lenguas, construida para que adquieras un idioma de forma natural, en lugar de estudiarlo.
 
-El insight central: la mayoría de los aprendices se estancan porque rastrean el esfuerzo (horas estudiadas, lecciones completadas) en lugar del progreso (lo que realmente son capaces de hacer). HofShiLab cambia el marco. Cada aprendiz tiene una meta clara en el MCER, un contrato semanal de compromiso y metas de interacción en el mundo real que construyen hacia la fluidez.
+El insight central detrás de la LAF: la mayoría de los aprendices se estancan porque rastrean el esfuerzo (horas estudiadas, lecciones completadas) en lugar del progreso (lo que realmente son capaces de hacer). Cambia el marco — cada aprendiz tiene una meta clara en el MCER, un contrato semanal de compromiso y metas de interacción en el mundo real que construyen hacia la fluidez.
 
-Más allá del producto, HofShiLab opera como una iniciativa educativa. A través de alianzas con programas juveniles, lleva el acceso a los idiomas a comunidades donde el multilingüismo es un camino directo hacia la oportunidad económica.
-
-La fórmula: memorización + repetición espaciada + insumo comprensible + producción activa. El resultado: aprendices que no solo estudian un idioma — empiezan a usarlo.`,
-      metrics: [
-        { label: 'Método', value: 'LAF' },
-        { label: 'Marco', value: 'Alineado al MCER' },
-        { label: 'Modelo', value: 'Producto + Iniciativa' },
-      ],
+Más allá de cualquier producto específico, HofShiLab opera como una iniciativa más amplia. A través de alianzas con programas comunitarios y juveniles, trabaja para que la libertad geográfica y económica dependa cada vez menos de dónde nació alguien — empezando por el idioma, ya que es una de las barreras más literales entre personas que, de otro modo, podrían trabajar y vivir juntas.`,
       tags: ['I+D', 'Software', 'Idiomas'],
     },
     fr: {
       tagline: 'La liberté, mesurée en fluidité.',
       shortDescription: 'Apprentissage des langues construit sur la Language Acquisition Formula (LAF) — une méthodologie fondée sur la science pour acquérir n\'importe quelle langue naturellement, plutôt que de l\'étudier.',
-      fullDescription: `HofShiLab — « hofshi » signifie libre en hébreu — est un produit d\'apprentissage des langues construit sur la Language Acquisition Formula (LAF), la méthode derrière le livre du même nom de Haniel Rolemberg. Ce n\'est ni un curriculum générique ni une méthode structurée rigide : c\'est une méthodologie fondée sur la science de l\'acquisition des langues secondes, conçue pour vous aider à acquérir une langue naturellement plutôt que de l\'étudier.
+      fullDescription: `HofShiLab est le Laboratoire de la Liberté — « hofshi » signifie libre en hébreu — où vivent plusieurs produits construits autour d\'une idée : supprimer les barrières qui empêchent les gens de vivre, travailler et se connecter librement par-delà les frontières. C\'est la théorie des drapeaux, en gros — ne laissez pas votre citoyenneté, résidence, compte bancaire et communication dépendre d\'un seul pays. Répartissez ça, pour que votre liberté ne dépende jamais d\'un seul gouvernement. L\'un de ses programmes centraux, la Language Acquisition Formula (LAF), est construit sur la méthode derrière le livre du même nom de Haniel Rolemberg : pas un curriculum générique, mais une méthodologie fondée sur la science de l\'acquisition des langues secondes, conçue pour vous aider à acquérir une langue naturellement plutôt que de l\'étudier.
 
-L\'insight central : la plupart des apprenants plafonnent parce qu\'ils suivent l\'effort (heures étudiées, leçons complétées) plutôt que les progrès (ce qu\'ils peuvent réellement faire). HofShiLab change le cadre. Chaque apprenant a un objectif CECRL clair, un contrat d\'engagement hebdomadaire et des objectifs d\'interaction réels qui construisent vers la fluidité.
+L\'insight central derrière la LAF : la plupart des apprenants plafonnent parce qu\'ils suivent l\'effort (heures étudiées, leçons complétées) plutôt que les progrès (ce qu\'ils peuvent réellement faire). Elle change le cadre — chaque apprenant a un objectif CECRL clair, un contrat d\'engagement hebdomadaire et des objectifs d\'interaction réels qui construisent vers la fluidité.
 
-Au-delà du produit, HofShiLab fonctionne comme une initiative éducative. Grâce à des partenariats avec des programmes jeunesse, il apporte l\'accès aux langues dans des communautés où le multilinguisme est un chemin direct vers l\'opportunité économique.
-
-La formule : mémorisation + répétition espacée + input compréhensible + output actif. Le résultat : des apprenants qui n\'étudient pas seulement une langue — ils commencent à l\'utiliser.`,
-      metrics: [
-        { label: 'Méthode', value: 'LAF' },
-        { label: 'Cadre', value: 'Aligné CECRL' },
-        { label: 'Modèle', value: 'Produit + Initiative' },
-      ],
+Au-delà de tout produit spécifique, HofShiLab fonctionne comme une initiative plus large. Grâce à des partenariats avec des programmes communautaires et jeunesse, il travaille à rendre la liberté géographique et économique de moins en moins dépendante du lieu de naissance de chacun — en commençant par la langue, l\'une des barrières les plus littérales entre des personnes qui pourraient autrement travailler et vivre ensemble.`,
       tags: ['R&D', 'Logiciel', 'Langues'],
     },
     ca: {
       tagline: 'Llibertat, mesurada en fluïdesa.',
       shortDescription: 'Aprenentatge d\'idiomes construït sobre la Language Acquisition Formula (LAF) — una metodologia basada en la ciència per adquirir qualsevol idioma de forma natural, en lloc d\'estudiar-lo.',
-      fullDescription: `HofShiLab — "hofshi" vol dir lliure en hebreu — és un producte d\'aprenentatge d\'idiomes construït sobre la Language Acquisition Formula (LAF), el mètode darrere el llibre homònim de Haniel Rolemberg. No és un currículum genèric ni un mètode estructurat rígid: és una metodologia basada en la ciència de l\'adquisició de segones llengües, construïda perquè adquireixis un idioma de forma natural, en lloc d\'estudiar-lo.
+      fullDescription: `HofShiLab és el Laboratori de la Llibertat — "hofshi" vol dir lliure en hebreu — on viuen diversos productes construïts al voltant d\'una idea: eliminar les barreres que impedeixen que les persones visquin, treballin i es connectin lliurement a través de fronteres. És la teoria de les banderes, bàsicament — no deixis la teva ciutadania, residència, compte bancari i comunicació depenent d\'un sol país. Reparteix-ho, perquè la teva llibertat no quedi mai a mans d\'un sol govern. Un dels seus programes centrals, la Language Acquisition Formula (LAF), està construït sobre el mètode darrere el llibre homònim de Haniel Rolemberg: no un currículum genèric, sinó una metodologia basada en la ciència de l\'adquisició de segones llengües, construïda perquè adquireixis un idioma de forma natural, en lloc d\'estudiar-lo.
 
-L\'insight central: la majoria dels aprenents s\'estanquen perquè fan seguiment de l\'esforç (hores estudiades, lliçons completades) en lloc del progrés (el que realment són capaços de fer). HofShiLab canvia el marc. Cada aprenent té un objectiu clar en el MECR, un contracte setmanal de compromís i objectius d\'interacció en el món real que construeixen cap a la fluïdesa.
+L\'insight central darrere la LAF: la majoria dels aprenents s\'estanquen perquè fan seguiment de l\'esforç (hores estudiades, lliçons completades) en lloc del progrés (el que realment són capaços de fer). Canvia el marc — cada aprenent té un objectiu clar en el MECR, un contracte setmanal de compromís i objectius d\'interacció en el món real que construeixen cap a la fluïdesa.
 
-Més enllà del producte, HofShiLab opera com una iniciativa educativa. A través d\'aliances amb programes juvenils, porta l\'accés als idiomes a comunitats on el multilingüisme és un camí directe cap a l\'oportunitat econòmica.
-
-La fórmula: memorització + repetició espaiada + input comprensible + producció activa. El resultat: aprenents que no només estudien un idioma — comencen a usar-lo.`,
-      metrics: [
-        { label: 'Mètode', value: 'LAF' },
-        { label: 'Marc', value: 'Alineat al MECR' },
-        { label: 'Model', value: 'Producte + Iniciativa' },
-      ],
+Més enllà de qualsevol producte específic, HofShiLab opera com una iniciativa més àmplia. A través d\'aliances amb programes comunitaris i juvenils, treballa perquè la llibertat geogràfica i econòmica depengui cada cop menys d\'on va néixer algú — començant pel idioma, ja que és una de les barreres més literals entre persones que, d\'altra manera, podrien treballar i viure juntes.`,
       tags: ['R+D', 'Programari', 'Idiomes'],
     },
   },

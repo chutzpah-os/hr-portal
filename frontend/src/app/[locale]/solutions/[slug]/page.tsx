@@ -47,6 +47,7 @@ export default async function ProductPage(
   if (!rawProduct || rawProduct.active === false) notFound()
   const product = getLocalizedProduct(rawProduct, locale)
   const t = await getTranslations('common')
+  const tLaf = slug === 'hofshilab' ? await getTranslations('hofshilabLaf') : null
 
   const schema = {
     '@context': 'https://schema.org',
@@ -199,6 +200,36 @@ export default async function ProductPage(
               </p>
             ))}
           </div>
+
+          {/* Featured program — hofshilab only */}
+          {tLaf && (
+            <div
+              className="rounded-2xl px-7 py-7 md:px-8 md:py-8 mb-10 flex flex-col md:flex-row md:items-center gap-6 justify-between"
+              style={{ backgroundColor: 'rgba(212,119,90,0.04)', border: '1px solid rgba(212,119,90,0.15)' }}
+            >
+              <div>
+                <p className="text-[0.55rem] uppercase tracking-widest mb-2" style={{ color: 'var(--accent)' }}>
+                  {tLaf('eyebrow')}
+                </p>
+                <h3
+                  className="font-bold mb-2"
+                  style={{ color: 'var(--white-100)', fontSize: '1.15rem', fontFamily: 'var(--font-syne)', letterSpacing: '-0.01em' }}
+                >
+                  {tLaf('title')}
+                </h3>
+                <p className="text-sm leading-relaxed max-w-xl" style={{ color: 'var(--white-60)' }}>
+                  {tLaf('description')}
+                </p>
+              </div>
+              <Link
+                href={`/solutions/${slug}/language-acquisition-formula`}
+                className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest px-5 py-2.5 rounded-full transition-opacity duration-200 shrink-0 whitespace-nowrap"
+                style={{ backgroundColor: 'var(--accent)', color: 'rgb(255,255,255)', fontWeight: 600 }}
+              >
+                {tLaf('cta')} →
+              </Link>
+            </div>
+          )}
 
           {/* Modal photo */}
           {product.modalImage && (

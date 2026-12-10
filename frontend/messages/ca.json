@@ -178,5 +178,28 @@
     "topicCommunication": "Oratòria",
     "topicLanguages": "Aprenentatge d'Idiomes",
     "noResults": "Cap llibre coincideix amb aquests filtres."
+  },
+  "lafDownload": {
+    "eyebrow": "Mostra gratuïta",
+    "title": "Descarrega una mostra gratuïta de la Language Acquisition Formula",
+    "subtitle": "Deixa'ns les teves dades i t'enviem un fragment gratuït perquè provis el mètode.",
+    "firstName": "Nom",
+    "lastName": "Cognom",
+    "country": "País",
+    "email": "Correu electrònic",
+    "consentLabel": "Accepto ser contactat en el futur sobre això i continguts relacionats, i autoritzo que es guardin el meu nom, país i correu amb aquesta finalitat, d'acord amb el RGPD/LGPD. Pots demanar l'eliminació d'aquestes dades en qualsevol moment.",
+    "submit": "Descarregar la mostra gratuïta",
+    "submitting": "Enviant...",
+    "downloadsLabel": "persones ja ho han descarregat",
+    "successTitle": "Fet — revisa la teva descàrrega",
+    "successBody": "La descàrrega hauria de començar automàticament. Si no comença,",
+    "successLink": "fes clic aquí",
+    "errorGeneric": "Alguna cosa ha fallat. Torna-ho a provar d'aquí un moment."
+  },
+  "hofshilabLaf": {
+    "eyebrow": "Programa destacat",
+    "title": "Language Acquisition Formula",
+    "description": "Un dels programes centrals de HofShiLab està construït sobre la Language Acquisition Formula (LAF) — el mètode darrere el llibre homònim de Haniel Rolemberg. En lloc d'un currículum genèric, és un camí estructurat per memorització, repetició espaiada, input comprensible i producció activa, pensat perquè parlis un idioma nou en 12 setmanes.",
+    "cta": "Descarregar una mostra gratuïta"
   }
 }

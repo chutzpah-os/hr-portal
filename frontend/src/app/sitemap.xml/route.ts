@@ -102,6 +102,7 @@ export async function GET() {
     ...PRODUCTS.filter((p) => p.active !== false).flatMap((p) =>
       localeEntries(`/solutions/${p.id}`, '2026-07-06', 'monthly', 0.8),
     ),
+    ...localeEntries('/solutions/hofshilab/language-acquisition-formula', '2026-12-09', 'monthly', 0.7),
     ...CHALLENGES.filter((c) => c.active !== false).flatMap((c) =>
       localeEntries(`/challenges/${c.id}`, '2026-07-01', 'monthly', 0.8),
     ),
