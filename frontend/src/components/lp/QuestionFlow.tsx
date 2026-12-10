@@ -198,21 +198,14 @@ function FlowInner() {
         {step === 0 && (
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: 'easeOut' }}>
             <motion.div
-  className="mx-auto mb-5 rounded-full overflow-hidden"
-  style={{
-    width: '140px',
-    height: '140px',
-    border: '1px solid rgba(10,10,15,0.1)',
-  }}
->
-  <Image
-    src="/images/haniel-lp-avatar.jpg"
-    alt=""
-    width={140}
-    height={140}
-    className="w-full h-full object-cover"
-  />
-</motion.div>
+              initial={{ opacity: 0, scale: 0.85 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.4, ease: 'easeOut' }}
+              className="mb-5 rounded-full overflow-hidden"
+              style={{ width: '140px', height: '140px', border: '1px solid rgba(10,10,15,0.1)' }}
+            >
+              <Image src="/images/haniel-lp-avatar.jpg" alt="" width={88} height={88} className="object-cover w-full h-full" />
+            </motion.div>
             <h1
               className="mb-4 font-bold leading-tight"
               style={{ color: 'var(--white-100)', fontSize: 'clamp(1.6rem, 4vw, 2.4rem)', letterSpacing: '-0.02em', fontFamily: 'var(--font-syne)' }}
