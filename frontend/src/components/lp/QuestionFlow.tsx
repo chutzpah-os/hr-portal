@@ -202,7 +202,7 @@ function FlowInner() {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.4, ease: 'easeOut' }}
               className="mb-5 rounded-full overflow-hidden"
-              style={{ width: '88px', height: '88px', border: '1px solid rgba(10,10,15,0.1)' }}
+              style={{ width: '140px', height: '140px', border: '1px solid rgba(10,10,15,0.1)' }}
             >
               <Image src="/images/haniel-lp-avatar.jpg" alt="" width={88} height={88} className="object-cover w-full h-full" />
             </motion.div>
