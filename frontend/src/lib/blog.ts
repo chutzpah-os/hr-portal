@@ -19,6 +19,7 @@ export interface PostMeta {
   tags: string[]
   groups: string[]
   faqs: FAQ[]
+  draft: boolean
 }
 
 export interface Post extends PostMeta {
@@ -62,16 +63,18 @@ function readPostsFromDir(dir: string, lang: string): PostMeta[] {
         tags: (data.tags as string[]) ?? [],
         groups: (data.groups as string[]) ?? [],
         faqs: (data.faqs as FAQ[]) ?? [],
+        draft: data.draft === true,
       }
     })
 }
 
-// Returns all posts from all locale dirs that have content, tagged with lang.
+// Returns all published posts from all locale dirs that have content, tagged with lang.
 export function getAllPosts(): PostMeta[] {
   const root = BLOG_ROOT()
   const langs = getAvailableBlogLangs()
   return langs
     .flatMap((lang) => readPostsFromDir(path.join(root, lang), lang))
+    .filter((post) => !post.draft)
     .sort((a, b) => (a.date > b.date ? -1 : 1))
 }
 
@@ -91,6 +94,9 @@ export function getPostBySlug(slug: string, locale = 'en'): Post | null {
   const lang = finalPath === localeFile ? locale : 'en'
   const raw = fs.readFileSync(finalPath, 'utf8')
   const { data, content } = matter(raw)
+
+  if (data.draft === true) return null
+
   return {
     slug,
     lang,
@@ -101,6 +107,7 @@ export function getPostBySlug(slug: string, locale = 'en'): Post | null {
     tags: (data.tags as string[]) ?? [],
     groups: (data.groups as string[]) ?? [],
     faqs: (data.faqs as FAQ[]) ?? [],
+    draft: false,
     content,
   }
 }
