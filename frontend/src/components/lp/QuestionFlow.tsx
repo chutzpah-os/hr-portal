@@ -202,9 +202,9 @@ function FlowInner() {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.4, ease: 'easeOut' }}
               className="mb-5 rounded-full overflow-hidden"
-              style={{ width: '48px', height: '48px', border: '1px solid rgba(10,10,15,0.1)' }}
+              style={{ width: '88px', height: '88px', border: '1px solid rgba(10,10,15,0.1)' }}
             >
-              <Image src="/images/portfolio-profile.jpg" alt="" width={48} height={48} className="object-cover w-full h-full" />
+              <Image src="/images/portfolio-profile.jpg" alt="" width={88} height={88} className="object-cover w-full h-full" />
             </motion.div>
             <h1
               className="mb-4 font-bold leading-tight"
