@@ -180,6 +180,18 @@ export default function QuestionCard({
               {videoWaitingLabel(secondsLeft)}
             </p>
           )}
+          {question.videoSummary && (
+            <div className="mt-4 pt-4" style={{ borderTop: '1px solid rgba(10,10,15,0.08)' }}>
+              <p className="text-sm leading-relaxed" style={{ color: 'var(--white-70)' }}>
+                {question.videoSummary}
+              </p>
+              {question.videoSummaryNote && (
+                <p className="text-xs mt-2 italic" style={{ color: 'var(--white-40)' }}>
+                  {question.videoSummaryNote}
+                </p>
+              )}
+            </div>
+          )}
         </motion.div>
       )}
 

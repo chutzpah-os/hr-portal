@@ -14,6 +14,8 @@ interface LpQuestionTranslation {
   choices?: LpChoice[]
   note?: string
   noteLinkLabel?: string
+  videoSummary?: string
+  videoSummaryNote?: string
 }
 
 export interface LpQuestion {
@@ -27,6 +29,10 @@ export interface LpQuestion {
   note?: string
   noteLinkLabel?: string
   noteLinkHref?: string
+  // Text explainer shown below the video — only set on non-English
+  // translations, since the video itself is English-only for now.
+  videoSummary?: string
+  videoSummaryNote?: string
   showIf?: (answers: Record<string, string>) => boolean
   pt?: LpQuestionTranslation
   es?: LpQuestionTranslation
@@ -561,10 +567,26 @@ export const LP_QUESTIONS: LpQuestion[] = [
     type: 'video',
     videoUrl: 'https://www.youtube.com/embed/P24KDOH8mNI',
     prompt: 'One more thing — the mission behind all of this',
-    pt: { prompt: 'Mais uma coisa — a missão por trás de tudo isso' },
-    es: { prompt: 'Una cosa más — la misión detrás de todo esto' },
-    fr: { prompt: 'Encore une chose — la mission derrière tout ça' },
-    ca: { prompt: 'Una cosa més — la missió darrere de tot això' },
+    pt: {
+      prompt: 'Mais uma coisa — a missão por trás de tudo isso',
+      videoSummary: 'No vídeo, conto que a missão da Problem Solver Foundation é conectar pessoas além das fronteiras para resolver problemas reais com tecnologia e ciência. O objetivo: impactar um bilhão de vidas até 2035.',
+      videoSummaryNote: 'Por enquanto, o vídeo só está disponível em inglês.',
+    },
+    es: {
+      prompt: 'Una cosa más — la misión detrás de todo esto',
+      videoSummary: 'En el video, cuento que la misión de la Problem Solver Foundation es conectar personas más allá de las fronteras para resolver problemas reales con tecnología y ciencia. El objetivo: impactar mil millones de vidas para 2035.',
+      videoSummaryNote: 'Por ahora, el video solo está disponible en inglés.',
+    },
+    fr: {
+      prompt: 'Encore une chose — la mission derrière tout ça',
+      videoSummary: "Dans la vidéo, j'explique que la mission de la Problem Solver Foundation est de connecter des personnes au-delà des frontières pour résoudre de vrais problèmes grâce à la technologie et à la science. L'objectif : impacter un milliard de vies d'ici 2035.",
+      videoSummaryNote: "Pour l'instant, la vidéo n'est disponible qu'en anglais.",
+    },
+    ca: {
+      prompt: 'Una cosa més — la missió darrere de tot això',
+      videoSummary: "Al vídeo, explico que la missió de la Problem Solver Foundation és connectar persones més enllà de les fronteres per resoldre problemes reals amb tecnologia i ciència. L'objectiu: impactar mil milions de vides per al 2035.",
+      videoSummaryNote: 'De moment, el vídeo només està disponible en anglès.',
+    },
   },
   {
     id: 'timeline',
