@@ -1,8 +1,11 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { motion } from 'framer-motion'
 import type { LpQuestion } from '@/data/lpQuestions'
 import GatedYouTubePlayer from './GatedYouTubePlayer'
+
+const SITE_URL = 'https://hanielrolemberg.com'
 
 interface QuestionCardProps {
   question: LpQuestion
@@ -13,6 +16,8 @@ interface QuestionCardProps {
   nextLabel: string
   backLabel: string
   videoWaitingLabel: (secondsLeft: number) => string
+  videoEyebrow: string
+  locale: string
 }
 
 export default function QuestionCard({
@@ -24,6 +29,8 @@ export default function QuestionCard({
   nextLabel,
   backLabel,
   videoWaitingLabel,
+  videoEyebrow,
+  locale,
 }: QuestionCardProps) {
   const isVideo = question.type === 'video'
   const [secondsLeft, setSecondsLeft] = useState<number | null>(null)
@@ -52,81 +59,149 @@ export default function QuestionCard({
       </h1>
 
       {question.type === 'text' && (
-        <textarea
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          placeholder={question.placeholder}
-          rows={3}
-          autoFocus
-          className="w-full text-base px-4 py-3 rounded-xl outline-none transition-all duration-200 placeholder:opacity-35 resize-none"
-          style={{ border: '1px solid rgba(10,10,15,0.12)', backgroundColor: 'rgb(255,255,255)', color: 'var(--white-90)' }}
-          onFocus={(e) => (e.currentTarget.style.border = '1px solid rgba(212,119,90,0.45)')}
-          onBlur={(e) => (e.currentTarget.style.border = '1px solid rgba(10,10,15,0.12)')}
-        />
+        <div>
+          <textarea
+            value={value}
+            onChange={(e) => onChange(e.target.value)}
+            placeholder={question.placeholder}
+            rows={3}
+            autoFocus
+            className="w-full text-base px-4 py-3 rounded-xl outline-none transition-all duration-200 placeholder:opacity-35 resize-none"
+            style={{ border: '1px solid rgba(10,10,15,0.12)', backgroundColor: 'rgb(255,255,255)', color: 'var(--white-90)', boxShadow: '0 0 0 0 transparent' }}
+            onFocus={(e) => {
+              e.currentTarget.style.border = '1px solid rgba(212,119,90,0.45)'
+              e.currentTarget.style.boxShadow = '0 0 0 4px var(--accent-dim)'
+            }}
+            onBlur={(e) => {
+              e.currentTarget.style.border = '1px solid rgba(10,10,15,0.12)'
+              e.currentTarget.style.boxShadow = '0 0 0 0 transparent'
+            }}
+          />
+          {question.note && (
+            <motion.p
+              className="text-sm mt-3 leading-relaxed"
+              style={{ color: 'var(--white-50)' }}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: 0.15 }}
+            >
+              {question.note}{' '}
+              {question.noteLinkHref && question.noteLinkLabel && (
+                <a
+                  href={`${SITE_URL}/${locale}${question.noteLinkHref}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium"
+                  style={{ color: 'var(--accent)' }}
+                >
+                  {question.noteLinkLabel}
+                </a>
+              )}
+            </motion.p>
+          )}
+        </div>
       )}
 
       {question.type === 'choice' && (
-        <div className="flex flex-col gap-2">
+        <motion.div
+          className="flex flex-col gap-2"
+          initial="hidden"
+          animate="visible"
+          variants={{ visible: { transition: { staggerChildren: 0.06 } } }}
+        >
           {question.choices?.map((choice) => {
             const selected = value === choice.value
             return (
-              <button
+              <motion.button
                 key={choice.value}
                 type="button"
                 onClick={() => onChange(choice.value)}
-                className="text-left text-sm px-4 py-3 rounded-xl transition-all duration-200"
+                variants={{ hidden: { opacity: 0, y: 8 }, visible: { opacity: 1, y: 0 } }}
+                whileHover={{ y: -1 }}
+                whileTap={{ scale: 0.99 }}
+                className="flex items-center gap-3 text-left text-sm px-4 py-3 rounded-xl transition-colors duration-200"
                 style={{
                   border: `1px solid ${selected ? 'var(--accent)' : 'rgba(10,10,15,0.12)'}`,
                   backgroundColor: selected ? 'var(--accent-dim)' : 'rgb(255,255,255)',
                   color: selected ? 'var(--accent)' : 'var(--white-80)',
                 }}
               >
+                <span
+                  className="flex items-center justify-center shrink-0 rounded-full"
+                  style={{
+                    width: '16px',
+                    height: '16px',
+                    border: `1.5px solid ${selected ? 'var(--accent)' : 'rgba(10,10,15,0.2)'}`,
+                    backgroundColor: selected ? 'var(--accent)' : 'transparent',
+                  }}
+                >
+                  {selected && (
+                    <motion.svg
+                      width="9"
+                      height="9"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      initial={{ scale: 0 }}
+                      animate={{ scale: 1 }}
+                      transition={{ duration: 0.2 }}
+                    >
+                      <path d="M3 8l3.5 3.5L13 4" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    </motion.svg>
+                  )}
+                </span>
                 {choice.label}
-              </button>
+              </motion.button>
             )
           })}
-        </div>
+        </motion.div>
       )}
 
       {isVideo && (
-        <div>
-          <div className="mb-3">
-            <GatedYouTubePlayer
-              videoUrl={question.videoUrl ?? ''}
-              onTick={setSecondsLeft}
-              onEnded={() => setVideoEnded(true)}
-            />
-          </div>
+        <motion.div
+          initial={{ opacity: 0, scale: 0.98 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.35, ease: 'easeOut' }}
+          className="rounded-2xl p-4"
+          style={{ border: '1px solid rgba(10,10,15,0.1)', backgroundColor: 'rgba(10,10,15,0.015)' }}
+        >
+          <p className="text-xs uppercase tracking-widest mb-3" style={{ color: 'var(--accent)' }}>
+            {videoEyebrow}
+          </p>
+          <GatedYouTubePlayer
+            videoUrl={question.videoUrl ?? ''}
+            onTick={setSecondsLeft}
+            onEnded={() => setVideoEnded(true)}
+          />
           {!videoEnded && secondsLeft !== null && secondsLeft > 0 && (
-            <p className="text-xs uppercase tracking-widest" style={{ color: 'var(--white-35)' }}>
+            <p className="text-xs uppercase tracking-widest mt-3" style={{ color: 'var(--white-35)' }}>
               {videoWaitingLabel(secondsLeft)}
             </p>
           )}
-        </div>
+        </motion.div>
       )}
 
       <div className="flex items-center gap-3 mt-8">
-        <button
+        <motion.button
           type="button"
           onClick={onBack}
-          className="text-xs uppercase tracking-widest px-6 py-3 rounded-full transition-all duration-200"
+          whileHover={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}
+          whileTap={{ scale: 0.96 }}
+          className="text-xs uppercase tracking-widest px-6 py-3 rounded-full"
           style={{ border: '1px solid rgba(10,10,15,0.15)', color: 'var(--white-65)' }}
-          onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'var(--accent)'; e.currentTarget.style.color = 'var(--accent)' }}
-          onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'rgba(10,10,15,0.15)'; e.currentTarget.style.color = 'var(--white-65)' }}
         >
           {backLabel}
-        </button>
-        <button
+        </motion.button>
+        <motion.button
           type="button"
           onClick={onNext}
           disabled={!canAdvance}
-          className="text-xs uppercase tracking-widest px-6 py-3 rounded-full transition-all duration-200 disabled:opacity-40"
+          whileHover={canAdvance ? { opacity: 0.85 } : undefined}
+          whileTap={canAdvance ? { scale: 0.96 } : undefined}
+          className="text-xs uppercase tracking-widest px-6 py-3 rounded-full disabled:opacity-40"
           style={{ backgroundColor: 'var(--accent)', color: '#fff' }}
-          onMouseEnter={(e) => { if (canAdvance) e.currentTarget.style.opacity = '0.85' }}
-          onMouseLeave={(e) => { if (canAdvance) e.currentTarget.style.opacity = '1' }}
         >
           {nextLabel}
-        </button>
+        </motion.button>
       </div>
     </div>
   )

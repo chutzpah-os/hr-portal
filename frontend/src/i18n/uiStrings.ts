@@ -93,10 +93,13 @@ interface UiStrings {
     introTitle: (name: string) => string
     introBody: string
     introCta: string
+    introTimeEstimate: string
     back: string
     next: string
     submit: string
     videoWaiting: (secondsLeft: number) => string
+    videoEyebrow: string
+    questionCounter: (current: number, total: number) => string
     thankYou: string
     redirecting: string
   }
@@ -193,11 +196,14 @@ const UI: Record<LocaleKey, UiStrings> = {
       introTitle: (name) => name ? `Gràcies, ${name} — ja tenim les teves dades.` : 'Gràcies — ja tenim les teves dades.',
       introBody: 'Abans de la nostra trucada, unes preguntes ràpides perquè hi entrem ja sabent de què vols parlar.',
       introCta: 'Anem-hi',
+      introTimeEstimate: 'Triga uns 2 minuts',
       back: 'Enrere',
       next: 'Següent',
       submit: 'Enviar',
       videoWaiting: (s) => `Falten ${s}s…`,
-      thankYou: 'Gràcies! Ja tinc el que necessitava.',
+      videoEyebrow: 'La missió',
+      questionCounter: (c, t) => `Pregunta ${c} de ${t}`,
+      thankYou: 'Gràcies! Revisaré les teves respostes abans de la nostra trucada.',
       redirecting: "Et torno a portar on eres…",
     },
   },
@@ -289,13 +295,16 @@ const UI: Record<LocaleKey, UiStrings> = {
     cvGenerating: 'Génération...',
     lp: {
       introTitle: (name) => name ? `Merci, ${name} — vos informations sont bien arrivées.` : 'Merci — vos informations sont bien arrivées.',
-      introBody: "Avant notre appel en tête-à-tête, quelques questions rapides pour qu'on sache déjà de quoi vous voulez parler.",
+      introBody: "Avant notre appel, quelques questions rapides pour qu'on sache déjà de quoi vous voulez parler.",
       introCta: "C'est parti",
+      introTimeEstimate: 'Ça prend environ 2 minutes',
       back: 'Retour',
       next: 'Suivant',
       submit: 'Envoyer',
       videoWaiting: (s) => `${s}s restantes…`,
-      thankYou: "Merci ! J'ai ce qu'il me faut.",
+      videoEyebrow: 'La mission',
+      questionCounter: (c, t) => `Question ${c} sur ${t}`,
+      thankYou: 'Merci ! Je vais examiner vos réponses avant notre appel.',
       redirecting: 'Je vous ramène là où vous étiez…',
     },
   },
@@ -390,11 +399,14 @@ const UI: Record<LocaleKey, UiStrings> = {
       introTitle: (name) => name ? `Thanks, ${name} — your info already came through.` : 'Thanks — your info already came through.',
       introBody: "Before our call, a few quick questions so we go in already knowing what you want to talk about.",
       introCta: "Let's go",
+      introTimeEstimate: 'Takes about 2 minutes',
       back: 'Back',
       next: 'Next',
       submit: 'Submit',
       videoWaiting: (s) => `${s}s remaining…`,
-      thankYou: "Thank you! That's everything I needed.",
+      videoEyebrow: 'The mission',
+      questionCounter: (c, t) => `Question ${c} of ${t}`,
+      thankYou: "Thank you! I'll review your answers before our call.",
       redirecting: 'Taking you back to where you were…',
     },
   },
@@ -489,11 +501,14 @@ const UI: Record<LocaleKey, UiStrings> = {
       introTitle: (name) => name ? `Obrigado, ${name} — seus dados já chegaram.` : 'Obrigado — seus dados já chegaram.',
       introBody: 'Antes da nossa conversa, algumas perguntas rápidas pra já entrarmos sabendo sobre o que você quer falar.',
       introCta: 'Vamos lá',
+      introTimeEstimate: 'Leva cerca de 2 minutos',
       back: 'Voltar',
       next: 'Próxima',
       submit: 'Enviar',
       videoWaiting: (s) => `Faltam ${s}s…`,
-      thankYou: 'Obrigado! Já tenho o que eu precisava.',
+      videoEyebrow: 'A missão',
+      questionCounter: (c, t) => `Pergunta ${c} de ${t}`,
+      thankYou: 'Obrigado! Vou revisar suas respostas antes da nossa conversa.',
       redirecting: 'Te levando de volta pra onde você estava…',
     },
   },
@@ -588,11 +603,14 @@ const UI: Record<LocaleKey, UiStrings> = {
       introTitle: (name) => name ? `Gracias, ${name} — tus datos ya llegaron.` : 'Gracias — tus datos ya llegaron.',
       introBody: 'Antes de nuestra llamada, unas preguntas rápidas para llegar ya sabiendo de qué quieres hablar.',
       introCta: 'Vamos',
+      introTimeEstimate: 'Toma unos 2 minutos',
       back: 'Atrás',
       next: 'Siguiente',
       submit: 'Enviar',
       videoWaiting: (s) => `Quedan ${s}s…`,
-      thankYou: '¡Gracias! Ya tengo lo que necesitaba.',
+      videoEyebrow: 'La misión',
+      questionCounter: (c, t) => `Pregunta ${c} de ${t}`,
+      thankYou: '¡Gracias! Voy a revisar tus respuestas antes de nuestra llamada.',
       redirecting: 'Te llevo de vuelta a donde estabas…',
     },
   },

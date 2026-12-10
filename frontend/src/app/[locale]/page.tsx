@@ -178,15 +178,13 @@ export default function Home() {
               <p className="text-base leading-relaxed" style={{ color: 'var(--white-70)' }}>
                 {t.rich('bio1', {
                   psf: (chunks) => (
-                    <a
-                      href="https://problemsolverfoundation.vercel.app/"
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <LocaleLink
+                      href="/solutions/psf"
                       className="transition-colors duration-200"
                       style={{ color: 'var(--white-90)', textDecoration: 'underline', textUnderlineOffset: '3px' }}
                     >
                       {chunks}
-                    </a>
+                    </LocaleLink>
                   ),
                 })}
               </p>

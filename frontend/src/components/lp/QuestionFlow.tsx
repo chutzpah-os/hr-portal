@@ -1,7 +1,8 @@
 'use client'
 
-import { Suspense, useEffect, useMemo, useState } from 'react'
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
+import Image from 'next/image'
 import { AnimatePresence, motion } from 'framer-motion'
 import { LP_QUESTIONS, getLocalizedQuestion } from '@/data/lpQuestions'
 import { getUiStrings, resolveLocale, type LocaleKey } from '@/i18n/uiStrings'
@@ -12,6 +13,12 @@ import ProgressBar from './ProgressBar'
 const DEFAULT_RETURN_URL = 'https://hanielrolemberg.com'
 
 type Answers = Record<string, string>
+
+const slideVariants = {
+  enter: (dir: number) => ({ opacity: 0, x: 24 * dir }),
+  center: { opacity: 1, x: 0 },
+  exit: (dir: number) => ({ opacity: 0, x: -24 * dir }),
+}
 
 // Only used when the visitor arrives with no ?locale= (i.e. not coming from
 // a hanielrolemberg.com page with a locale already chosen) — falls back to
@@ -30,6 +37,66 @@ function detectBrowserLocale(): LocaleKey {
   return 'en'
 }
 
+// Two large, slow-drifting blurred color fields behind the content — a hint
+// of depth and motion without ever competing for attention with the form.
+function AmbientBackground() {
+  return (
+    <div className="fixed inset-0 overflow-hidden pointer-events-none" aria-hidden style={{ zIndex: 0 }}>
+      <motion.div
+        className="absolute rounded-full"
+        style={{
+          width: '46rem',
+          height: '46rem',
+          top: '-18rem',
+          right: '-14rem',
+          background: 'radial-gradient(circle, rgba(212,119,90,0.14) 0%, rgba(212,119,90,0) 70%)',
+          filter: 'blur(10px)',
+        }}
+        animate={{ x: [0, 30, 0], y: [0, 20, 0] }}
+        transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
+      />
+      <motion.div
+        className="absolute rounded-full"
+        style={{
+          width: '40rem',
+          height: '40rem',
+          bottom: '-16rem',
+          left: '-12rem',
+          background: 'radial-gradient(circle, rgba(10,10,15,0.05) 0%, rgba(10,10,15,0) 70%)',
+          filter: 'blur(10px)',
+        }}
+        animate={{ x: [0, -24, 0], y: [0, -16, 0] }}
+        transition={{ duration: 26, repeat: Infinity, ease: 'easeInOut' }}
+      />
+    </div>
+  )
+}
+
+function SuccessCheck() {
+  return (
+    <motion.div
+      className="mb-6 flex items-center justify-center rounded-full mx-auto"
+      style={{ width: '56px', height: '56px', backgroundColor: 'var(--accent-dim)' }}
+      initial={{ scale: 0, opacity: 0 }}
+      animate={{ scale: 1, opacity: 1 }}
+      transition={{ duration: 0.4, ease: 'easeOut' }}
+    >
+      <motion.svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <motion.path
+          d="M5 13l4 4L19 7"
+          stroke="var(--accent)"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 0.4, delay: 0.25, ease: 'easeOut' }}
+        />
+      </motion.svg>
+    </motion.div>
+  )
+}
+
 function FlowInner() {
   const searchParams = useSearchParams()
   const leadEmail = searchParams.get('lead')
@@ -37,7 +104,7 @@ function FlowInner() {
   const returnUrl = searchParams.get('return') || DEFAULT_RETURN_URL
 
   // Locale comes from the site (?locale=) when the visitor clicked "Book a
-  // 1:1" somewhere on hanielrolemberg.com. Otherwise, guess from the
+  // call" somewhere on hanielrolemberg.com. Otherwise, guess from the
   // browser's language. Either way, the picker below lets them override it.
   // Browser-language detection only runs after mount (not in the initial
   // render) so the client's first render matches the server-rendered HTML —
@@ -53,17 +120,25 @@ function FlowInner() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  const ui = getUiStrings(locale).lp
-
-  const questions = useMemo(
-    () => LP_QUESTIONS.filter((q) => q.active !== false).map((q) => getLocalizedQuestion(q, locale)),
-    [locale],
-  )
+  const fullUi = getUiStrings(locale)
+  const ui = fullUi.lp
 
   // step 0 = intro screen, 1..N = questions, N+1 = thank-you/redirecting
   const [step, setStep] = useState(0)
   const [answers, setAnswers] = useState<Answers>({})
   const [redirecting, setRedirecting] = useState(false)
+  const directionRef = useRef<1 | -1>(1)
+
+  // Re-filtered on every answer change — a branch question only shows up
+  // once its parent "reason" choice is picked, and disappears again if the
+  // visitor goes back and changes their mind.
+  const questions = useMemo(
+    () => LP_QUESTIONS
+      .filter((q) => q.active !== false)
+      .filter((q) => !q.showIf || q.showIf(answers))
+      .map((q) => getLocalizedQuestion(q, locale)),
+    [locale, answers],
+  )
 
   const questionIndex = step - 1
   const isOnQuestion = step >= 1 && step <= questions.length
@@ -87,6 +162,7 @@ function FlowInner() {
   }
 
   async function handleNext() {
+    directionRef.current = 1
     if (!isLastQuestion) {
       setStep((s) => s + 1)
       return
@@ -102,17 +178,34 @@ function FlowInner() {
   }
 
   function handleBack() {
+    directionRef.current = -1
     setStep((s) => Math.max(0, s - 1))
   }
 
+  const stats = [
+    { value: '6+', label: fullUi.statsYears },
+    { value: fullUi.statsResearchValue, label: fullUi.statsResearch },
+    { value: '15+', label: fullUi.statsProjects },
+  ]
+
   return (
-    <div className="relative min-h-screen flex items-center justify-center px-6 py-16" style={{ backgroundColor: 'rgb(255,255,255)' }}>
-      <div className="fixed top-5 right-5 z-10">
+    <div className="relative min-h-screen flex items-center justify-center px-6 py-16 overflow-hidden" style={{ backgroundColor: 'rgb(255,255,255)' }}>
+      <AmbientBackground />
+      <div className="fixed top-5 right-5" style={{ zIndex: 10 }}>
         <LanguagePicker locale={locale} onSwitch={(l) => setLocale(resolveLocale(l))} />
       </div>
-      <div className="w-full max-w-xl">
+      <div className="relative w-full max-w-xl" style={{ zIndex: 1 }}>
         {step === 0 && (
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: 'easeOut' }}>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.85 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.4, ease: 'easeOut' }}
+              className="mb-5 rounded-full overflow-hidden"
+              style={{ width: '48px', height: '48px', border: '1px solid rgba(10,10,15,0.1)' }}
+            >
+              <Image src="/images/profile.jpg" alt="" width={48} height={48} className="object-cover w-full h-full" />
+            </motion.div>
             <h1
               className="mb-4 font-bold leading-tight"
               style={{ color: 'var(--white-100)', fontSize: 'clamp(1.6rem, 4vw, 2.4rem)', letterSpacing: '-0.02em', fontFamily: 'var(--font-syne)' }}
@@ -122,28 +215,59 @@ function FlowInner() {
             <p className="text-base leading-relaxed mb-8" style={{ color: 'var(--white-65)' }}>
               {ui.introBody}
             </p>
-            <button
-              type="button"
-              onClick={() => setStep(1)}
-              className="text-xs uppercase tracking-widest px-6 py-3 rounded-full transition-all duration-200"
-              style={{ backgroundColor: 'var(--accent)', color: '#fff' }}
-              onMouseEnter={(e) => (e.currentTarget.style.opacity = '0.85')}
-              onMouseLeave={(e) => (e.currentTarget.style.opacity = '1')}
+
+            <motion.div
+              className="flex flex-wrap items-center gap-x-6 gap-y-3 mb-9 pb-8"
+              style={{ borderBottom: '1px solid rgba(10,10,15,0.08)' }}
+              initial="hidden"
+              animate="visible"
+              variants={{ visible: { transition: { staggerChildren: 0.1, delayChildren: 0.2 } } }}
             >
-              {ui.introCta}
-            </button>
+              {stats.map((stat) => (
+                <motion.div
+                  key={stat.label}
+                  className="flex items-baseline gap-2"
+                  variants={{ hidden: { opacity: 0, y: 8 }, visible: { opacity: 1, y: 0 } }}
+                >
+                  <span className="font-bold" style={{ color: 'var(--accent)', fontSize: '1.15rem', fontFamily: 'var(--font-syne)' }}>
+                    {stat.value}
+                  </span>
+                  <span className="text-xs uppercase tracking-widest" style={{ color: 'var(--white-45)' }}>
+                    {stat.label}
+                  </span>
+                </motion.div>
+              ))}
+            </motion.div>
+
+            <div className="flex items-center gap-4">
+              <motion.button
+                type="button"
+                onClick={() => setStep(1)}
+                whileHover={{ opacity: 0.85 }}
+                whileTap={{ scale: 0.96 }}
+                className="text-xs uppercase tracking-widest px-6 py-3 rounded-full"
+                style={{ backgroundColor: 'var(--accent)', color: '#fff' }}
+              >
+                {ui.introCta}
+              </motion.button>
+              <span className="text-xs" style={{ color: 'var(--white-35)' }}>
+                {ui.introTimeEstimate}
+              </span>
+            </div>
           </motion.div>
         )}
 
         {isOnQuestion && current && (
           <>
-            <ProgressBar current={questionIndex} total={questions.length} />
-            <AnimatePresence mode="wait">
+            <ProgressBar current={questionIndex} total={questions.length} label={ui.questionCounter(questionIndex + 1, questions.length)} />
+            <AnimatePresence mode="wait" custom={directionRef.current}>
               <motion.div
                 key={current.id}
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -16 }}
+                custom={directionRef.current}
+                variants={slideVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
                 transition={{ duration: 0.35, ease: 'easeOut' }}
               >
                 <QuestionCard
@@ -155,6 +279,8 @@ function FlowInner() {
                   nextLabel={isLastQuestion ? ui.submit : ui.next}
                   backLabel={ui.back}
                   videoWaitingLabel={ui.videoWaiting}
+                  videoEyebrow={ui.videoEyebrow}
+                  locale={locale}
                 />
               </motion.div>
             </AnimatePresence>
@@ -162,7 +288,8 @@ function FlowInner() {
         )}
 
         {step === questions.length + 1 && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }}>
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }} className="text-center">
+            <SuccessCheck />
             <p className="text-base font-medium" style={{ color: 'var(--accent)' }}>
               {redirecting ? ui.redirecting : ui.thankYou}
             </p>
