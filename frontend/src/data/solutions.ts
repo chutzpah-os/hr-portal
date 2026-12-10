@@ -234,7 +234,7 @@ No momento estou construindo duas coisas ao mesmo tempo: o HofShiLab OS, o paine
 
 Um dos produtos por trás desse app de Idiomas é a Language Acquisition Formula (LAF), o método que está por trás do meu livro e do livreto gratuito de mesmo nome. Ele tem sua própria página logo abaixo, com o método completo e um download gratuito.
 
-Por que um método de idiomas vive dentro de um laboratório de liberdade? Porque conectar pessoas através de fronteiras é o objetivo de tudo isso. Foi também por essa razão que criei a Problem Solver Foundation: faço parcerias com programas comunitários e voltados para jovens para conectar pessoas através das fronteiras e resolver problemas que nenhum dos dois lados conseguiria resolver sozinho. Ensinar um milhão de pessoas a falar de verdade um novo idioma, de graça, é o primeiro passo.`,
+Por que um método de idiomas vive dentro de um laboratório de liberdade? Porque conectar pessoas além das fronteiras é o objetivo de tudo isso. Foi também por essa razão que criei a Problem Solver Foundation: faço parcerias com programas comunitários e voltados para jovens para conectar pessoas além das fronteiras e resolver problemas que nenhum dos dois lados conseguiria resolver sozinho. Ensinar um milhão de pessoas a falar de verdade um novo idioma, de graça, é o primeiro passo.`,
       lafDescription: `Criei a LAF porque, quando era mais novo, não tinha dinheiro para pagar as escolas de idiomas mais caras. Com o tempo, descobri que talvez nem valesse a pena pagar por elas. Todas seguiam o mesmo modelo: quanto mais tempo o aluno permanecesse matriculado, mais a escola lucrava. O resultado do aluno ficava em segundo plano.
 
 A LAF funciona de outra maneira. O método combina quatro elementos — Memorização, Repetição Espaçada, Entrada Compreensível e Produção Ativa — resumidos na sigla M-SR-CI-AO. Ele também oferece um roteiro de 12 semanas, organizado por checkpoints que você precisa alcançar para avançar. O progresso depende do que você consegue fazer no idioma, e não das horas estudadas ou da data no calendário.
@@ -245,7 +245,7 @@ O livreto apresenta seu objetivo logo na primeira página: fazer um milhão de p
 
 Por que dar de graça para um milhão de pessoas? Porque eu não tenho o orçamento de marketing das grandes escolas de idiomas — trabalho sozinho. Quanto mais gente conhecer o método e falar dele, mais pessoas têm acesso a algo que realmente funciona, e isso gera reconhecimento para o meu trabalho. Esse reconhecimento é o que, mais tarde, traz interesse de algumas pessoas pelos meus treinamentos e acompanhamentos individuais. Todo mundo ganha nessa equação — mas você não precisa comprar nada meu voltado a idiomas, porque o método completo já está neste livreto.
 
-Se ele funcionar para você, peço uma única coisa: compartilhe com mais três pessoas. É assim que vamos mais longe, impactamos mais gente, conectamos mais gente e abrimos mais oportunidades — a mesma lógica por trás da Problem Solver Foundation: conectar pessoas através de fronteiras para resolver problemas que nenhum dos dois lados resolveria sozinho.`,
+Se ele funcionar para você, peço uma única coisa: compartilhe com mais três pessoas. É assim que vamos mais longe, impactamos mais gente, conectamos mais gente e abrimos mais oportunidades — a mesma lógica por trás da Problem Solver Foundation: conectar pessoas além das fronteiras para resolver problemas que nenhum dos dois lados resolveria sozinho.`,
       tags: ['P&D', 'Software', 'Idiomas'],
     },
     es: {
