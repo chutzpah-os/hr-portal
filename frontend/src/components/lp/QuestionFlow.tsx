@@ -120,6 +120,20 @@ function FlowInner() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
+  // Keeps the visible URL's ?locale= in sync with the picker — plain History
+  // API, not the Next.js router: /lp isn't a navigable route on its own in
+  // production (middleware redirects it away outside the lp. subdomain
+  // rewrite), so a client-side router navigation here would get bounced.
+  function handleLocaleSwitch(l: string) {
+    const resolved = resolveLocale(l)
+    setLocale(resolved)
+    if (typeof window !== 'undefined') {
+      const url = new URL(window.location.href)
+      url.searchParams.set('locale', resolved)
+      window.history.replaceState(null, '', url)
+    }
+  }
+
   const fullUi = getUiStrings(locale)
   const ui = fullUi.lp
 
@@ -192,7 +206,7 @@ function FlowInner() {
     <div className="relative min-h-screen flex items-center justify-center px-6 py-16 overflow-hidden" style={{ backgroundColor: 'rgb(255,255,255)' }}>
       <AmbientBackground />
       <div className="fixed top-5 right-5" style={{ zIndex: 10 }}>
-        <LanguagePicker locale={locale} onSwitch={(l) => setLocale(resolveLocale(l))} />
+        <LanguagePicker locale={locale} onSwitch={handleLocaleSwitch} />
       </div>
       <div className="relative w-full max-w-xl" style={{ zIndex: 1 }}>
         {step === 0 && (
@@ -204,7 +218,7 @@ function FlowInner() {
               className="mb-5 rounded-full overflow-hidden"
               style={{ width: '140px', height: '140px', border: '1px solid rgba(10,10,15,0.1)' }}
             >
-              <Image src="/images/haniel-lp-avatar.jpg" alt="" width={88} height={88} className="object-cover w-full h-full" />
+              <Image src="/images/haniel-lp-avatar.jpg" alt="" width={140} height={140} className="object-cover w-full h-full" />
             </motion.div>
             <h1
               className="mb-4 font-bold leading-tight"
