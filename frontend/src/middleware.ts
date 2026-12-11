@@ -4,6 +4,7 @@ import createMiddleware from 'next-intl/middleware'
 import { routing } from './i18n/routing'
 import { PRODUCTS } from './data/solutions'
 import { CHALLENGES } from './data/challenges'
+import { ADMIN_SESSION_COOKIE, verifySessionCookieValue } from './lib/adminSession'
 
 const intlMiddleware = createMiddleware(routing)
 
@@ -25,7 +26,7 @@ const TOP_LEVEL_ROUTES = new Set([
 
 const LP_SUBDOMAIN = 'lp.hanielrolemberg.com'
 
-export default function middleware(request: NextRequest) {
+export default async function middleware(request: NextRequest) {
   const { pathname, search } = request.nextUrl
   const hostname = request.headers.get('host') || ''
 
@@ -91,6 +92,19 @@ export default function middleware(request: NextRequest) {
     url.pathname = sanitized
     url.search = search
     return NextResponse.redirect(url, { status: 308 })
+  }
+
+  // /admin is internal and never locale-prefixed. Gate everything except the
+  // login page itself behind a valid signed session cookie (see
+  // lib/adminSession.ts); login/mutation routes re-verify server-side too.
+  if (sanitized === '/admin' || sanitized.startsWith('/admin/')) {
+    if (sanitized === '/admin/login') return NextResponse.next()
+    const cookie = request.cookies.get(ADMIN_SESSION_COOKIE)?.value
+    const valid = await verifySessionCookieValue(cookie)
+    if (!valid) {
+      return NextResponse.redirect(new URL('/admin/login', request.url))
+    }
+    return NextResponse.next()
   }
 
   // Strip locale prefix before validating route structure.
