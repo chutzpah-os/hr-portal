@@ -6,7 +6,7 @@ import Image from 'next/image'
 import { AnimatePresence, motion } from 'framer-motion'
 import { LP_QUESTIONS, getLocalizedQuestion } from '@/data/lpQuestions'
 import { getUiStrings, resolveLocale, type LocaleKey } from '@/i18n/uiStrings'
-import LanguagePicker from '@/components/ui/LanguagePicker'
+import LanguagePicker, { LOCALES } from '@/components/ui/LanguagePicker'
 import QuestionCard from './QuestionCard'
 import ProgressBar from './ProgressBar'
 
@@ -120,16 +120,26 @@ function FlowInner() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  // Keeps the visible URL's ?locale= in sync with the picker — plain History
-  // API, not the Next.js router: /lp isn't a navigable route on its own in
-  // production (middleware redirects it away outside the lp. subdomain
-  // rewrite), so a client-side router navigation here would get bounced.
+  // Keeps the visible URL in sync with the picker — plain History API, not
+  // the Next.js router: /lp isn't a navigable route on its own in production
+  // (middleware redirects it away outside the lp. subdomain rewrite), so a
+  // client-side router navigation here would get bounced. Always ends up as
+  // a clean /fr-style path — the middleware derives the locale straight from
+  // that segment, so there's no need for a redundant ?locale= alongside it.
   function handleLocaleSwitch(l: string) {
     const resolved = resolveLocale(l)
     setLocale(resolved)
     if (typeof window !== 'undefined') {
       const url = new URL(window.location.href)
-      url.searchParams.set('locale', resolved)
+      const segments = url.pathname.split('/').filter(Boolean)
+      const localeCodes: string[] = LOCALES.map((loc) => loc.code)
+      if (segments.length > 0 && localeCodes.includes(segments[0].toLowerCase())) {
+        segments[0] = resolved
+      } else {
+        segments.unshift(resolved)
+      }
+      url.pathname = `/${segments.join('/')}`
+      url.searchParams.delete('locale')
       window.history.replaceState(null, '', url)
     }
   }

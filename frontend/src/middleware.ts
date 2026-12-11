@@ -38,8 +38,20 @@ export default function middleware(request: NextRequest) {
     if (pathname.startsWith('/_next') || pathname.includes('.')) {
       return NextResponse.next()
     }
+    const rawSegments = pathname.split('/').filter(Boolean)
+    const firstSegment = rawSegments[0]?.toLowerCase()
+    const isLocaleSegment = !!firstSegment && routing.locales.includes(firstSegment as (typeof routing.locales)[number])
+
+    // Normalize case first (e.g. /EN -> /en) with a real redirect, same as
+    // every other route on the main domain — otherwise the address bar keeps
+    // showing whatever case the visitor typed indefinitely.
+    if (isLocaleSegment && rawSegments[0] !== firstSegment) {
+      const redirectUrl = request.nextUrl.clone()
+      redirectUrl.pathname = `/${firstSegment}${rawSegments.length > 1 ? `/${rawSegments.slice(1).join('/')}` : ''}`
+      return NextResponse.redirect(redirectUrl, { status: 308 })
+    }
+
     const url = request.nextUrl.clone()
-    const firstSegment = pathname.split('/').filter(Boolean)[0]?.toLowerCase()
     const params = new URLSearchParams(search)
     if (
       firstSegment &&
