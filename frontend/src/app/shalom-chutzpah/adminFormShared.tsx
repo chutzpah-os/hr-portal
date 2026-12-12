@@ -5,7 +5,7 @@
 // unsaved-changes guard, the image-upload helper, and the locale-tab bar
 // used by every module with per-locale translations.
 
-import { useEffect, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ChangeEvent, type CSSProperties, type ReactNode } from 'react'
 import Link from 'next/link'
 
 export const labelStyle: CSSProperties = {
@@ -117,6 +117,172 @@ export async function uploadImage(file: File, slugHint: string): Promise<string>
   const data = await res.json()
   if (!res.ok) throw new Error(data.error ?? 'Upload failed.')
   return data.path as string
+}
+
+interface ImageFieldProps {
+  label: string
+  value: string
+  onChange: (path: string) => void
+  /** Passed through to uploadImage() as a filename hint. */
+  slugHint: string
+  /** CSS aspect-ratio for the preview box, e.g. '3 / 4' for a portrait cover. Defaults to a landscape 4:3. */
+  aspectRatio?: string
+  /** Preview box's own max-width — it still shrinks to fit a narrow screen. Defaults to 220px. */
+  maxPreviewWidth?: number
+}
+
+// Upload/replace/remove control for a single image path, shared by every
+// module that stores an image as a repo-relative path (book covers, chapter
+// images, product/challenge images). Uploads go through uploadImage(), which
+// already compresses server-side — this component just wires the UI. The
+// preview is an aspect-ratio box capped by maxPreviewWidth, not a fixed pixel
+// thumbnail, so it scales down cleanly on narrow screens instead of forcing
+// horizontal overflow.
+export function ImageField({ label, value, onChange, slugHint, aspectRatio = '4 / 3', maxPreviewWidth = 220 }: ImageFieldProps) {
+  const [uploading, setUploading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const inputRef = useRef<HTMLInputElement>(null)
+
+  async function handleFile(e: ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0]
+    e.target.value = ''
+    if (!file) return
+    setUploading(true)
+    setError(null)
+    try {
+      const path = await uploadImage(file, slugHint || 'image')
+      onChange(path)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Upload failed.')
+    } finally {
+      setUploading(false)
+    }
+  }
+
+  return (
+    <Field label={label}>
+      <input ref={inputRef} type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={handleFile} style={{ display: 'none' }} />
+      {value ? (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+          <div
+            style={{
+              width: '100%',
+              maxWidth: maxPreviewWidth,
+              aspectRatio,
+              borderRadius: 6,
+              border: '1px solid var(--white-15)',
+              overflow: 'hidden',
+              background: 'var(--accent-dim)',
+            }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={value} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+          </div>
+          <span style={{ fontSize: '0.75rem', color: 'var(--white-60)', wordBreak: 'break-all' }}>{value}</span>
+          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+            <button type="button" onClick={() => inputRef.current?.click()} disabled={uploading} style={smallButtonStyle}>
+              {uploading ? 'Uploading…' : 'Replace'}
+            </button>
+            <button type="button" onClick={() => onChange('')} style={{ ...smallButtonStyle, color: '#c0392b', borderColor: '#c0392b' }}>
+              Remove
+            </button>
+          </div>
+        </div>
+      ) : (
+        <button type="button" onClick={() => inputRef.current?.click()} disabled={uploading} style={smallButtonStyle}>
+          {uploading ? 'Uploading…' : '+ Upload image'}
+        </button>
+      )}
+      {error && <p style={{ color: '#c0392b', fontSize: '0.8rem', marginTop: '0.3rem' }}>{error}</p>}
+    </Field>
+  )
+}
+
+interface TagsFieldProps {
+  label: string
+  values: string[]
+  onChange: (values: string[]) => void
+  suggestions?: string[]
+  placeholder?: string
+}
+
+// Free-form tag add/remove with existing-value suggestions via a datalist —
+// shared by any module that needs an open-ended list of strings (book
+// topics, blog groups) rather than a fixed enum.
+export function TagsField({ label, values, onChange, suggestions, placeholder }: TagsFieldProps) {
+  const [draft, setDraft] = useState('')
+  const datalistId = `tags-${label.replace(/\s+/g, '-').toLowerCase()}`
+
+  function addTag(raw: string) {
+    const trimmed = raw.trim()
+    if (!trimmed || values.includes(trimmed)) return
+    onChange([...values, trimmed])
+    setDraft('')
+  }
+
+  function removeTag(tag: string) {
+    onChange(values.filter((v) => v !== tag))
+  }
+
+  return (
+    <Field label={label}>
+      {values.length > 0 && (
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginBottom: '0.5rem' }}>
+          {values.map((tag) => (
+            <span
+              key={tag}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.35rem',
+                padding: '0.2rem 0.5rem',
+                fontSize: '0.8rem',
+                border: '1px solid var(--accent-mid)',
+                borderRadius: 4,
+                background: 'var(--accent-dim)',
+              }}
+            >
+              {tag}
+              <button
+                type="button"
+                onClick={() => removeTag(tag)}
+                style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'inherit', opacity: 0.7, lineHeight: 1 }}
+              >
+                ×
+              </button>
+            </span>
+          ))}
+        </div>
+      )}
+      <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+        <input
+          list={datalistId}
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault()
+              addTag(draft)
+            }
+          }}
+          placeholder={placeholder ?? 'Select existing or type a new one'}
+          style={{ ...inputStyle, flex: '1 1 200px' }}
+        />
+        <button
+          type="button"
+          onClick={() => addTag(draft)}
+          style={{ padding: '0 0.9rem', background: 'var(--accent)', color: '#fff', border: 'none', borderRadius: 4, cursor: 'pointer', whiteSpace: 'nowrap', fontSize: '0.85rem' }}
+        >
+          + Add
+        </button>
+      </div>
+      <datalist id={datalistId}>
+        {(suggestions ?? []).filter((s) => !values.includes(s)).map((s) => (
+          <option key={s} value={s} />
+        ))}
+      </datalist>
+    </Field>
+  )
 }
 
 interface FormHeaderProps {

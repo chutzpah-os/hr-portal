@@ -1,24 +1,19 @@
 'use client'
 
-import { useMemo, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
+import { useMemo, useState, type FormEvent } from 'react'
 import { useRouter } from 'next/navigation'
-import type { Book, BookLanguageCode, BookTopic } from '@/data/writing'
+import type { Book, BookLanguageCode } from '@/data/writing'
 import {
   Field,
   FormActions,
   FormHeader,
+  ImageField,
+  TagsField,
   inputStyle,
-  smallButtonStyle,
-  uploadImage,
   useUnsavedChangesGuard,
 } from '../adminFormShared'
 
 const SLUG_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/
-const TOPICS: { value: BookTopic; label: string }[] = [
-  { value: 'power', label: 'Power' },
-  { value: 'communication', label: 'Communication' },
-  { value: 'languages', label: 'Languages' },
-]
 const LANGUAGE_CODES: BookLanguageCode[] = ['pt', 'en']
 
 function slugify(title: string): string {
@@ -47,9 +42,10 @@ interface BookFormProps {
   mode: 'new' | 'edit'
   initialBook?: Book
   existingIds?: string[]
+  existingTopics?: string[]
 }
 
-export default function BookForm({ mode, initialBook, existingIds }: BookFormProps) {
+export default function BookForm({ mode, initialBook, existingIds, existingTopics }: BookFormProps) {
   const router = useRouter()
   const [book, setBook] = useState<Book>(() => initialBook ?? emptyBook())
   const [idTouched, setIdTouched] = useState(mode === 'edit')
@@ -58,8 +54,6 @@ export default function BookForm({ mode, initialBook, existingIds }: BookFormPro
   const [deleting, setDeleting] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
-  const [uploadingCover, setUploadingCover] = useState(false)
-  const coverInputRef = useRef<HTMLInputElement>(null)
 
   useUnsavedChangesGuard(dirty)
 
@@ -81,30 +75,6 @@ export default function BookForm({ mode, initialBook, existingIds }: BookFormPro
   function handleTitleChange(value: string) {
     update('title', value)
     if (!idTouched) update('id', slugify(value))
-  }
-
-  function toggleTopic(topic: BookTopic) {
-    setDirty(true)
-    setBook((prev) => ({
-      ...prev,
-      topics: prev.topics.includes(topic) ? prev.topics.filter((t) => t !== topic) : [...prev.topics, topic],
-    }))
-  }
-
-  async function handleCoverFile(e: ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0]
-    e.target.value = ''
-    if (!file) return
-    setUploadingCover(true)
-    setError(null)
-    try {
-      const path = await uploadImage(file, book.id || 'book')
-      update('cover', path)
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Upload failed.')
-    } finally {
-      setUploadingCover(false)
-    }
   }
 
   async function handleSubmit(e: FormEvent) {
@@ -221,56 +191,18 @@ export default function BookForm({ mode, initialBook, existingIds }: BookFormPro
         </div>
       </div>
 
-      <Field label="Topics">
-        <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-          {TOPICS.map((t) => {
-            const active = book.topics.includes(t.value)
-            return (
-              <button
-                key={t.value}
-                type="button"
-                onClick={() => toggleTopic(t.value)}
-                style={{
-                  padding: '0.3rem 0.8rem',
-                  borderRadius: 4,
-                  border: `1px solid ${active ? 'var(--accent)' : 'var(--white-30)'}`,
-                  background: active ? 'var(--accent)' : 'transparent',
-                  color: active ? '#fff' : 'inherit',
-                  cursor: 'pointer',
-                  fontSize: '0.85rem',
-                }}
-              >
-                {t.label}
-              </button>
-            )
-          })}
-        </div>
-      </Field>
+      <TagsField
+        label="Topics"
+        values={book.topics}
+        onChange={(topics) => {
+          setDirty(true)
+          setBook((prev) => ({ ...prev, topics }))
+        }}
+        suggestions={existingTopics}
+        placeholder='Select existing or type a new one, e.g. "Mindset"'
+      />
 
-      <Field label="Cover image">
-        <input ref={coverInputRef} type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={handleCoverFile} style={{ display: 'none' }} />
-        {book.cover ? (
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={book.cover} alt="" style={{ width: 70, height: 100, objectFit: 'cover', borderRadius: 4, border: '1px solid var(--white-15)' }} />
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-              <span style={{ fontSize: '0.75rem', color: 'var(--white-60)', wordBreak: 'break-all' }}>{book.cover}</span>
-              <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-                <button type="button" onClick={() => coverInputRef.current?.click()} disabled={uploadingCover} style={smallButtonStyle}>
-                  {uploadingCover ? 'Uploading…' : 'Replace'}
-                </button>
-                <button type="button" onClick={() => update('cover', '')} style={{ ...smallButtonStyle, color: '#c0392b', borderColor: '#c0392b' }}>
-                  Remove
-                </button>
-              </div>
-            </div>
-          </div>
-        ) : (
-          <button type="button" onClick={() => coverInputRef.current?.click()} disabled={uploadingCover} style={smallButtonStyle}>
-            {uploadingCover ? 'Uploading…' : '+ Upload cover image'}
-          </button>
-        )}
-      </Field>
+      <ImageField label="Cover image" value={book.cover} onChange={(path) => update('cover', path)} slugHint={book.id || 'book'} aspectRatio="3 / 4" maxPreviewWidth={160} />
 
       <Field label="Amazon ASIN (optional)">
         <input value={book.asin ?? ''} onChange={(e) => update('asin', e.target.value)} style={inputStyle} />

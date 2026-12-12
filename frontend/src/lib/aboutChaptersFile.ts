@@ -24,6 +24,8 @@ export function validateAboutChapter(body: unknown): AboutChapter {
   const id = str(b.id)
   if (!SLUG_PATTERN.test(id)) throw new Error('Id must be lowercase letters, numbers and hyphens only.')
 
+  const image = str(b.image)
+
   const label = str(b.label)
   const labelPt = str(b.labelPt)
   const labelEs = str(b.labelEs)
@@ -50,6 +52,7 @@ export function validateAboutChapter(body: unknown): AboutChapter {
 
   return {
     id,
+    ...(image ? { image } : {}),
     label,
     labelPt,
     labelEs,

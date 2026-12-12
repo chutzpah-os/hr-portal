@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import Image from 'next/image'
 import { useLocale, useTranslations } from 'next-intl'
 import { ABOUT_CHAPTERS, type AboutChapter } from '@/data/about'
 
@@ -91,6 +92,19 @@ export default function AboutSection() {
                   </span>
                   <div className="flex-1 h-px" style={{ backgroundColor: 'rgba(10,10,15,0.07)' }} />
                 </div>
+
+                {/* Chapter image */}
+                {chapter.image && (
+                  <div className="relative w-full mb-6 rounded-lg overflow-hidden" style={{ aspectRatio: '16 / 9' }}>
+                    <Image
+                      src={chapter.image}
+                      alt={getChapterLabel(chapter, locale)}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 768px) 100vw, 672px"
+                    />
+                  </div>
+                )}
 
                 {/* Paragraphs */}
                 <div className="space-y-5">

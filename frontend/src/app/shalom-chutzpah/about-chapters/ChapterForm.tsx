@@ -3,7 +3,7 @@
 import { useMemo, useState, type FormEvent } from 'react'
 import { useRouter } from 'next/navigation'
 import type { AboutChapter } from '@/data/about'
-import { Field, FormActions, FormHeader, inputStyle, useUnsavedChangesGuard } from '../adminFormShared'
+import { Field, FormActions, FormHeader, ImageField, inputStyle, useUnsavedChangesGuard } from '../adminFormShared'
 
 const LOCALES = ['en', 'pt', 'es', 'fr', 'ca'] as const
 type Locale = (typeof LOCALES)[number]
@@ -167,6 +167,15 @@ export default function ChapterForm({ mode, initialChapter, existingIds }: Chapt
       <p style={{ fontSize: '0.8rem', opacity: 0.6 }}>
         This chapter needs real text in all 5 languages — the About page has no fallback if one is left blank.
       </p>
+
+      <ImageField
+        label="Chapter image (optional)"
+        value={chapter.image ?? ''}
+        onChange={(path) => update('image', (path || undefined) as never)}
+        slugHint={chapter.id || 'chapter'}
+        aspectRatio="16 / 9"
+        maxPreviewWidth={280}
+      />
 
       <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', borderBottom: '1px solid var(--white-15)', paddingBottom: '0.5rem' }}>
         {LOCALES.map((locale) => (

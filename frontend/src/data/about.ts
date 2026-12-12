@@ -1,5 +1,6 @@
 export interface AboutChapter {
   id: string
+  image?: string
   label: string
   labelPt: string
   labelEs: string

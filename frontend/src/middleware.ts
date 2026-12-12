@@ -83,6 +83,31 @@ export default async function middleware(request: NextRequest) {
     return NextResponse.redirect(new URL('/', request.url), { status: 302 })
   }
 
+  // /shalom-chutzpah is the internal admin area (deliberately named not to advertise
+  // itself) and is never locale-prefixed. It's exempt from the lowercase
+  // normalization below — some of its dynamic ids (e.g. YouTube video ids
+  // used as Home-video ids) are case-sensitive, and force-lowercasing them
+  // broke "Edit" links (404: the lowercased id no longer matched the
+  // original). Still strip a trailing slash. Gate everything except the
+  // login page itself behind a valid signed session cookie (see
+  // lib/adminSession.ts); login/mutation routes re-verify server-side too.
+  if (pathname === '/shalom-chutzpah' || pathname.startsWith('/shalom-chutzpah/')) {
+    const withoutSlash = pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname
+    if (withoutSlash !== pathname) {
+      const url = request.nextUrl.clone()
+      url.pathname = withoutSlash
+      url.search = search
+      return NextResponse.redirect(url, { status: 308 })
+    }
+    if (withoutSlash === '/shalom-chutzpah/login') return NextResponse.next()
+    const cookie = request.cookies.get(ADMIN_SESSION_COOKIE)?.value
+    const valid = await verifySessionCookieValue(cookie)
+    if (!valid) {
+      return NextResponse.redirect(new URL('/shalom-chutzpah/login', request.url))
+    }
+    return NextResponse.next()
+  }
+
   // Normalize: lowercase + strip trailing slash
   const lower = pathname.toLowerCase()
   const sanitized = lower.length > 1 && lower.endsWith('/') ? lower.slice(0, -1) : lower
@@ -92,20 +117,6 @@ export default async function middleware(request: NextRequest) {
     url.pathname = sanitized
     url.search = search
     return NextResponse.redirect(url, { status: 308 })
-  }
-
-  // /shalom-chutzpah is the internal admin area (deliberately named not to advertise
-  // itself) and is never locale-prefixed. Gate everything except the login
-  // page itself behind a valid signed session cookie (see
-  // lib/adminSession.ts); login/mutation routes re-verify server-side too.
-  if (sanitized === '/shalom-chutzpah' || sanitized.startsWith('/shalom-chutzpah/')) {
-    if (sanitized === '/shalom-chutzpah/login') return NextResponse.next()
-    const cookie = request.cookies.get(ADMIN_SESSION_COOKIE)?.value
-    const valid = await verifySessionCookieValue(cookie)
-    if (!valid) {
-      return NextResponse.redirect(new URL('/shalom-chutzpah/login', request.url))
-    }
-    return NextResponse.next()
   }
 
   // Strip locale prefix before validating route structure.

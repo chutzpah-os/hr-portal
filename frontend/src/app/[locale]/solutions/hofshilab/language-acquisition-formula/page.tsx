@@ -5,6 +5,7 @@ import { getTranslations } from 'next-intl/server'
 import { getProduct, getLocalizedProduct } from '@/data/solutions'
 import { buildAlternates } from '@/lib/metadata'
 import LafDownloadForm from '@/components/solutions/LafDownloadForm'
+import MarkdownRenderer from '@/components/ui/MarkdownRenderer'
 
 const BASE_URL = 'https://hanielrolemberg.com'
 const PRODUCT_SLUG = 'hofshilab'
@@ -136,12 +137,8 @@ export default async function LafDownloadPage(
             </div>
           </div>
 
-          <div className="mt-14 max-w-2xl">
-            {(product.lafDescription ?? product.fullDescription).split('\n\n').map((para, i) => (
-              <p key={i} className="text-base leading-relaxed mb-5" style={{ color: 'var(--white-70)' }}>
-                {para}
-              </p>
-            ))}
+          <div className="mt-14 max-w-2xl" style={{ color: 'var(--white-70)', fontSize: '1rem' }}>
+            <MarkdownRenderer content={product.lafDescription ?? product.fullDescription} />
           </div>
 
           {/* In-development SaaS teaser */}

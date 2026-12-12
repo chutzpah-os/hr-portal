@@ -3,7 +3,6 @@ export interface AmazonEdition {
   domain: string
 }
 
-export type BookTopic = 'power' | 'communication' | 'languages'
 export type BookLanguageCode = 'pt' | 'en'
 
 export interface Book {
@@ -13,7 +12,8 @@ export interface Book {
   description: string
   language: string
   languageCode: BookLanguageCode
-  topics: BookTopic[]
+  /** Free-form topic tags — not a fixed enum, so new ones can be added from the admin panel. */
+  topics: string[]
   cover: string
   status: 'published' | 'coming-soon'
   asin?: string

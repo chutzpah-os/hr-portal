@@ -5,5 +5,6 @@ import BookForm from '../BookForm'
 
 export default function NewBookPage() {
   const books = readLocalExportedArray<Book>('src/data/writing.ts', BOOKS_RESOURCE.exportName)
-  return <BookForm mode="new" existingIds={books.map((b) => b.id)} />
+  const existingTopics = Array.from(new Set(books.flatMap((b) => b.topics))).sort()
+  return <BookForm mode="new" existingIds={books.map((b) => b.id)} existingTopics={existingTopics} />
 }

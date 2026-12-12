@@ -24,6 +24,7 @@ import FinalCTA from '@/components/challenges/FinalCTA'
 import FundraisingTiers from '@/components/challenges/FundraisingTiers'
 import SectionScroller, { type PanelTheme } from '@/components/challenges/SectionScroller'
 import TOCSummary from '@/components/challenges/TOCSummary'
+import MarkdownRenderer from '@/components/ui/MarkdownRenderer'
 
 const BASE_URL = 'https://hanielrolemberg.com'
 
@@ -548,16 +549,8 @@ export default async function ChallengePage(
             </div>
           )}
 
-          <div className="mb-10">
-            {challenge.fullDescription.split('\n\n').map((para, i) => (
-              <p
-                key={i}
-                className="text-base leading-relaxed mb-5"
-                style={{ color: 'var(--white-70)' }}
-              >
-                {para}
-              </p>
-            ))}
+          <div className="mb-10" style={{ color: 'var(--white-70)', fontSize: '1rem' }}>
+            <MarkdownRenderer content={challenge.fullDescription} />
           </div>
 
           {challenge.cta && (

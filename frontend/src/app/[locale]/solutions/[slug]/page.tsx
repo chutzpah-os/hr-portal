@@ -5,6 +5,7 @@ import { Link } from '@/navigation'
 import { getTranslations } from 'next-intl/server'
 import { PRODUCTS, getProduct, getLocalizedProduct } from '@/data/solutions'
 import { buildAlternates } from '@/lib/metadata'
+import MarkdownRenderer from '@/components/ui/MarkdownRenderer'
 
 const BASE_URL = 'https://hanielrolemberg.com'
 
@@ -189,16 +190,8 @@ export default async function ProductPage(
           )}
 
           {/* Full description */}
-          <div className="mb-10">
-            {product.fullDescription.split('\n\n').map((para, i) => (
-              <p
-                key={i}
-                className="text-base leading-relaxed mb-5"
-                style={{ color: 'var(--white-70)' }}
-              >
-                {para}
-              </p>
-            ))}
+          <div className="mb-10" style={{ color: 'var(--white-70)', fontSize: '1rem' }}>
+            <MarkdownRenderer content={product.fullDescription} />
           </div>
 
           {/* Featured program — hofshilab only */}

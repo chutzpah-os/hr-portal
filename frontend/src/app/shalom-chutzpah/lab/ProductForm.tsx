@@ -3,7 +3,7 @@
 import { useMemo, useState, type FormEvent } from 'react'
 import { useRouter } from 'next/navigation'
 import type { Product, StartupStage } from '@/data/solutions'
-import { Field, FormActions, FormHeader, LocaleTabBar, inputStyle, useUnsavedChangesGuard } from '../adminFormShared'
+import { Field, FormActions, FormHeader, ImageField, LocaleTabBar, inputStyle, useUnsavedChangesGuard } from '../adminFormShared'
 
 const ALL_LOCALES = ['en', 'pt', 'es', 'fr', 'ca'] as const
 type Locale = (typeof ALL_LOCALES)[number]
@@ -262,17 +262,16 @@ export default function ProductForm({ mode, initialProduct, existingIds }: Produ
 
       <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
         <div style={{ flex: '1 1 220px' }}>
-          <Field label="Image path (optional)">
-            <input
-              value={image}
-              onChange={(e) => {
-                setDirty(true)
-                setImage(e.target.value)
-              }}
-              placeholder="/images/example.png"
-              style={inputStyle}
-            />
-          </Field>
+          <ImageField
+            label="Image (optional)"
+            value={image}
+            onChange={(path) => {
+              setDirty(true)
+              setImage(path)
+            }}
+            slugHint={id || 'product'}
+            aspectRatio="4 / 3"
+          />
         </div>
         <div style={{ flex: '1 1 140px' }}>
           <Field label="Image fit">
@@ -291,17 +290,16 @@ export default function ProductForm({ mode, initialProduct, existingIds }: Produ
           </Field>
         </div>
         <div style={{ flex: '1 1 220px' }}>
-          <Field label="Modal image (optional)">
-            <input
-              value={modalImage}
-              onChange={(e) => {
-                setDirty(true)
-                setModalImage(e.target.value)
-              }}
-              placeholder="/images/example-modal.png"
-              style={inputStyle}
-            />
-          </Field>
+          <ImageField
+            label="Modal image (optional)"
+            value={modalImage}
+            onChange={(path) => {
+              setDirty(true)
+              setModalImage(path)
+            }}
+            slugHint={`${id || 'product'}-modal`}
+            aspectRatio="4 / 3"
+          />
         </div>
       </div>
 

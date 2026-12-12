@@ -3,14 +3,16 @@
 import { useMemo, useState } from 'react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
-import { AUTHOR_PAGE_URL_BY_LANGUAGE, amazonEditionLinks, type Book, type BookLanguageCode, type BookTopic } from '@/data/writing'
+import { AUTHOR_PAGE_URL_BY_LANGUAGE, amazonEditionLinks, type Book, type BookLanguageCode } from '@/data/writing'
 
 const LANGUAGE_KEYS: Record<BookLanguageCode, string> = {
   pt: 'languagePt',
   en: 'languageEn',
 }
 
-const TOPIC_KEYS: Record<BookTopic, string> = {
+// Topics are free-form (admin-editable), so only these three original ones
+// have a translated label — anything newer falls back to its raw text.
+const TOPIC_KEYS: Record<string, string> = {
   power: 'topicPower',
   communication: 'topicCommunication',
   languages: 'topicLanguages',
@@ -36,7 +38,7 @@ function FilterPill({ active, label, onClick }: { active: boolean; label: string
 export default function WritingBooksGrid({ books }: { books: Book[] }) {
   const t = useTranslations('writing')
   const [language, setLanguage] = useState<BookLanguageCode | 'all'>('all')
-  const [topic, setTopic] = useState<BookTopic | 'all'>('all')
+  const [topic, setTopic] = useState<string | 'all'>('all')
 
   const languages = useMemo(
     () => Array.from(new Set(books.map((b) => b.languageCode))),
@@ -70,7 +72,7 @@ export default function WritingBooksGrid({ books }: { books: Book[] }) {
           <FilterPill
             key={key}
             active={topic === key}
-            label={t(TOPIC_KEYS[key])}
+            label={TOPIC_KEYS[key] ? t(TOPIC_KEYS[key]) : key}
             onClick={() => setTopic(key)}
           />
         ))}

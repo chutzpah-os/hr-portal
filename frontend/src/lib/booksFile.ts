@@ -1,5 +1,5 @@
 import type { ArrayResource } from './tsArrayResource'
-import type { Book, BookLanguageCode, BookTopic } from '@/data/writing'
+import type { Book, BookLanguageCode } from '@/data/writing'
 
 export const BOOKS_RESOURCE: ArrayResource = {
   repoPath: 'frontend/src/data/writing.ts',
@@ -8,7 +8,6 @@ export const BOOKS_RESOURCE: ArrayResource = {
 
 const SLUG_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/
 const LANGUAGE_CODES: BookLanguageCode[] = ['pt', 'en']
-const TOPICS: BookTopic[] = ['power', 'communication', 'languages']
 const STATUSES = ['published', 'coming-soon'] as const
 
 function str(v: unknown): string {
@@ -26,7 +25,9 @@ export function validateBook(body: unknown): Book {
   const languageCode = str(b.languageCode) as BookLanguageCode
   const cover = str(b.cover)
   const status = str(b.status)
-  const topics = Array.isArray(b.topics) ? b.topics.filter((t): t is BookTopic => TOPICS.includes(t as BookTopic)) : []
+  const topics = Array.isArray(b.topics)
+    ? Array.from(new Set(b.topics.filter((t): t is string => typeof t === 'string' && t.trim().length > 0).map((t) => t.trim())))
+    : []
 
   if (!SLUG_PATTERN.test(id)) throw new Error('Id must be lowercase letters, numbers and hyphens only.')
   if (!title) throw new Error('Title is required.')

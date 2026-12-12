@@ -6,6 +6,7 @@ import { Link } from '@/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import { CHALLENGES, getLocalizedChallenge, type Challenge } from '@/data/challenges'
 import { useTranslations, useLocale } from 'next-intl'
+import { renderBlock } from '@/components/ui/MarkdownRenderer'
 
 function ChallengeModal({ challenge, onClose }: { challenge: Challenge; onClose: () => void }) {
   const tc = useTranslations('common')
@@ -117,15 +118,16 @@ function ChallengeModal({ challenge, onClose }: { challenge: Challenge; onClose:
         )}
 
         {/* Description — truncated preview */}
-        <div className="mb-7">
-          {challenge.fullDescription.split('\n\n').slice(0, 2).map((para, i) => (
-            <p key={i} className="text-sm leading-relaxed mb-4" style={{ color: 'var(--white-70)' }}>
-              {para}
-            </p>
-          ))}
-          {challenge.fullDescription.split('\n\n').length > 2 && (
-            <p className="text-xs" style={{ color: 'var(--white-35)' }}>…</p>
-          )}
+        <div className="mb-7" style={{ color: 'var(--white-70)', fontSize: '0.875rem' }}>
+          {(() => {
+            const blocks = challenge.fullDescription.split(/\n\n+/).filter((b) => b.trim())
+            return (
+              <>
+                {blocks.slice(0, 2).map((block, i) => renderBlock(block, i))}
+                {blocks.length > 2 && <p className="text-xs" style={{ color: 'var(--white-35)' }}>…</p>}
+              </>
+            )
+          })()}
         </div>
 
         {/* View full page */}

@@ -70,7 +70,10 @@ export default function ResourceList({ rows, basePath, newLabel, emptyLabel, ren
                 <div style={{ fontWeight: 600 }}>{row.title}</div>
                 {row.subtitle && <div style={{ fontSize: '0.8rem', opacity: 0.6 }}>{row.subtitle}</div>}
               </div>
-              {renderBadges?.(row.id)}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexShrink: 0 }}>
+                {renderBadges?.(row.id)}
+                <span style={{ color: 'var(--accent)', fontWeight: 600, fontSize: '0.85rem', whiteSpace: 'nowrap' }}>Edit →</span>
+              </div>
             </Link>
           ))}
         </div>
