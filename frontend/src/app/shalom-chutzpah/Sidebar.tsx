@@ -5,6 +5,7 @@ import { usePathname, useRouter } from 'next/navigation'
 
 const NAV_ITEMS = [
   { href: '/shalom-chutzpah', label: 'Dashboard', exact: true },
+  { href: '/shalom-chutzpah/leads', label: 'Leads', exact: false },
   { href: '/shalom-chutzpah/posts', label: 'Blog', exact: false },
   { href: '/shalom-chutzpah/books', label: 'Writing', exact: false },
   { href: '/shalom-chutzpah/about-chapters', label: 'About', exact: false },
@@ -31,7 +32,6 @@ export default function Sidebar() {
       style={{
         display: 'flex',
         flexDirection: 'column',
-        justifyContent: 'space-between',
         width: 220,
         flexShrink: 0,
         minHeight: '100vh',
@@ -62,23 +62,24 @@ export default function Sidebar() {
             </Link>
           )
         })}
-      </div>
 
-      <button
-        onClick={handleLogout}
-        style={{
-          background: 'none',
-          border: '1px solid var(--white-30)',
-          color: 'inherit',
-          padding: '0.5rem 0.9rem',
-          fontSize: '0.8rem',
-          borderRadius: 4,
-          cursor: 'pointer',
-          whiteSpace: 'nowrap',
-        }}
-      >
-        Log out
-      </button>
+        <button
+          onClick={handleLogout}
+          style={{
+            marginTop: '0.75rem',
+            background: 'none',
+            border: '1px solid var(--white-30)',
+            color: 'inherit',
+            padding: '0.5rem 0.9rem',
+            fontSize: '0.8rem',
+            borderRadius: 4,
+            cursor: 'pointer',
+            whiteSpace: 'nowrap',
+          }}
+        >
+          Log out
+        </button>
+      </div>
     </nav>
   )
 }

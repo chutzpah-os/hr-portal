@@ -7,7 +7,13 @@ import VideoForm from '../../VideoForm'
 export default async function EditHomeVideoPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
   const videos = readLocalExportedArray<HomeVideo>('src/data/home.ts', HOME_VIDEOS_RESOURCE.exportName)
-  const video = videos.find((v) => v.id === id)
+  // Case-insensitive match: some client-side navigation path lowercases the
+  // dynamic segment before the request reaches this page (reproducible even
+  // right after a clean reload — not a caching artifact), and since YouTube
+  // video ids are mixed-case, a strict match would 404 on a perfectly valid
+  // id. The found record's own (correctly-cased) id is used everywhere below,
+  // so this only affects the lookup, never what gets saved/deleted.
+  const video = videos.find((v) => v.id.toLowerCase() === id.toLowerCase())
   if (!video) notFound()
 
   return (
