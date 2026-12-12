@@ -5,8 +5,10 @@
 // unsaved-changes guard, the image-upload helper, and the locale-tab bar
 // used by every module with per-locale translations.
 
-import { useEffect, useRef, useState, type ChangeEvent, type CSSProperties, type ReactNode } from 'react'
+import { useCallback, useEffect, useRef, useState, type ChangeEvent, type CSSProperties, type ReactNode } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 
 export const labelStyle: CSSProperties = {
   display: 'block',
@@ -69,10 +71,97 @@ export const dangerButtonStyle = (disabled: boolean): CSSProperties => ({
   opacity: disabled ? 0.6 : 1,
 })
 
+function ConfirmLeaveDialog({ onCancel, onConfirm }: { onCancel: () => void; onConfirm: () => void }) {
+  return (
+    <div
+      role="presentation"
+      onClick={onCancel}
+      style={{
+        position: 'fixed',
+        inset: 0,
+        background: 'rgba(10,10,15,0.45)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: '1rem',
+        zIndex: 9999,
+      }}
+    >
+      <div
+        role="alertdialog"
+        aria-modal="true"
+        onClick={(e) => e.stopPropagation()}
+        style={{
+          background: 'rgb(255,255,255)',
+          color: 'var(--white-100)',
+          border: '1px solid var(--white-15)',
+          borderRadius: 8,
+          padding: '1.5rem',
+          width: '100%',
+          maxWidth: 360,
+          boxShadow: '0 12px 40px rgba(10,10,15,0.25)',
+        }}
+      >
+        <p style={{ margin: '0 0 1.25rem', fontSize: '0.9rem', lineHeight: 1.5 }}>
+          You have unsaved changes. Leave without saving?
+        </p>
+        <div style={{ display: 'flex', gap: '0.6rem', justifyContent: 'flex-end' }}>
+          <button type="button" onClick={onCancel} style={smallButtonStyle}>
+            Cancel
+          </button>
+          <button
+            type="button"
+            onClick={onConfirm}
+            style={{ ...smallButtonStyle, background: 'var(--accent)', color: '#fff', borderColor: 'var(--accent)' }}
+          >
+            Leave
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 // Warn before closing/reloading the tab, and before following an in-app
 // link, while there are unsaved changes. Click interception works
 // regardless of which component rendered the anchor (e.g. the sidebar).
+// The in-app prompt is a React-rendered dialog (styled to match the admin
+// panel) rather than window.confirm(), which Chrome/Firefox render as a
+// generic, unstyleable browser dialog. It's mounted imperatively into its
+// own DOM node outside the caller's render tree, via a one-off createRoot,
+// so every form that calls this hook gets it for free without having to
+// render anything extra itself. The actual tab-close/reload warning below
+// still has to go through the native beforeunload dialog — browsers ignore
+// any custom text or styling for that one by design.
 export function useUnsavedChangesGuard(dirty: boolean) {
+  const router = useRouter()
+  const rootRef = useRef<Root | null>(null)
+  const containerRef = useRef<HTMLDivElement | null>(null)
+  const pendingRef = useRef(false)
+
+  const teardown = useCallback(() => {
+    rootRef.current?.unmount()
+    rootRef.current = null
+    containerRef.current?.remove()
+    containerRef.current = null
+    pendingRef.current = false
+  }, [])
+
+  const confirmLeave = useCallback((): Promise<boolean> => {
+    return new Promise((resolve) => {
+      const el = document.createElement('div')
+      document.body.appendChild(el)
+      containerRef.current = el
+      const root = createRoot(el)
+      rootRef.current = root
+      const finish = (result: boolean) => {
+        teardown()
+        resolve(result)
+      }
+      root.render(<ConfirmLeaveDialog onCancel={() => finish(false)} onConfirm={() => finish(true)} />)
+    })
+  }, [teardown])
+
   useEffect(() => {
     function handleBeforeUnload(e: BeforeUnloadEvent) {
       if (!dirty) return
@@ -80,25 +169,27 @@ export function useUnsavedChangesGuard(dirty: boolean) {
       e.returnValue = ''
     }
     function handleClick(e: MouseEvent) {
-      if (!dirty) return
+      if (!dirty || pendingRef.current) return
       const anchor = (e.target as HTMLElement)?.closest('a')
       if (!anchor) return
       const href = anchor.getAttribute('href')
       if (!href || !href.startsWith('/') || anchor.target === '_blank') return
       if (href === window.location.pathname) return
-      const ok = window.confirm('You have unsaved changes. Leave without saving?')
-      if (!ok) {
-        e.preventDefault()
-        e.stopImmediatePropagation()
-      }
+      e.preventDefault()
+      e.stopImmediatePropagation()
+      pendingRef.current = true
+      confirmLeave().then((ok) => {
+        if (ok) router.push(href)
+      })
     }
     window.addEventListener('beforeunload', handleBeforeUnload)
     document.addEventListener('click', handleClick, true)
     return () => {
       window.removeEventListener('beforeunload', handleBeforeUnload)
       document.removeEventListener('click', handleClick, true)
+      teardown()
     }
-  }, [dirty])
+  }, [dirty, confirmLeave, router, teardown])
 }
 
 export async function uploadImage(file: File, slugHint: string): Promise<string> {
