@@ -50,7 +50,17 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div style={{ display: 'flex', minHeight: '85vh', alignItems: 'center', justifyContent: 'center', padding: '1rem' }}>
+    <div
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: '1rem',
+        boxSizing: 'border-box',
+        position: 'fixed',
+        inset: 0,
+      }}
+    >
       <style>{`
         .login-card { display: flex; width: 100%; max-width: 820px; border-radius: 14px; overflow: hidden; border: 1px solid var(--white-15); box-shadow: 0 24px 60px rgba(10,10,15,0.1); }
         .login-brand { flex: 1 1 50%; padding: 3rem 2.5rem; background: linear-gradient(160deg, var(--accent) 0%, #b85d41 100%); color: #fff; display: flex; flex-direction: column; justify-content: center; gap: 1.75rem; }
@@ -61,50 +71,52 @@ export default function AdminLoginPage() {
         }
       `}</style>
 
-      <div className="login-card">
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1.25rem', width: '100%', maxWidth: 820 }}>
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'baseline',
+            gap: '0.6rem',
+            width: '100%',
+            fontFamily: 'var(--font-playfair, Georgia, serif)',
+            fontStyle: 'italic',
+            fontSize: 'clamp(2rem, 7vw, 3.4rem)',
+            lineHeight: 1.2,
+            color: 'var(--accent)',
+            textAlign: 'center',
+          }}
+        >
+          <span>Per Aspera</span>
+          <span>Ad Astra</span>
+        </div>
+
+        <div className="login-card">
         <div className="login-brand">
           <div>
-            <div style={{ fontSize: '1.6rem', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase', lineHeight: 1.15 }}>
-              Shalom <span style={{ opacity: 0.75 }}>Chutzpah</span>
-            </div>
-            <div style={{ fontSize: '0.8rem', opacity: 0.85, marginTop: '0.4rem' }}>
-              <span dir="rtl" style={{ fontSize: '1rem' }}>חוצפה</span> — my nickname
+            <div dir="rtl" style={{ fontSize: '1.6rem', fontWeight: 700, letterSpacing: '0.02em', lineHeight: 1.15 }}>
+              שלום <span style={{ opacity: 0.75 }}>חוצפה</span>
             </div>
           </div>
 
           <div style={{ height: 1, background: 'rgba(255,255,255,0.25)' }} />
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-            <p
-              style={{
-                fontFamily: 'var(--font-playfair, Georgia, serif)',
-                fontStyle: 'italic',
-                fontSize: '1.15rem',
-                lineHeight: 1.4,
-                margin: 0,
-              }}
-            >
-              Per Aspera Ad Astra
+          <div>
+            <p dir="rtl" lang="he" style={{ fontSize: '1.3rem', lineHeight: 1.6, margin: 0 }}>
+              אם לא אני, מי? ואם לא עכשיו, מתי?
             </p>
-            <div>
-              <p dir="rtl" lang="he" style={{ fontSize: '1.3rem', lineHeight: 1.6, margin: 0 }}>
-                אם לא אני, מי? ואם לא עכשיו, מתי?
-              </p>
-              <p style={{ fontSize: '0.78rem', opacity: 0.8, marginTop: '0.35rem' }}>
-                If not me, who? If not now, when?
-              </p>
-            </div>
           </div>
         </div>
 
         <div className="login-form-panel">
           <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            <h1 style={{ fontSize: '1.1rem', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Sign in</h1>
+            <h1 dir="rtl" style={{ fontSize: '1.1rem', letterSpacing: '0.05em' }}>כניסה</h1>
             <input
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Password"
+              placeholder="סיסמה"
+              dir="rtl"
               autoFocus
               disabled={requiresTotp}
               style={{
@@ -154,9 +166,10 @@ export default function AdminLoginPage() {
                 opacity: loading ? 0.6 : 1,
               }}
             >
-              {loading ? 'Checking…' : requiresTotp ? 'Verify' : 'Enter'}
+              {loading ? 'בודק…' : requiresTotp ? 'Verify' : 'היכנס'}
             </button>
           </form>
+        </div>
         </div>
       </div>
     </div>
