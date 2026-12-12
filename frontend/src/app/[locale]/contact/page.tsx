@@ -7,23 +7,23 @@ const BASE_URL = 'https://hanielrolemberg.com'
 
 const METADATA_BY_LOCALE: Record<string, { title: string; description: string }> = {
   en: {
-    title: 'Contact — Haniel Rolemberg',
+    title: 'Contact',
     description: "Get in touch with Haniel Rolemberg — share a bit about yourself and set up a call.",
   },
   pt: {
-    title: 'Contato — Haniel Rolemberg',
+    title: 'Contato',
     description: 'Fale com Haniel Rolemberg — conte um pouco sobre você e agende uma conversa.',
   },
   es: {
-    title: 'Contacto — Haniel Rolemberg',
+    title: 'Contacto',
     description: 'Ponte en contacto con Haniel Rolemberg — cuéntame un poco sobre ti y agenda una llamada.',
   },
   fr: {
-    title: 'Contact — Haniel Rolemberg',
+    title: 'Contact',
     description: 'Contactez Haniel Rolemberg — dites-en un peu plus sur vous et planifiez un rendez-vous en tête-à-tête.',
   },
   ca: {
-    title: 'Contacte — Haniel Rolemberg',
+    title: 'Contacte',
     description: 'Contacta amb Haniel Rolemberg — explica una mica sobre tu i concerta una trucada.',
   },
 }
@@ -39,7 +39,7 @@ export async function generateMetadata(
     description: m.description,
     alternates: buildAlternates(locale, '/contact'),
     openGraph: {
-      title: m.title,
+      title: `${m.title} — Haniel Rolemberg`,
       description: m.description,
       url: `${BASE_URL}/${locale}/contact`,
       type: 'website',

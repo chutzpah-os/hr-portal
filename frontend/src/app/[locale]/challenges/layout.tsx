@@ -7,7 +7,10 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const { locale } = await params
   return {
-    title: 'Challenges — Haniel Rolemberg',
+    title: {
+      default: 'Challenges',
+      template: '%s — Haniel Rolemberg',
+    },
     description: 'Personal and professional challenges — from running 1,000 miles against cancer to frontier research projects.',
     alternates: buildAlternates(locale, '/challenges'),
     openGraph: {

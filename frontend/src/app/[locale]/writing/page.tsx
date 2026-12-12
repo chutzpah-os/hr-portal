@@ -8,23 +8,23 @@ const BASE_URL = 'https://hanielrolemberg.com'
 
 const METADATA_BY_LOCALE: Record<string, { title: string; description: string }> = {
   en: {
-    title: 'Books by Haniel Rolemberg — Power, Public Speaking & Language Learning',
+    title: 'Books — Power, Public Speaking & Language Learning',
     description: "Published books by Haniel Rolemberg: A Lei da Selva on power and influence, Pilares da Oratória on public speaking, and The Language Acquisition Formula — a 12-week system to learn any language. Available on Amazon.",
   },
   pt: {
-    title: 'Livros de Haniel Rolemberg — Poder, Oratória e Aprendizado de Idiomas',
+    title: 'Livros — Poder, Oratória e Aprendizado de Idiomas',
     description: 'Livros publicados por Haniel Rolemberg: A Lei da Selva, sobre poder e influência; Pilares da Oratória, sobre falar em público; Inglês em Seis Passos e A Fórmula de Aquisição de Línguas, um sistema de 12 semanas para aprender qualquer idioma. Disponíveis na Amazon.',
   },
   es: {
-    title: 'Libros de Haniel Rolemberg — Poder, Oratoria y Aprendizaje de Idiomas',
+    title: 'Libros — Poder, Oratoria y Aprendizaje de Idiomas',
     description: 'Libros publicados por Haniel Rolemberg: A Lei da Selva, sobre poder e influencia; Pilares da Oratória, sobre hablar en público; y un sistema de 12 semanas para aprender cualquier idioma. Disponibles en Amazon.',
   },
   fr: {
-    title: "Livres de Haniel Rolemberg — Pouvoir, Art Oratoire et Apprentissage des Langues",
+    title: 'Livres — Pouvoir, Art Oratoire et Apprentissage des Langues',
     description: "Livres publiés par Haniel Rolemberg : A Lei da Selva, sur le pouvoir et l'influence ; Pilares da Oratória, sur la prise de parole en public ; et un système de 12 semaines pour apprendre n'importe quelle langue. Disponibles sur Amazon.",
   },
   ca: {
-    title: "Llibres de Haniel Rolemberg — Poder, Oratòria i Aprenentatge d'Idiomes",
+    title: "Llibres — Poder, Oratòria i Aprenentatge d'Idiomes",
     description: "Llibres publicats per Haniel Rolemberg: A Lei da Selva, sobre poder i influència; Pilares da Oratória, sobre parlar en públic; i un sistema de 12 setmanes per aprendre qualsevol idioma. Disponibles a Amazon.",
   },
 }
@@ -40,7 +40,7 @@ export async function generateMetadata(
     description: m.description,
     alternates: buildAlternates(locale, '/writing'),
     openGraph: {
-      title: m.title,
+      title: `${m.title} — Haniel Rolemberg`,
       description: m.description,
       url: `${BASE_URL}/${locale}/writing`,
       type: 'website',

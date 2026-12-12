@@ -7,7 +7,7 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const { locale } = await params
   return {
-    title: 'Press — Haniel Rolemberg',
+    title: 'Press',
     description: 'Media appearances, podcast interviews, and press coverage featuring Haniel Rolemberg.',
     alternates: buildAlternates(locale, '/press'),
     robots: { index: false, follow: true },

@@ -7,7 +7,7 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const { locale } = await params
   return {
-    title: 'Research — Haniel Rolemberg',
+    title: 'Research',
     description: 'Academic and applied research across cybersecurity, data systems, and AI by Haniel Rolemberg.',
     alternates: buildAlternates(locale, '/researches'),
     robots: { index: false, follow: true },

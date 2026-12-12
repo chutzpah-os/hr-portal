@@ -9,7 +9,7 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const { locale } = await params
   return {
-    title: 'Blog — Haniel Rolemberg',
+    title: 'Blog',
     description: 'Articles on cybersecurity, AI, data engineering, health, philosophy, and personal challenges. Technical guides, reflections, and live project updates.',
     alternates: buildAlternates(locale, '/blog'),
     openGraph: {
