@@ -5,6 +5,7 @@ import {
   createSessionCookieValue,
   verifyAdminPassword,
 } from '@/lib/adminSession'
+import { verifyTotp } from '@/lib/totp'
 import { checkAndRecordAttempt, getClientIp, resetRateLimit } from '@/lib/rateLimit'
 
 export const runtime = 'nodejs'
@@ -34,12 +35,25 @@ export async function POST(request: Request) {
 
   const body = await request.json().catch(() => null)
   const password = typeof body?.password === 'string' ? body.password : ''
+  const totp = typeof body?.totp === 'string' ? body.totp : ''
   const valid = password.length > 0 && (await verifyAdminPassword(password))
 
   await delay(400)
 
   if (!valid) {
     return NextResponse.json({ error: 'Invalid password' }, { status: 401 })
+  }
+
+  const totpSecret = process.env.ADMIN_TOTP_SECRET
+  if (totpSecret) {
+    if (!totp) {
+      // Password alone is correct, but 2FA is required — don't issue a
+      // session yet, just tell the client to ask for the code.
+      return NextResponse.json({ requiresTotp: true })
+    }
+    if (!(await verifyTotp(totpSecret, totp))) {
+      return NextResponse.json({ error: 'Invalid code' }, { status: 401 })
+    }
   }
 
   await resetRateLimit('admin_login', ip)
