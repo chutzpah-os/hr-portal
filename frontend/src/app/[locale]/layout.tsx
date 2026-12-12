@@ -7,6 +7,8 @@ import { buildAlternates } from '@/lib/metadata'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import AccessGate from '@/components/gate/AccessGate'
+import ConsentBanner from '@/components/consent/ConsentBanner'
+import PageviewTracker from '@/components/consent/PageviewTracker'
 
 // Provides canonical for the homepage (client component — can't export generateMetadata itself)
 // All other pages override this via their own generateMetadata
@@ -41,8 +43,10 @@ export default async function LocaleLayout({
       <script dangerouslySetInnerHTML={{ __html: `document.documentElement.lang='${locale}'` }} />
       <Header />
       <AccessGate />
+      <PageviewTracker />
       {children}
       <Footer />
+      <ConsentBanner />
     </NextIntlClientProvider>
   )
 }

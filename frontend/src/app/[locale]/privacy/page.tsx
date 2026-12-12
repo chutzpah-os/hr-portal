@@ -44,7 +44,7 @@ const CONTENT: Record<string, PrivacyContent> = {
       },
       {
         heading: 'Cookies & analytics',
-        body: "This site doesn't run tracking cookies, ad pixels, or an analytics service. If that changes, I'll update this page first.",
+        body: "When you first visit, I ask whether it's OK to count your visit for my own marketing insight — a simple yes/no choice saved in your browser (not a cookie). Decline and nothing about your visit is ever recorded. Accept and I store the page you viewed, the date, and a one-way, daily-rotating fingerprint that can't be traced back to your IP, name, or email, and can't be linked across different days. No ad pixels, no cross-site tracking, no third-party analytics service.",
       },
       {
         heading: 'Your rights',
@@ -93,7 +93,7 @@ const CONTENT: Record<string, PrivacyContent> = {
       },
       {
         heading: 'Cookies e analytics',
-        body: 'Este site não usa cookies de rastreamento, pixel de anúncio nem serviço de analytics. Se isso mudar, atualizo esta página antes de qualquer coisa.',
+        body: 'Na sua primeira visita, eu pergunto se posso contar sua visita pra entender melhor meu marketing — uma escolha simples de sim/não salva no seu navegador (não é cookie). Se recusar, nada da sua visita é registrado. Se aceitar, eu guardo a página que você viu, a data e uma impressão digital unidirecional que muda todo dia, sem ligação com seu IP, nome ou e-mail, e que não permite ligar visitas de dias diferentes. Sem pixel de anúncio, sem rastreamento entre sites, sem serviço de analytics de terceiros.',
       },
       {
         heading: 'Seus direitos',
@@ -142,7 +142,7 @@ const CONTENT: Record<string, PrivacyContent> = {
       },
       {
         heading: 'Cookies y analítica',
-        body: 'Este sitio no usa cookies de rastreo, píxeles publicitarios ni ningún servicio de analítica. Si eso cambia, actualizo esta página antes que nada.',
+        body: 'En tu primera visita, te pregunto si puedo contar tu visita para mi propio análisis de marketing — una simple elección de sí/no guardada en tu navegador (no es una cookie). Si rechazas, no se registra nada de tu visita. Si aceptas, guardo la página que viste, la fecha y una huella unidireccional que cambia cada día, sin relación con tu IP, nombre o correo, y que no permite vincular visitas de distintos días. Sin píxeles publicitarios, sin rastreo entre sitios, sin servicio de analítica de terceros.',
       },
       {
         heading: 'Tus derechos',
@@ -191,7 +191,7 @@ const CONTENT: Record<string, PrivacyContent> = {
       },
       {
         heading: 'Cookies et analyse',
-        body: "Ce site n'utilise ni cookies de suivi, ni pixels publicitaires, ni service d'analyse. Si cela change, je mettrai cette page à jour en premier.",
+        body: "Lors de votre première visite, je vous demande si je peux comptabiliser votre visite pour mes propres besoins marketing — un simple choix oui/non enregistré dans votre navigateur (pas un cookie). Si vous refusez, rien de votre visite n'est enregistré. Si vous acceptez, je stocke la page consultée, la date et une empreinte à sens unique qui change chaque jour, sans lien avec votre IP, votre nom ou votre e-mail, et qui ne permet pas de relier des visites de jours différents. Pas de pixels publicitaires, pas de suivi inter-sites, pas de service d'analyse tiers.",
       },
       {
         heading: 'Vos droits',
@@ -240,7 +240,7 @@ const CONTENT: Record<string, PrivacyContent> = {
       },
       {
         heading: 'Galetes i analítica',
-        body: "Aquest lloc no fa servir galetes de seguiment, píxels publicitaris ni cap servei d'analítica. Si això canvia, actualitzaré aquesta pàgina abans que res.",
+        body: "A la teva primera visita, et pregunto si puc comptabilitzar la teva visita per al meu propi anàlisi de màrqueting — una simple elecció de sí/no desada al teu navegador (no és una galeta). Si rebutges, no es registra res de la teva visita. Si acceptes, guardo la pàgina que vas veure, la data i una empremta unidireccional que canvia cada dia, sense relació amb la teva IP, nom o correu, i que no permet enllaçar visites de dies diferents. Sense píxels publicitaris, sense seguiment entre llocs, sense servei d'analítica de tercers.",
       },
       {
         heading: 'Els teus drets',
@@ -269,7 +269,7 @@ export async function generateMetadata(
   const c = CONTENT[locale] ?? CONTENT.en
 
   return {
-    title: c.metaTitle,
+    title: c.metaTitle.replace(/ — Haniel Rolemberg$/, ''),
     description: c.metaDescription,
     alternates: buildAlternates(locale, '/privacy'),
     robots: { index: true, follow: true },

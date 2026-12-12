@@ -28,6 +28,11 @@
     "bookCallCta": "Book a 1:1",
     "donate": "Donate"
   },
+  "cookieConsent": {
+    "message": "This site uses a simple visit counter for my own marketing insight — no ads, no cookies, no cross-site tracking. Accept to help, or decline and nothing is counted.",
+    "accept": "Accept",
+    "decline": "Decline"
+  },
   "accessGate": {
     "title": "Let's get to know each other.",
     "minimizeAriaLabel": "Minimize",

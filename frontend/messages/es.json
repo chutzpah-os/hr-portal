@@ -28,6 +28,11 @@
     "bookCallCta": "Agendar 1:1",
     "donate": "Donar"
   },
+  "cookieConsent": {
+    "message": "Este sitio usa un contador simple de visitas para mi propio análisis de marketing — sin anuncios, sin cookies, sin rastreo entre sitios. Acepta para ayudar, o rechaza y no se contabiliza nada.",
+    "accept": "Aceptar",
+    "decline": "Rechazar"
+  },
   "accessGate": {
     "title": "Conozcámonos mejor.",
     "minimizeAriaLabel": "Minimizar",

@@ -5,6 +5,8 @@ import { ABOUT_CHAPTERS } from '@/data/about'
 import { PRODUCTS } from '@/data/solutions'
 import { CHALLENGES } from '@/data/challenges'
 import { HOME_VIDEOS } from '@/data/home'
+import { getPageviewSummary, getLeadsSummary } from '@/lib/analytics'
+import AnalyticsPanel from './AnalyticsPanel'
 
 function StatCard({ href, label, value, caption }: { href: string; label: string; value: number; caption: string }) {
   return (
@@ -28,8 +30,9 @@ function StatCard({ href, label, value, caption }: { href: string; label: string
   )
 }
 
-export default function AnnexDashboardPage() {
+export default async function AnnexDashboardPage() {
   const postCount = new Set(getAllPosts().map((p) => p.slug)).size
+  const [pageviews, leads] = await Promise.all([getPageviewSummary(30), getLeadsSummary()])
 
   return (
     <div>
@@ -40,7 +43,7 @@ export default function AnnexDashboardPage() {
         Internal tools for managing the site. Pick a section from the left.
       </p>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '1rem', maxWidth: 900 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '1rem', maxWidth: 900, marginBottom: '2.5rem' }}>
         <StatCard href="/shalom-chutzpah/posts" label="Blog" value={postCount} caption="published posts" />
         <StatCard href="/shalom-chutzpah/books" label="Writing" value={BOOKS.length} caption="books" />
         <StatCard href="/shalom-chutzpah/about-chapters" label="About" value={ABOUT_CHAPTERS.length} caption="chapters" />
@@ -48,6 +51,11 @@ export default function AnnexDashboardPage() {
         <StatCard href="/shalom-chutzpah/challenges" label="Challenges" value={CHALLENGES.length} caption="challenges" />
         <StatCard href="/shalom-chutzpah/home" label="Home" value={HOME_VIDEOS.length} caption="featured videos" />
       </div>
+
+      <h2 style={{ fontSize: '1.1rem', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '1rem' }}>
+        Analytics
+      </h2>
+      <AnalyticsPanel pageviews={pageviews} leads={leads} />
     </div>
   )
 }

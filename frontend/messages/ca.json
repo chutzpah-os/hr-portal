@@ -28,6 +28,11 @@
     "bookCallCta": "Reservar un 1:1",
     "donate": "Donar"
   },
+  "cookieConsent": {
+    "message": "Aquest lloc utilitza un comptador simple de visites per al meu propi anàlisi de màrqueting — sense anuncis, sense cookies, sense seguiment entre llocs. Accepta per ajudar-me, o rebutja i no es comptabilitza res.",
+    "accept": "Acceptar",
+    "decline": "Rebutjar"
+  },
   "accessGate": {
     "title": "Coneguem-nos millor.",
     "minimizeAriaLabel": "Minimitza",
