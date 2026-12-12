@@ -26,6 +26,7 @@ export default async function EditPostPage({ params }: { params: Promise<{ slug:
         groups: data.groups.join(', '),
         faqs: data.faqs,
         content: data.content,
+        youtubeUrls: data.youtubeUrls ?? [],
       },
     ]),
   )

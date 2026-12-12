@@ -119,7 +119,8 @@
     "faqs": "Preguntes Freqüents",
     "tags": "Etiquetes",
     "minuteRead": "min de lectura",
-    "publishedOn": "Publicat el"
+    "publishedOn": "Publicat el",
+    "recommendedVideos": "Vídeos recomanats"
   },
   "lab": {
     "sectionLabel": "Lab",

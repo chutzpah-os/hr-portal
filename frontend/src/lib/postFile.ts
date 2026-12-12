@@ -15,6 +15,7 @@ export interface PostLocaleInput {
   content: string
   draft?: boolean
   cover?: string
+  youtubeUrls?: string[]
 }
 
 export function buildMdxFile(data: PostLocaleInput): string {
@@ -55,6 +56,7 @@ export function readPostLocales(slug: string): Record<string, PostLocaleInput> {
       faqs: (data.faqs as FAQ[]) ?? [],
       draft: data.draft === true,
       cover: typeof data.cover === 'string' ? data.cover : undefined,
+      youtubeUrls: Array.isArray(data.youtubeUrls) ? (data.youtubeUrls as string[]).filter((u) => typeof u === 'string') : undefined,
       content,
     }
   }

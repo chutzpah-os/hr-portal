@@ -8,8 +8,13 @@ export const metadata: Metadata = {
 
 export default function AnnexLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="annex-shell" style={{ background: 'rgb(255,255,255)', color: 'var(--white-100)', minHeight: '100vh', display: 'flex' }}>
+    <div className="annex-shell" style={{ background: 'rgb(255,255,255)', color: 'var(--white-100)', minHeight: '100vh', display: 'flex', overflowX: 'hidden' }}>
       <style>{`
+        .annex-shell { overflow-x: hidden; }
+        .annex-main { min-width: 0; }
+        .annex-main img, .annex-main svg, .annex-main pre, .annex-main code, .annex-main table {
+          max-width: 100%;
+        }
         @media (max-width: 768px) {
           .annex-shell { flex-direction: column; }
           .annex-sidebar {

@@ -5,6 +5,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import { getTranslations } from 'next-intl/server'
 import MarkdownRenderer from '@/components/ui/MarkdownRenderer'
+import { extractYoutubeId } from '@/lib/youtube'
 
 interface HowToStep {
   name: string
@@ -259,6 +260,41 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
 
         {/* Body */}
         <MarkdownRenderer content={post.content} className="prose-blog" />
+
+        {/* Recommended videos */}
+        {post.youtubeUrls && post.youtubeUrls.length > 0 && (
+          <div style={{ marginTop: '3rem' }}>
+            <h2
+              className="font-bold mb-5"
+              style={{
+                color: 'var(--white-100)',
+                fontSize: 'clamp(1.1rem, 2.5vw, 1.4rem)',
+                letterSpacing: '-0.02em',
+                fontFamily: 'var(--font-syne)',
+              }}
+            >
+              {t('recommendedVideos')}
+            </h2>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.25rem' }}>
+              {post.youtubeUrls
+                .map((url) => extractYoutubeId(url))
+                .filter((id): id is string => !!id)
+                .slice(0, 6)
+                .map((id) => (
+                  <div key={id} className="relative w-full rounded overflow-hidden" style={{ aspectRatio: '16 / 9', background: 'var(--white-5)' }}>
+                    <iframe
+                      src={`https://www.youtube.com/embed/${id}`}
+                      title="YouTube video player"
+                      loading="lazy"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      allowFullScreen
+                      style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 'none' }}
+                    />
+                  </div>
+                ))}
+            </div>
+          </div>
+        )}
       </div>
     </main>
   )

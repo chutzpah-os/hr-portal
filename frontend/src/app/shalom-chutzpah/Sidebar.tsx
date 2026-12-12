@@ -6,6 +6,11 @@ import { usePathname, useRouter } from 'next/navigation'
 const NAV_ITEMS = [
   { href: '/shalom-chutzpah', label: 'Dashboard', exact: true },
   { href: '/shalom-chutzpah/posts', label: 'Blog', exact: false },
+  { href: '/shalom-chutzpah/books', label: 'Writing', exact: false },
+  { href: '/shalom-chutzpah/about-chapters', label: 'About', exact: false },
+  { href: '/shalom-chutzpah/lab', label: 'Lab', exact: false },
+  { href: '/shalom-chutzpah/challenges', label: 'Challenges', exact: false },
+  { href: '/shalom-chutzpah/home', label: 'Home', exact: false },
 ]
 
 export default function Sidebar() {

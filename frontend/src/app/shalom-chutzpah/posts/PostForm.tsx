@@ -1,10 +1,20 @@
 'use client'
 
-import { useEffect, useMemo, useRef, useState, type ChangeEvent, type CSSProperties, type FormEvent } from 'react'
-import Link from 'next/link'
+import { useMemo, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import { useRouter } from 'next/navigation'
 import type { FAQ, PostCategory } from '@/lib/blog'
+import { extractYoutubeId } from '@/lib/youtube'
 import MarkdownRenderer from '@/components/ui/MarkdownRenderer'
+import {
+  FormActions,
+  FormHeader,
+  LocaleTabBar,
+  inputStyle,
+  labelStyle,
+  smallButtonStyle,
+  uploadImage,
+  useUnsavedChangesGuard,
+} from '../adminFormShared'
 
 const ALL_LOCALES = ['en', 'pt', 'es', 'fr', 'ca'] as const
 type Locale = (typeof ALL_LOCALES)[number]
@@ -20,7 +30,10 @@ interface LocaleFields {
   groups: string
   faqs: FAQ[]
   content: string
+  youtubeUrls: string[]
 }
+
+const MAX_YOUTUBE_VIDEOS = 6
 
 function emptyFields(): LocaleFields {
   return {
@@ -32,25 +45,8 @@ function emptyFields(): LocaleFields {
     groups: '',
     faqs: [],
     content: '',
+    youtubeUrls: [],
   }
-}
-
-async function uploadImage(file: File, slugHint: string): Promise<string> {
-  const dataUrl = await new Promise<string>((resolve, reject) => {
-    const reader = new FileReader()
-    reader.onload = () => resolve(reader.result as string)
-    reader.onerror = () => reject(reader.error)
-    reader.readAsDataURL(file)
-  })
-  const base64 = dataUrl.split(',')[1] ?? ''
-  const res = await fetch('/api/shalom-chutzpah/images', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ mime: file.type, dataBase64: base64, slugHint }),
-  })
-  const data = await res.json()
-  if (!res.ok) throw new Error(data.error ?? 'Upload failed.')
-  return data.path as string
 }
 
 function slugify(title: string): string {
@@ -60,38 +56,6 @@ function slugify(title: string): string {
     .replace(/[̀-ͯ]/g, '')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
-}
-
-// Warn before closing/reloading the tab, and before following an in-app link,
-// while there are unsaved changes. Click interception works regardless of
-// which component rendered the anchor (e.g. the "Posts" link in AdminNav).
-function useUnsavedChangesGuard(dirty: boolean) {
-  useEffect(() => {
-    function handleBeforeUnload(e: BeforeUnloadEvent) {
-      if (!dirty) return
-      e.preventDefault()
-      e.returnValue = ''
-    }
-    function handleClick(e: MouseEvent) {
-      if (!dirty) return
-      const anchor = (e.target as HTMLElement)?.closest('a')
-      if (!anchor) return
-      const href = anchor.getAttribute('href')
-      if (!href || !href.startsWith('/') || anchor.target === '_blank') return
-      if (href === window.location.pathname) return
-      const ok = window.confirm('You have unsaved changes. Leave without saving?')
-      if (!ok) {
-        e.preventDefault()
-        e.stopImmediatePropagation()
-      }
-    }
-    window.addEventListener('beforeunload', handleBeforeUnload)
-    document.addEventListener('click', handleClick, true)
-    return () => {
-      window.removeEventListener('beforeunload', handleBeforeUnload)
-      document.removeEventListener('click', handleClick, true)
-    }
-  }, [dirty])
 }
 
 interface GroupsFieldProps {
@@ -225,8 +189,6 @@ export default function PostForm({ mode, initialSlug, initialLocales, initialCov
 
   useUnsavedChangesGuard(dirty)
 
-  const availableToAdd = useMemo(() => ALL_LOCALES.filter((l) => !activeLocales.includes(l)), [activeLocales])
-
   const takenSlugs = useMemo(
     () => new Set((existingSlugs ?? []).filter((s) => s !== initialSlug)),
     [existingSlugs, initialSlug],
@@ -285,6 +247,29 @@ export default function PostForm({ mode, initialSlug, initialLocales, initialCov
     setFields((prev) => ({
       ...prev,
       [locale]: { ...prev[locale], faqs: prev[locale].faqs.filter((_, i) => i !== index) },
+    }))
+  }
+
+  function addYoutubeUrl(locale: Locale) {
+    if (fields[locale].youtubeUrls.length >= MAX_YOUTUBE_VIDEOS) return
+    setDirty(true)
+    setFields((prev) => ({ ...prev, [locale]: { ...prev[locale], youtubeUrls: [...prev[locale].youtubeUrls, ''] } }))
+  }
+
+  function updateYoutubeUrl(locale: Locale, index: number, value: string) {
+    setDirty(true)
+    setFields((prev) => {
+      const youtubeUrls = [...prev[locale].youtubeUrls]
+      youtubeUrls[index] = value
+      return { ...prev, [locale]: { ...prev[locale], youtubeUrls } }
+    })
+  }
+
+  function removeYoutubeUrl(locale: Locale, index: number) {
+    setDirty(true)
+    setFields((prev) => ({
+      ...prev,
+      [locale]: { ...prev[locale], youtubeUrls: prev[locale].youtubeUrls.filter((_, i) => i !== index) },
     }))
   }
 
@@ -361,6 +346,7 @@ export default function PostForm({ mode, initialSlug, initialLocales, initialCov
         faqs: f.faqs.filter((faq) => faq.question.trim() && faq.answer.trim()),
         content: f.content,
         cover: coverUrl || undefined,
+        youtubeUrls: f.youtubeUrls.map((u) => u.trim()).filter(Boolean),
       }
     }
 
@@ -419,17 +405,7 @@ export default function PostForm({ mode, initialSlug, initialLocales, initialCov
 
   return (
     <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <Link
-          href="/shalom-chutzpah/posts"
-          style={{ fontSize: '0.85rem', color: 'var(--white-60)', textDecoration: 'none' }}
-        >
-          ← Back to posts
-        </Link>
-        {dirty && (
-          <span style={{ fontSize: '0.8rem', color: 'var(--accent)' }}>● Unsaved changes</span>
-        )}
-      </div>
+      <FormHeader backHref="/shalom-chutzpah/posts" backLabel="← Back to posts" dirty={dirty} />
 
       <div>
         <label style={labelStyle}>Slug</label>
@@ -493,74 +469,15 @@ export default function PostForm({ mode, initialSlug, initialLocales, initialCov
         )}
       </div>
 
-      <div style={{ display: 'flex', gap: '0.6rem', borderBottom: '1px solid var(--white-15)', paddingBottom: '0.5rem', flexWrap: 'wrap' }}>
-        {activeLocales.map((locale) => {
-          const isActive = activeTab === locale
-          return (
-            <div
-              key={locale}
-              style={{
-                display: 'flex',
-                alignItems: 'stretch',
-                borderRadius: 4,
-                overflow: 'hidden',
-                border: `1px solid ${isActive ? 'var(--accent)' : 'var(--white-30)'}`,
-              }}
-            >
-              <button
-                type="button"
-                onClick={() => setActiveTab(locale)}
-                style={{
-                  textTransform: 'uppercase',
-                  padding: '0.3rem 0.7rem',
-                  background: isActive ? 'var(--accent)' : 'transparent',
-                  color: isActive ? '#fff' : 'inherit',
-                  border: 'none',
-                  cursor: 'pointer',
-                }}
-              >
-                {locale}
-              </button>
-              {locale !== 'en' && (
-                <button
-                  type="button"
-                  onClick={() => removeLocale(locale)}
-                  title={`Remove ${locale}`}
-                  style={{
-                    padding: '0.3rem 0.5rem',
-                    background: isActive ? 'var(--accent)' : 'transparent',
-                    color: isActive ? '#fff' : 'inherit',
-                    borderLeft: `1px solid ${isActive ? 'rgba(255,255,255,0.4)' : 'var(--white-20)'}`,
-                    opacity: 0.75,
-                    cursor: 'pointer',
-                  }}
-                >
-                  ×
-                </button>
-              )}
-            </div>
-          )
-        })}
-        {availableToAdd.map((locale) => (
-          <button
-            key={locale}
-            type="button"
-            onClick={() => addLocale(locale)}
-            style={{
-              textTransform: 'uppercase',
-              padding: '0.3rem 0.7rem',
-              borderRadius: 4,
-              background: 'none',
-              border: '1px dashed var(--white-30)',
-              color: 'inherit',
-              opacity: 0.6,
-              cursor: 'pointer',
-            }}
-          >
-            + {locale}
-          </button>
-        ))}
-      </div>
+      <LocaleTabBar
+        allLocales={ALL_LOCALES}
+        requiredLocale="en"
+        activeLocales={activeLocales}
+        activeTab={activeTab}
+        onSelect={setActiveTab}
+        onAdd={addLocale}
+        onRemove={removeLocale}
+      />
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
         <div>
@@ -708,82 +625,64 @@ export default function PostForm({ mode, initialSlug, initialLocales, initialCov
             />
           )}
         </div>
+
+        <div>
+          <label style={labelStyle}>Recommended videos (YouTube, up to {MAX_YOUTUBE_VIDEOS})</label>
+          {current.youtubeUrls.map((url, i) => {
+            const valid = !url.trim() || !!extractYoutubeId(url)
+            return (
+              <div
+                key={i}
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '0.3rem',
+                  marginBottom: '0.5rem',
+                  padding: '0.5rem',
+                  border: '1px solid var(--white-10)',
+                  borderRadius: 4,
+                }}
+              >
+                <input
+                  value={url}
+                  onChange={(e) => updateYoutubeUrl(activeTab, i, e.target.value)}
+                  placeholder="https://www.youtube.com/watch?v=..."
+                  style={{ ...inputStyle, borderColor: valid ? undefined : '#c0392b' }}
+                />
+                <button
+                  type="button"
+                  onClick={() => removeYoutubeUrl(activeTab, i)}
+                  style={{ alignSelf: 'flex-end', background: 'none', border: 'none', color: 'inherit', opacity: 0.6, fontSize: '0.8rem', cursor: 'pointer' }}
+                >
+                  Remove
+                </button>
+              </div>
+            )
+          })}
+          {current.youtubeUrls.length < MAX_YOUTUBE_VIDEOS && (
+            <button
+              type="button"
+              onClick={() => addYoutubeUrl(activeTab)}
+              style={{ background: 'none', border: '1px dashed var(--white-30)', borderRadius: 4, color: 'inherit', padding: '0.3rem 0.7rem', fontSize: '0.8rem', cursor: 'pointer' }}
+            >
+              + Add video
+            </button>
+          )}
+        </div>
       </div>
 
       {error && <p style={{ color: '#c0392b' }}>{error}</p>}
       {notice && <p style={{ color: '#2e7d32' }}>{notice}</p>}
 
-      <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-        <button
-          type="submit"
-          disabled={saving || !!slugError}
-          style={{
-            padding: '0.7rem 1.5rem',
-            background: 'var(--accent)',
-            color: '#fff',
-            border: 'none',
-            borderRadius: 4,
-            textTransform: 'uppercase',
-            letterSpacing: '0.05em',
-            fontSize: '0.85rem',
-            cursor: saving || slugError ? 'default' : 'pointer',
-            opacity: saving || slugError ? 0.6 : 1,
-          }}
-        >
-          {saving ? 'Saving…' : mode === 'new' ? 'Create post' : 'Save changes'}
-        </button>
-
-        {mode === 'edit' && (
-          <button
-            type="button"
-            onClick={handleDelete}
-            disabled={deleting}
-            style={{
-              padding: '0.7rem 1.2rem',
-              background: 'none',
-              color: '#c0392b',
-              border: '1px solid #c0392b',
-              borderRadius: 4,
-              textTransform: 'uppercase',
-              letterSpacing: '0.05em',
-              fontSize: '0.85rem',
-              cursor: deleting ? 'default' : 'pointer',
-              opacity: deleting ? 0.6 : 1,
-            }}
-          >
-            {deleting ? 'Deleting…' : 'Delete post'}
-          </button>
-        )}
-      </div>
+      <FormActions
+        saving={saving}
+        savingLabel="Saving…"
+        submitLabel={mode === 'new' ? 'Create post' : 'Save changes'}
+        submitDisabled={!!slugError}
+        onDelete={mode === 'edit' ? handleDelete : undefined}
+        deleting={deleting}
+        deleteLabel="Delete post"
+      />
     </form>
   )
-}
-
-const labelStyle: CSSProperties = {
-  display: 'block',
-  fontSize: '0.75rem',
-  textTransform: 'uppercase',
-  letterSpacing: '0.05em',
-  opacity: 0.7,
-  marginBottom: '0.3rem',
-}
-
-const inputStyle: CSSProperties = {
-  width: '100%',
-  padding: '0.6rem',
-  background: 'var(--accent-dim)',
-  border: '1px solid var(--accent-mid)',
-  borderRadius: 4,
-  color: 'inherit',
-}
-
-const smallButtonStyle: CSSProperties = {
-  fontSize: '0.75rem',
-  background: 'none',
-  border: '1px solid var(--white-30)',
-  borderRadius: 4,
-  padding: '0.3rem 0.7rem',
-  cursor: 'pointer',
-  color: 'inherit',
-  whiteSpace: 'nowrap',
 }

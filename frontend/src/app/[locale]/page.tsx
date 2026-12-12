@@ -7,48 +7,9 @@ import { motion } from 'framer-motion'
 import { useTranslations } from 'next-intl'
 import { saveReturnUrl } from '@/lib/lpReturn'
 import NewsletterSignup from '@/components/sections/NewsletterSignup'
-
-interface YTVideo {
-  id: string
-  title: string
-  thumbnail: string
-  publishedAt: string
-  channelName: string
-  channelId: string
-  url: string
-}
+import { HOME_VIDEOS } from '@/data/home'
 
 const PSF_CHANNEL_LINK = 'https://www.youtube.com/@ProblemSolverFoundation'
-
-const VIDEOS: YTVideo[] = [
-  {
-    id: 'P24KDOH8mNI',
-    title: 'One Billion People Can Solve This | The 2035 Plan',
-    thumbnail: 'https://i.ytimg.com/vi/P24KDOH8mNI/hqdefault.jpg',
-    publishedAt: '',
-    channelName: 'Problem Solver Foundation',
-    channelId: 'psf',
-    url: 'https://www.youtube.com/watch?v=P24KDOH8mNI',
-  },
-  {
-    id: 'FYU0XuAOmcM',
-    title: 'How R&D in Israel Actually Works: Startups, Multinationals & the Innovation Authority',
-    thumbnail: 'https://i.ytimg.com/vi/FYU0XuAOmcM/hqdefault.jpg',
-    publishedAt: '',
-    channelName: 'Problem Solver Foundation',
-    channelId: 'psf',
-    url: 'https://www.youtube.com/watch?v=FYU0XuAOmcM',
-  },
-  {
-    id: 'MIzcIbMnFu0',
-    title: 'What Happens When People Who Want to Help Work Together?',
-    thumbnail: 'https://i.ytimg.com/vi/MIzcIbMnFu0/hqdefault.jpg',
-    publishedAt: '',
-    channelName: 'Problem Solver Foundation',
-    channelId: 'psf',
-    url: 'https://www.youtube.com/watch?v=MIzcIbMnFu0',
-  },
-]
 
 function FeaturedContent() {
   const t = useTranslations('home')
@@ -104,7 +65,7 @@ function FeaturedContent() {
           className="flex gap-4 overflow-x-auto pb-2"
           style={{ scrollSnapType: 'x mandatory', scrollbarWidth: 'none', msOverflowStyle: 'none' }}
         >
-          {VIDEOS.map((video) => (
+          {HOME_VIDEOS.map((video) => (
             <a
               key={video.id}
               data-card

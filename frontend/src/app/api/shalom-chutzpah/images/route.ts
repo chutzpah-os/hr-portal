@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { guardAdminMutation } from '@/lib/adminGuard'
 import { checkAndRecordAttempt, getClientIp } from '@/lib/rateLimit'
 import { commitBinaryFile } from '@/lib/github'
-import { buildImageRepoPath, isAllowedImageMime, publicPathForRepoPath, MAX_IMAGE_BYTES } from '@/lib/postImage'
+import { buildImageRepoPath, compressImage, isAllowedImageMime, publicPathForRepoPath, MAX_IMAGE_BYTES } from '@/lib/postImage'
 
 export const runtime = 'nodejs'
 
@@ -33,12 +33,20 @@ export async function POST(request: Request) {
   }
   // base64 is ~4/3 the size of the original bytes.
   if (dataBase64.length * 0.75 > MAX_IMAGE_BYTES) {
-    return NextResponse.json({ error: 'Image is too large (max 4MB).' }, { status: 400 })
+    return NextResponse.json({ error: 'Image is too large (max 8MB).' }, { status: 400 })
+  }
+
+  let compressedBase64: string
+  try {
+    const compressed = await compressImage(Buffer.from(dataBase64, 'base64'), mime)
+    compressedBase64 = compressed.toString('base64')
+  } catch (err) {
+    return NextResponse.json({ error: err instanceof Error ? err.message : 'Could not process this image.' }, { status: 400 })
   }
 
   const repoPath = buildImageRepoPath(slugHint, mime)
   try {
-    await commitBinaryFile(repoPath, dataBase64, `content: upload blog image for "${slugHint}"`)
+    await commitBinaryFile(repoPath, compressedBase64, `content: upload blog image for "${slugHint}"`)
   } catch (err) {
     return NextResponse.json({ error: err instanceof Error ? err.message : 'GitHub upload failed' }, { status: 502 })
   }

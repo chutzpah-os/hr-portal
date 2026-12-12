@@ -63,12 +63,15 @@ export default function PostsTable({ rows }: PostsTableProps) {
           placeholder="Search by title…"
           style={{
             flex: '1 1 220px',
+            minWidth: 0,
+            maxWidth: '100%',
+            boxSizing: 'border-box',
             padding: '0.5rem 0.75rem',
             background: 'var(--accent-dim)',
             border: '1px solid var(--accent-mid)',
             borderRadius: 4,
             color: 'inherit',
-            fontSize: '0.85rem',
+            fontSize: '16px',
           }}
         />
         <select
@@ -151,7 +154,7 @@ export default function PostsTable({ rows }: PostsTableProps) {
           >
             <span>{row.title}</span>
             <span style={{ color: 'var(--white-60)', fontSize: '0.85rem' }}>{row.date}</span>
-            <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'nowrap' }}>
+            <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
               {ALL_LOCALES.map((l) => {
                 const present = row.langs.includes(l)
                 return (
@@ -188,9 +191,11 @@ export default function PostsTable({ rows }: PostsTableProps) {
 
 const selectStyle = {
   padding: '0.5rem 0.75rem',
+  maxWidth: '100%',
+  boxSizing: 'border-box' as const,
   background: 'var(--accent-dim)',
   border: '1px solid var(--accent-mid)',
   borderRadius: 4,
   color: 'inherit',
-  fontSize: '0.85rem',
+  fontSize: '16px',
 }

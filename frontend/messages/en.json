@@ -119,7 +119,8 @@
     "faqs": "FAQs",
     "tags": "Tags",
     "minuteRead": "min read",
-    "publishedOn": "Published"
+    "publishedOn": "Published",
+    "recommendedVideos": "Recommended Videos"
   },
   "lab": {
     "sectionLabel": "Lab",

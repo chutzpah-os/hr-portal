@@ -25,6 +25,7 @@ export interface PostMeta {
 
 export interface Post extends PostMeta {
   content: string
+  youtubeUrls?: string[]
 }
 
 const BLOG_ROOT = () => path.join(process.cwd(), 'src/content/blog')
@@ -111,6 +112,7 @@ export function getPostBySlug(slug: string, locale = 'en'): Post | null {
     faqs: (data.faqs as FAQ[]) ?? [],
     draft: false,
     cover: typeof data.cover === 'string' ? data.cover : undefined,
+    youtubeUrls: Array.isArray(data.youtubeUrls) ? (data.youtubeUrls as string[]).filter((u) => typeof u === 'string') : undefined,
     content,
   }
 }
