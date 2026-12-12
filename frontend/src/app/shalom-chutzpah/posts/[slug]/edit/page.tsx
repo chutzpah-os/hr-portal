@@ -27,6 +27,7 @@ export default async function EditPostPage({ params }: { params: Promise<{ slug:
         faqs: data.faqs,
         content: data.content,
         youtubeUrls: data.youtubeUrls ?? [],
+        instagramUrls: data.instagramUrls ?? [],
       },
     ]),
   )

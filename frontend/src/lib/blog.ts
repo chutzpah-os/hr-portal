@@ -1,6 +1,7 @@
 import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
+import { normalizeVideoEntries, type VideoEntry } from './videoEntry'
 
 export type PostCategory = 'technical' | 'non-technical'
 
@@ -25,7 +26,8 @@ export interface PostMeta {
 
 export interface Post extends PostMeta {
   content: string
-  youtubeUrls?: string[]
+  youtubeUrls?: VideoEntry[]
+  instagramUrls?: VideoEntry[]
 }
 
 const BLOG_ROOT = () => path.join(process.cwd(), 'src/content/blog')
@@ -112,7 +114,8 @@ export function getPostBySlug(slug: string, locale = 'en'): Post | null {
     faqs: (data.faqs as FAQ[]) ?? [],
     draft: false,
     cover: typeof data.cover === 'string' ? data.cover : undefined,
-    youtubeUrls: Array.isArray(data.youtubeUrls) ? (data.youtubeUrls as string[]).filter((u) => typeof u === 'string') : undefined,
+    youtubeUrls: normalizeVideoEntries(data.youtubeUrls),
+    instagramUrls: normalizeVideoEntries(data.instagramUrls),
     content,
   }
 }

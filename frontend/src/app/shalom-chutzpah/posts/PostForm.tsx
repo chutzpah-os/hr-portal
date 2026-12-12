@@ -4,6 +4,8 @@ import { useMemo, useRef, useState, type ChangeEvent, type FormEvent } from 'rea
 import { useRouter } from 'next/navigation'
 import type { FAQ, PostCategory } from '@/lib/blog'
 import { extractYoutubeId } from '@/lib/youtube'
+import { extractInstagramEmbedUrl } from '@/lib/instagram'
+import type { VideoEntry } from '@/lib/videoEntry'
 import MarkdownRenderer from '@/components/ui/MarkdownRenderer'
 import {
   FormActions,
@@ -30,10 +32,12 @@ interface LocaleFields {
   groups: string
   faqs: FAQ[]
   content: string
-  youtubeUrls: string[]
+  youtubeUrls: VideoEntry[]
+  instagramUrls: VideoEntry[]
 }
 
 const MAX_YOUTUBE_VIDEOS = 6
+const MAX_INSTAGRAM_VIDEOS = 6
 
 function emptyFields(): LocaleFields {
   return {
@@ -46,6 +50,7 @@ function emptyFields(): LocaleFields {
     faqs: [],
     content: '',
     youtubeUrls: [],
+    instagramUrls: [],
   }
 }
 
@@ -250,26 +255,26 @@ export default function PostForm({ mode, initialSlug, initialLocales, initialCov
     }))
   }
 
-  function addYoutubeUrl(locale: Locale) {
-    if (fields[locale].youtubeUrls.length >= MAX_YOUTUBE_VIDEOS) return
+  function addVideo(field: 'youtubeUrls' | 'instagramUrls', locale: Locale, max: number) {
+    if (fields[locale][field].length >= max) return
     setDirty(true)
-    setFields((prev) => ({ ...prev, [locale]: { ...prev[locale], youtubeUrls: [...prev[locale].youtubeUrls, ''] } }))
+    setFields((prev) => ({ ...prev, [locale]: { ...prev[locale], [field]: [...prev[locale][field], { url: '', title: '' }] } }))
   }
 
-  function updateYoutubeUrl(locale: Locale, index: number, value: string) {
+  function updateVideo(field: 'youtubeUrls' | 'instagramUrls', locale: Locale, index: number, key: 'url' | 'title', value: string) {
     setDirty(true)
     setFields((prev) => {
-      const youtubeUrls = [...prev[locale].youtubeUrls]
-      youtubeUrls[index] = value
-      return { ...prev, [locale]: { ...prev[locale], youtubeUrls } }
+      const list = [...prev[locale][field]]
+      list[index] = { ...list[index], [key]: value }
+      return { ...prev, [locale]: { ...prev[locale], [field]: list } }
     })
   }
 
-  function removeYoutubeUrl(locale: Locale, index: number) {
+  function removeVideo(field: 'youtubeUrls' | 'instagramUrls', locale: Locale, index: number) {
     setDirty(true)
     setFields((prev) => ({
       ...prev,
-      [locale]: { ...prev[locale], youtubeUrls: prev[locale].youtubeUrls.filter((_, i) => i !== index) },
+      [locale]: { ...prev[locale], [field]: prev[locale][field].filter((_, i) => i !== index) },
     }))
   }
 
@@ -346,7 +351,12 @@ export default function PostForm({ mode, initialSlug, initialLocales, initialCov
         faqs: f.faqs.filter((faq) => faq.question.trim() && faq.answer.trim()),
         content: f.content,
         cover: coverUrl || undefined,
-        youtubeUrls: f.youtubeUrls.map((u) => u.trim()).filter(Boolean),
+        youtubeUrls: f.youtubeUrls
+          .map((v) => ({ url: v.url.trim(), title: v.title?.trim() || undefined }))
+          .filter((v) => v.url),
+        instagramUrls: f.instagramUrls
+          .map((v) => ({ url: v.url.trim(), title: v.title?.trim() || undefined }))
+          .filter((v) => v.url),
       }
     }
 
@@ -628,8 +638,8 @@ export default function PostForm({ mode, initialSlug, initialLocales, initialCov
 
         <div>
           <label style={labelStyle}>Recommended videos (YouTube, up to {MAX_YOUTUBE_VIDEOS})</label>
-          {current.youtubeUrls.map((url, i) => {
-            const valid = !url.trim() || !!extractYoutubeId(url)
+          {current.youtubeUrls.map((video, i) => {
+            const valid = !video.url.trim() || !!extractYoutubeId(video.url)
             return (
               <div
                 key={i}
@@ -644,14 +654,20 @@ export default function PostForm({ mode, initialSlug, initialLocales, initialCov
                 }}
               >
                 <input
-                  value={url}
-                  onChange={(e) => updateYoutubeUrl(activeTab, i, e.target.value)}
+                  value={video.url}
+                  onChange={(e) => updateVideo('youtubeUrls', activeTab, i, 'url', e.target.value)}
                   placeholder="https://www.youtube.com/watch?v=..."
                   style={{ ...inputStyle, borderColor: valid ? undefined : '#c0392b' }}
                 />
+                <input
+                  value={video.title ?? ''}
+                  onChange={(e) => updateVideo('youtubeUrls', activeTab, i, 'title', e.target.value)}
+                  placeholder="Title (optional)"
+                  style={inputStyle}
+                />
                 <button
                   type="button"
-                  onClick={() => removeYoutubeUrl(activeTab, i)}
+                  onClick={() => removeVideo('youtubeUrls', activeTab, i)}
                   style={{ alignSelf: 'flex-end', background: 'none', border: 'none', color: 'inherit', opacity: 0.6, fontSize: '0.8rem', cursor: 'pointer' }}
                 >
                   Remove
@@ -662,7 +678,57 @@ export default function PostForm({ mode, initialSlug, initialLocales, initialCov
           {current.youtubeUrls.length < MAX_YOUTUBE_VIDEOS && (
             <button
               type="button"
-              onClick={() => addYoutubeUrl(activeTab)}
+              onClick={() => addVideo('youtubeUrls', activeTab, MAX_YOUTUBE_VIDEOS)}
+              style={{ background: 'none', border: '1px dashed var(--white-30)', borderRadius: 4, color: 'inherit', padding: '0.3rem 0.7rem', fontSize: '0.8rem', cursor: 'pointer' }}
+            >
+              + Add video
+            </button>
+          )}
+        </div>
+
+        <div>
+          <label style={labelStyle}>Recommended videos (Instagram, up to {MAX_INSTAGRAM_VIDEOS})</label>
+          {current.instagramUrls.map((video, i) => {
+            const valid = !video.url.trim() || !!extractInstagramEmbedUrl(video.url)
+            return (
+              <div
+                key={i}
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '0.3rem',
+                  marginBottom: '0.5rem',
+                  padding: '0.5rem',
+                  border: '1px solid var(--white-10)',
+                  borderRadius: 4,
+                }}
+              >
+                <input
+                  value={video.url}
+                  onChange={(e) => updateVideo('instagramUrls', activeTab, i, 'url', e.target.value)}
+                  placeholder="https://www.instagram.com/reel/..."
+                  style={{ ...inputStyle, borderColor: valid ? undefined : '#c0392b' }}
+                />
+                <input
+                  value={video.title ?? ''}
+                  onChange={(e) => updateVideo('instagramUrls', activeTab, i, 'title', e.target.value)}
+                  placeholder="Title (optional)"
+                  style={inputStyle}
+                />
+                <button
+                  type="button"
+                  onClick={() => removeVideo('instagramUrls', activeTab, i)}
+                  style={{ alignSelf: 'flex-end', background: 'none', border: 'none', color: 'inherit', opacity: 0.6, fontSize: '0.8rem', cursor: 'pointer' }}
+                >
+                  Remove
+                </button>
+              </div>
+            )
+          })}
+          {current.instagramUrls.length < MAX_INSTAGRAM_VIDEOS && (
+            <button
+              type="button"
+              onClick={() => addVideo('instagramUrls', activeTab, MAX_INSTAGRAM_VIDEOS)}
               style={{ background: 'none', border: '1px dashed var(--white-30)', borderRadius: 4, color: 'inherit', padding: '0.3rem 0.7rem', fontSize: '0.8rem', cursor: 'pointer' }}
             >
               + Add video

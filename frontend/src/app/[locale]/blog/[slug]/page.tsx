@@ -6,6 +6,7 @@ import Image from 'next/image'
 import { getTranslations } from 'next-intl/server'
 import MarkdownRenderer from '@/components/ui/MarkdownRenderer'
 import { extractYoutubeId } from '@/lib/youtube'
+import { extractInstagramEmbedUrl } from '@/lib/instagram'
 
 interface HowToStep {
   name: string
@@ -117,7 +118,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (postLangs.includes('en')) languages['x-default'] = `${BASE_URL}/en/blog/${slug}`
 
   return {
-    title: `${post.title} — Haniel Rolemberg`,
+    title: post.title,
     description: post.excerpt,
     keywords: post.tags,
     alternates: { canonical: url, languages },
@@ -262,7 +263,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         <MarkdownRenderer content={post.content} className="prose-blog" />
 
         {/* Recommended videos */}
-        {post.youtubeUrls && post.youtubeUrls.length > 0 && (
+        {((post.youtubeUrls && post.youtubeUrls.length > 0) || (post.instagramUrls && post.instagramUrls.length > 0)) && (
           <div style={{ marginTop: '3rem' }}>
             <h2
               className="font-bold mb-5"
@@ -275,24 +276,61 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             >
               {t('recommendedVideos')}
             </h2>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.25rem' }}>
-              {post.youtubeUrls
-                .map((url) => extractYoutubeId(url))
-                .filter((id): id is string => !!id)
-                .slice(0, 6)
-                .map((id) => (
-                  <div key={id} className="relative w-full rounded overflow-hidden" style={{ aspectRatio: '16 / 9', background: 'var(--white-5)' }}>
-                    <iframe
-                      src={`https://www.youtube.com/embed/${id}`}
-                      title="YouTube video player"
-                      loading="lazy"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      allowFullScreen
-                      style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 'none' }}
-                    />
-                  </div>
-                ))}
-            </div>
+
+            {post.youtubeUrls && post.youtubeUrls.length > 0 && (
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.25rem', marginBottom: post.instagramUrls && post.instagramUrls.length > 0 ? '1.5rem' : 0 }}>
+                {post.youtubeUrls
+                  .map((video) => ({ id: extractYoutubeId(video.url), title: video.title }))
+                  .filter((v): v is { id: string; title: string | undefined } => !!v.id)
+                  .slice(0, 6)
+                  .map(({ id, title }) => (
+                    <div key={id}>
+                      <div className="relative w-full rounded overflow-hidden" style={{ aspectRatio: '16 / 9', background: 'var(--white-5)' }}>
+                        <iframe
+                          src={`https://www.youtube.com/embed/${id}`}
+                          title={title || 'YouTube video player'}
+                          loading="lazy"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                          allowFullScreen
+                          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 'none' }}
+                        />
+                      </div>
+                      {title && (
+                        <p className="text-sm mt-2" style={{ color: 'var(--white-55)' }}>
+                          {title}
+                        </p>
+                      )}
+                    </div>
+                  ))}
+              </div>
+            )}
+
+            {post.instagramUrls && post.instagramUrls.length > 0 && (
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem' }}>
+                {post.instagramUrls
+                  .map((video) => ({ src: extractInstagramEmbedUrl(video.url), title: video.title }))
+                  .filter((v): v is { src: string; title: string | undefined } => !!v.src)
+                  .slice(0, 6)
+                  .map(({ src, title }) => (
+                    <div key={src}>
+                      <div className="relative w-full rounded overflow-hidden mx-auto" style={{ aspectRatio: '9 / 16', background: 'var(--white-5)', maxWidth: 320 }}>
+                        <iframe
+                          src={src}
+                          title={title || 'Instagram video player'}
+                          loading="lazy"
+                          allowFullScreen
+                          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 'none' }}
+                        />
+                      </div>
+                      {title && (
+                        <p className="text-sm mt-2 text-center" style={{ color: 'var(--white-55)' }}>
+                          {title}
+                        </p>
+                      )}
+                    </div>
+                  ))}
+              </div>
+            )}
           </div>
         )}
       </div>

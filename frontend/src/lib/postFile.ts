@@ -3,6 +3,7 @@ import path from 'path'
 import matter from 'gray-matter'
 import type { FAQ, PostCategory } from './blog'
 import { getAvailableBlogLangs } from './blog'
+import { normalizeVideoEntries, type VideoEntry } from './videoEntry'
 
 export interface PostLocaleInput {
   title: string
@@ -15,7 +16,8 @@ export interface PostLocaleInput {
   content: string
   draft?: boolean
   cover?: string
-  youtubeUrls?: string[]
+  youtubeUrls?: VideoEntry[]
+  instagramUrls?: VideoEntry[]
 }
 
 export function buildMdxFile(data: PostLocaleInput): string {
@@ -56,7 +58,8 @@ export function readPostLocales(slug: string): Record<string, PostLocaleInput> {
       faqs: (data.faqs as FAQ[]) ?? [],
       draft: data.draft === true,
       cover: typeof data.cover === 'string' ? data.cover : undefined,
-      youtubeUrls: Array.isArray(data.youtubeUrls) ? (data.youtubeUrls as string[]).filter((u) => typeof u === 'string') : undefined,
+      youtubeUrls: normalizeVideoEntries(data.youtubeUrls),
+      instagramUrls: normalizeVideoEntries(data.instagramUrls),
       content,
     }
   }
