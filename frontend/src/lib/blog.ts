@@ -20,6 +20,7 @@ export interface PostMeta {
   groups: string[]
   faqs: FAQ[]
   draft: boolean
+  cover?: string
 }
 
 export interface Post extends PostMeta {
@@ -64,6 +65,7 @@ function readPostsFromDir(dir: string, lang: string): PostMeta[] {
         groups: (data.groups as string[]) ?? [],
         faqs: (data.faqs as FAQ[]) ?? [],
         draft: data.draft === true,
+        cover: typeof data.cover === 'string' ? data.cover : undefined,
       }
     })
 }
@@ -108,6 +110,7 @@ export function getPostBySlug(slug: string, locale = 'en'): Post | null {
     groups: (data.groups as string[]) ?? [],
     faqs: (data.faqs as FAQ[]) ?? [],
     draft: false,
+    cover: typeof data.cover === 'string' ? data.cover : undefined,
     content,
   }
 }

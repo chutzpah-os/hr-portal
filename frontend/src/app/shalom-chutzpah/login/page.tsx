@@ -15,7 +15,7 @@ export default function AdminLoginPage() {
     setError(null)
 
     try {
-      const res = await fetch('/api/admin/login', {
+      const res = await fetch('/api/shalom-chutzpah/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ password }),
@@ -30,7 +30,7 @@ export default function AdminLoginPage() {
         return
       }
 
-      router.push('/admin/posts')
+      router.push('/shalom-chutzpah/posts')
       router.refresh()
     } catch {
       setError('Something went wrong. Try again.')
@@ -45,7 +45,7 @@ export default function AdminLoginPage() {
         onSubmit={handleSubmit}
         style={{ display: 'flex', flexDirection: 'column', gap: '1rem', width: 280 }}
       >
-        <h1 style={{ fontSize: '1.1rem', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Admin</h1>
+        <h1 style={{ fontSize: '1.1rem', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Sign in</h1>
         <input
           type="password"
           value={password}
@@ -54,20 +54,25 @@ export default function AdminLoginPage() {
           autoFocus
           style={{
             padding: '0.75rem',
-            background: 'rgba(240,240,250,0.05)',
-            border: '1px solid rgba(240,240,250,0.2)',
+            background: 'var(--accent-dim)',
+            border: '1px solid var(--accent-mid)',
             color: 'inherit',
+            borderRadius: 4,
           }}
         />
-        {error && <p style={{ color: '#ff6b6b', fontSize: '0.85rem' }}>{error}</p>}
+        {error && <p style={{ color: '#c0392b', fontSize: '0.85rem' }}>{error}</p>}
         <button
           type="submit"
           disabled={loading || password.length === 0}
           style={{
             padding: '0.75rem',
-            background: 'rgba(240,240,250,0.9)',
-            color: '#000',
+            background: 'var(--accent)',
+            color: '#fff',
             border: 'none',
+            borderRadius: 4,
+            textTransform: 'uppercase',
+            letterSpacing: '0.05em',
+            fontSize: '0.85rem',
             cursor: loading ? 'default' : 'pointer',
             opacity: loading ? 0.6 : 1,
           }}

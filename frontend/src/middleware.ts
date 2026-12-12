@@ -94,15 +94,16 @@ export default async function middleware(request: NextRequest) {
     return NextResponse.redirect(url, { status: 308 })
   }
 
-  // /admin is internal and never locale-prefixed. Gate everything except the
-  // login page itself behind a valid signed session cookie (see
+  // /shalom-chutzpah is the internal admin area (deliberately named not to advertise
+  // itself) and is never locale-prefixed. Gate everything except the login
+  // page itself behind a valid signed session cookie (see
   // lib/adminSession.ts); login/mutation routes re-verify server-side too.
-  if (sanitized === '/admin' || sanitized.startsWith('/admin/')) {
-    if (sanitized === '/admin/login') return NextResponse.next()
+  if (sanitized === '/shalom-chutzpah' || sanitized.startsWith('/shalom-chutzpah/')) {
+    if (sanitized === '/shalom-chutzpah/login') return NextResponse.next()
     const cookie = request.cookies.get(ADMIN_SESSION_COOKIE)?.value
     const valid = await verifySessionCookieValue(cookie)
     if (!valid) {
-      return NextResponse.redirect(new URL('/admin/login', request.url))
+      return NextResponse.redirect(new URL('/shalom-chutzpah/login', request.url))
     }
     return NextResponse.next()
   }

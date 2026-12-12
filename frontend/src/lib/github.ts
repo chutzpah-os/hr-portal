@@ -63,3 +63,36 @@ export async function commitFiles(files: CommitFileInput[], message: string): Pr
     }
   }
 }
+
+// For binary uploads (images) where content is already base64-encoded —
+// unlike commitFiles, never re-encodes. Always a create (no sha support):
+// callers must generate a path that can't collide with an existing file.
+export async function commitBinaryFile(path: string, base64Content: string, message: string): Promise<void> {
+  const res = await fetch(`${API_BASE}/repos/${OWNER}/${REPO}/contents/${path}`, {
+    method: 'PUT',
+    headers: { ...authHeaders(), 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message, content: base64Content, branch: BRANCH }),
+  })
+  if (!res.ok) {
+    throw new Error(`GitHub commitBinaryFile failed for ${path}: ${res.status} ${await res.text()}`)
+  }
+}
+
+export interface DeleteFileInput {
+  path: string
+  sha: string
+}
+
+// Same non-atomicity caveat as commitFiles.
+export async function deleteFiles(files: DeleteFileInput[], message: string): Promise<void> {
+  for (const file of files) {
+    const res = await fetch(`${API_BASE}/repos/${OWNER}/${REPO}/contents/${file.path}`, {
+      method: 'DELETE',
+      headers: { ...authHeaders(), 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message, sha: file.sha, branch: BRANCH }),
+    })
+    if (!res.ok) {
+      throw new Error(`GitHub deleteFiles failed for ${file.path}: ${res.status} ${await res.text()}`)
+    }
+  }
+}

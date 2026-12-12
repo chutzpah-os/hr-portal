@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useMemo } from 'react'
+import Image from 'next/image'
 import { Link } from '@/navigation'
 import type { PostMeta, PostCategory } from '@/lib/blog'
 import { useTranslations, useLocale } from 'next-intl'
@@ -251,60 +252,74 @@ export default function BlogList({ posts }: { posts: PostMeta[] }) {
               padding: '2rem 0',
             }}
           >
-            <Link href={`/blog/${post.slug}`} locale={post.lang} className="group block">
-              <h2
-                className="font-semibold mb-1.5 transition-colors duration-200 group-hover:opacity-70 line-clamp-2"
-                style={{
-                  color: 'var(--white-100)',
-                  fontSize: 'clamp(1rem, 2.5vw, 1.15rem)',
-                  letterSpacing: '-0.02em',
-                  fontFamily: 'var(--font-syne)',
-                }}
-              >
-                {post.title}
-              </h2>
-            </Link>
-            <div className="flex flex-wrap items-center gap-3 mb-3">
-              <p className="text-xs uppercase tracking-widest" style={{ color: 'var(--white-35)' }}>
-                {formatDate(post.date, locale)}
-              </p>
-              <span
-                className="text-[0.48rem] uppercase tracking-widest px-2 py-0.5 rounded-full"
-                style={{
-                  backgroundColor: 'rgba(37,99,235,0.08)',
-                  color: 'rgb(37,99,235)',
-                  border: '1px solid rgba(37,99,235,0.2)',
-                }}
-              >
-                {post.lang}
-              </span>
-              {post.groups.length > 0 && (
-                <div className="flex flex-wrap gap-1.5">
-                  {post.groups.map((g) => (
-                    <span
-                      key={g}
-                      className="text-[0.5rem] uppercase tracking-widest px-2 py-0.5 rounded-full"
-                      style={{ backgroundColor: 'rgba(212,119,90,0.07)', color: 'var(--accent)', border: '1px solid rgba(212,119,90,0.15)' }}
-                    >
-                      {g.includes('/') ? g.split('/')[1] : g}
-                    </span>
-                  ))}
-                </div>
+            <div className="flex gap-4">
+              {post.cover && (
+                <Link href={`/blog/${post.slug}`} locale={post.lang} className="shrink-0">
+                  <div
+                    className="relative w-20 h-20 sm:w-24 sm:h-24 rounded overflow-hidden"
+                    style={{ background: 'var(--white-5)' }}
+                  >
+                    <Image src={post.cover} alt="" fill sizes="96px" style={{ objectFit: 'cover' }} />
+                  </div>
+                </Link>
               )}
+              <div className="flex-1 min-w-0">
+                <Link href={`/blog/${post.slug}`} locale={post.lang} className="group block">
+                  <h2
+                    className="font-semibold mb-1.5 transition-colors duration-200 group-hover:opacity-70 line-clamp-2"
+                    style={{
+                      color: 'var(--white-100)',
+                      fontSize: 'clamp(1rem, 2.5vw, 1.15rem)',
+                      letterSpacing: '-0.02em',
+                      fontFamily: 'var(--font-syne)',
+                    }}
+                  >
+                    {post.title}
+                  </h2>
+                </Link>
+                <div className="flex flex-wrap items-center gap-3 mb-3">
+                  <p className="text-xs uppercase tracking-widest" style={{ color: 'var(--white-35)' }}>
+                    {formatDate(post.date, locale)}
+                  </p>
+                  <span
+                    className="text-[0.48rem] uppercase tracking-widest px-2 py-0.5 rounded-full"
+                    style={{
+                      backgroundColor: 'rgba(37,99,235,0.08)',
+                      color: 'rgb(37,99,235)',
+                      border: '1px solid rgba(37,99,235,0.2)',
+                    }}
+                  >
+                    {post.lang}
+                  </span>
+                  {post.groups.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5">
+                      {post.groups.map((g) => (
+                        <span
+                          key={g}
+                          className="text-[0.5rem] uppercase tracking-widest px-2 py-0.5 rounded-full"
+                          style={{ backgroundColor: 'rgba(212,119,90,0.07)', color: 'var(--accent)', border: '1px solid rgba(212,119,90,0.15)' }}
+                        >
+                          {g.includes('/') ? g.split('/')[1] : g}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+                <p className="text-sm leading-relaxed mb-4" style={{ color: 'var(--white-60)' }}>
+                  {post.excerpt}
+                </p>
+                <Link
+                  href={`/blog/${post.slug}`}
+                  locale={post.lang}
+                  className="text-xs uppercase tracking-widest transition-colors duration-200"
+                  style={{ color: 'var(--accent)' }}
+                  onMouseEnter={(e) => (e.currentTarget.style.opacity = '0.7')}
+                  onMouseLeave={(e) => (e.currentTarget.style.opacity = '1')}
+                >
+                  {t('readMore')}
+                </Link>
+              </div>
             </div>
-            <p className="text-sm leading-relaxed mb-4" style={{ color: 'var(--white-60)' }}>
-              {post.excerpt}
-            </p>
-            <Link
-              href={`/blog/${post.slug}`}
-              locale={post.lang}
-              className="text-xs uppercase tracking-widest transition-colors duration-200"
-              style={{ color: 'var(--accent)' }}
-              onMouseEnter={(e) => (e.currentTarget.style.opacity = '0.7')}
-              onMouseLeave={(e) => (e.currentTarget.style.opacity = '1')}
-            >
-              {t('readMore')}
-            </Link>
           </article>
         ))}
       </div>

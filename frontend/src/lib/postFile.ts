@@ -14,10 +14,12 @@ export interface PostLocaleInput {
   faqs: FAQ[]
   content: string
   draft?: boolean
+  cover?: string
 }
 
 export function buildMdxFile(data: PostLocaleInput): string {
-  const { content, ...frontmatter } = data
+  const { content, ...rest } = data
+  const frontmatter = Object.fromEntries(Object.entries(rest).filter(([, v]) => v !== undefined))
   return matter.stringify(content, frontmatter)
 }
 
@@ -52,6 +54,7 @@ export function readPostLocales(slug: string): Record<string, PostLocaleInput> {
       groups: (data.groups as string[]) ?? [],
       faqs: (data.faqs as FAQ[]) ?? [],
       draft: data.draft === true,
+      cover: typeof data.cover === 'string' ? data.cover : undefined,
       content,
     }
   }
